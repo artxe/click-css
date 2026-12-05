@@ -4,7 +4,7 @@
 
 Layout and commands are in README.md. Not there: `pnpm lint` also runs `tsc -p extension`; the extension is `Artxe.intellisense-click-css`, ESM source bundled to ESM `out/index.js`.
 
-Root and `extension` share one version number; moving any version number follows `.claude/skills/release`.
+Root and `extension` share one version number; moving any version number follows `.claude/rules/versions.md`.
 
 ## Invariants
 
@@ -16,4 +16,4 @@ Root and `extension` share one version number; moving any version number follows
 
 ## Style
 
-Tabs, no semicolons, `snake_case`, `let` everywhere (`prefer-const` off), JSDoc types under `checkJs` + `strict`. No prose comments in `src`, `test`, `extension/src` or configs: only type tags, casts and directives. Ambient types live in `private.d.ts`. eslint-plugin-lube; `lube/pretty-sequence` at maxLength 50 outside `extension`. A named helper is a `function` declaration, not an arrow assigned to a binding (`func-style`).
+Tabs, no semicolons, `snake_case`, `let` everywhere (`prefer-const` off), JSDoc types under `checkJs` + `strict`. Ambient types live in `private.d.ts`. eslint-plugin-lube; `lube/pretty-sequence` at maxLength 50 outside `extension`. A named helper is a `function` declaration, not an arrow assigned to a binding (`func-style`).

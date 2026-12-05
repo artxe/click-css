@@ -10,7 +10,7 @@ Parity with the library (root `CLAUDE.md`, `test/parity.test.js`):
 - The three shorthand Maps are the defaults of `package.json` `click-css.custom.*`.
 - `helper/compile_style.js` emits the same declarations and at-rule preludes as the library. Selector notation differs on purpose (the extension writes `&` where the class goes), and the hover output is HTML, so `<` must be escaped.
 
-The minimum VSCode version lives in four places that `test/build.test.js` compares; `.claude/skills/release` lists them.
+The minimum VSCode version lives in four places that `test/build.test.js` compares; `.claude/rules/versions.md` lists them.
 
 - Recognised attribute names: `class`, `className`, `classs`.
 - In `.cshtml` and `.razor` files a media token is written `@@sm@@`, because Razor reads `@@` as one `@`. Non-Razor files and nested C# strings keep `@@` as-is.
