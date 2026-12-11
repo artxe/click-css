@@ -90,6 +90,12 @@ Never rely on the order rules land in the sheet; in a single-page app it depends
 
 ---
 
+## Rules for Claude Code
+
+[`rules/click-css.md`](./rules/click-css.md) is a short syntax guide for Claude: token grammar, conditional tokens, media queries and common mistakes, each example checked against the compiler by the test suite. Copy it to `.claude/rules/click-css.md` in your project. Its `paths:` already covers common markup files (html, jsx, tsx, vue, svelte, astro, php, ...); narrow or widen it to fit your project.
+
+---
+
 ## Spec
 
 The complete reference. Hand this file to a model and it has everything it needs.
@@ -413,7 +419,7 @@ Each class is compiled once, by a chain of regex passes over its text. Classes a
 A pnpm workspace: [`src`](./src) the library, [`test`](./test) vitest suites over the real source through both collection paths plus VSCode-extension parity, [`extension`](./extension) the VSCode extension, [`docs`](./docs) the playground published to GitHub Pages, which also serves the built `min.js`.
 
 ```bash
-pnpm test    # vitest, 100% coverage enforced
+pnpm test    # vitest
 pnpm build   # terser → docs/min.js, then the extension bundle; fails if the version stamp disagrees with package.json
 pnpm lint    # eslint --fix, then tsc
 ```
