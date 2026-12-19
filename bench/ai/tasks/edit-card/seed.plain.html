@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Card</title>
+	<style>
+		body {
+			margin: 0;
+			min-height: 100vh;
+			display: grid;
+			place-items: center;
+			background: #f3f4f6;
+		}
+		#card {
+			width: 320px;
+			padding: 24px;
+			background: #ffffff;
+			border-radius: 12px;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+		}
+		#title {
+			margin: 0;
+			font-size: 20px;
+			font-weight: 700;
+		}
+		#price {
+			margin: 8px 0 16px;
+			font-size: 16px;
+			color: #059669;
+		}
+		#buy {
+			padding: 8px 16px;
+			border: 0;
+			border-radius: 8px;
+			background: #2563eb;
+			color: #ffffff;
+		}
+		#buy:hover {
+			background: #1d4ed8;
+		}
+	</style>
+</head>
+<body>
+	<div id="card">
+		<h2 id="title">Wireless Mouse</h2>
+		<p id="price">$29.00</p>
+		<button id="buy">Buy now</button>
+	</div>
+</body>
+</html>

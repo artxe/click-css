@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Form</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; }
+#form { max-width: 400px; }
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+input { display: block; width: 100%; border: 1px solid #d1d5db; border-radius: 6px; padding: 8px 12px; margin-bottom: 16px; font: inherit; }
+input:focus { border-color: #2563eb; outline: 2px solid #2563eb; }
+#submit { width: 100%; background: #2563eb; color: #fff; border: 0; border-radius: 6px; padding: 10px 12px; }
+#error { display: none; color: #dc2626; font-size: 13px; }
+#form[data-invalid] #error { display: block; }
+</style>
+</head>
+<body>
+<form id="form">
+	<label for="email">Email</label>
+	<input id="email" type="email">
+	<label for="name">Name</label>
+	<input id="name" type="text">
+	<p id="error">Please check your input</p>
+	<button id="submit" type="button">Send</button>
+</form>
+</body>
+</html>

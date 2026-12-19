@@ -1,0 +1,24 @@
+{
+	"is_error": false,
+	"modelUsage": {
+		"claude-haiku-5-5": {
+			"cacheCreationInputTokens": 0,
+			"cacheReadInputTokens": 0,
+			"costUSD": 0.001,
+			"inputTokens": 1216,
+			"outputTokens": 20
+		},
+		"claude-opus-5-5": {
+			"cacheCreationInputTokens": 1070,
+			"cacheReadInputTokens": 663,
+			"costUSD": 0.0220886,
+			"inputTokens": 4,
+			"outputTokens": 669,
+			"thinkingTokens": 0
+		}
+	},
+	"num_turns": 1,
+	"result": "```html\n<h1 style=\"font-size:20px\">Hi</h1>\n```",
+	"subtype": "success",
+	"type": "result"
+}

@@ -1,0 +1,10114 @@
+{
+	"meta": {
+		"date": "2026-12-19",
+		"effort": "high",
+		"guide": { "hash": "ec4899be", "tokens": 582 },
+		"model": "claude-haiku-5-5",
+		"name": "g5-haiku",
+		"overhead": 621,
+		"runner": "claude-cli",
+		"runs": 10
+	},
+	"trials": [
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 9619,
+					"pass": true,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 912,
+						"cost_reported": 0.0008883000000000001,
+						"input": 1720,
+						"other_models": {},
+						"output": 1126,
+						"thinking": 576
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "gallery|plain|9",
+			"ms": 9619,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "gallery"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 10344,
+					"pass": true,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 1260,
+						"cost_reported": 0.0010447,
+						"input": 2416,
+						"other_models": {},
+						"output": 1230,
+						"thinking": 961
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-nav|plain|6",
+			"ms": 10344,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "edit-nav"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 12187,
+					"pass": true,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 913,
+						"cost_reported": 0.0012410999999999998,
+						"input": 1722,
+						"other_models": {},
+						"output": 1831,
+						"thinking": 1198
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "cq|plain|6",
+			"ms": 12187,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "cq"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 19645,
+					"pass": true,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 1782,
+						"cost_reported": 0.0022548,
+						"input": 2825,
+						"other_models": {},
+						"output": 3464,
+						"thinking": 3185
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-nav|click|4",
+			"ms": 19645,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "edit-nav"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 10996,
+					"pass": true,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 1038,
+						"cost_reported": 0.0012291,
+						"input": 1972,
+						"other_models": {},
+						"output": 1732,
+						"thinking": 901
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "article|plain|3",
+			"ms": 10996,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "article"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 5766,
+					"pass": true,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 869,
+						"cost_reported": 0.0006108999999999999,
+						"input": 1634,
+						"other_models": {},
+						"output": 597,
+						"thinking": 169
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "theme|plain|5",
+			"ms": 5766,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "theme"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 15328,
+					"pass": true,
+					"usage": {
+						"cache_read": 913,
+						"cache_write": 0,
+						"cost_reported": 0.0014011299999999998,
+						"input": 1722,
+						"other_models": {},
+						"output": 2498,
+						"thinking": 1818
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "cq|plain|4",
+			"ms": 15328,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "cq"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 20023,
+					"pass": true,
+					"usage": {
+						"cache_read": 703,
+						"cache_write": 845,
+						"cost_reported": 0.0021620299999999997,
+						"input": 2357,
+						"other_models": {},
+						"output": 3686,
+						"thinking": 3213
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "cq|click|5",
+			"ms": 20023,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "cq"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6583,
+					"pass": true,
+					"usage": {
+						"cache_read": 869,
+						"cache_write": 0,
+						"cost_reported": 0.00044979,
+						"input": 1634,
+						"other_models": {},
+						"output": 605,
+						"thinking": 172
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "theme|plain|7",
+			"ms": 6583,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "theme"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 17290,
+					"pass": true,
+					"usage": {
+						"cache_read": 1548,
+						"cache_write": 0,
+						"cost_reported": 0.00176948,
+						"input": 2357,
+						"other_models": {},
+						"output": 3222,
+						"thinking": 2805
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "cq|click|8",
+			"ms": 17290,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "cq"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6631,
+					"pass": true,
+					"usage": {
+						"cache_read": 869,
+						"cache_write": 0,
+						"cost_reported": 0.00046129,
+						"input": 1634,
+						"other_models": {},
+						"output": 628,
+						"thinking": 198
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "theme|plain|2",
+			"ms": 6631,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "theme"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 23192,
+					"pass": true,
+					"usage": {
+						"cache_read": 1673,
+						"cache_write": 0,
+						"cost_reported": 0.00242473,
+						"input": 2607,
+						"other_models": {},
+						"output": 4505,
+						"thinking": 3937
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "article|click|7",
+			"ms": 23192,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "article"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 20935,
+					"pass": true,
+					"usage": {
+						"cache_read": 703,
+						"cache_write": 922,
+						"cost_reported": 0.0023686299999999996,
+						"input": 2511,
+						"other_models": {},
+						"output": 4053,
+						"thinking": 3567
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "shrink|click|6",
+			"ms": 20935,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "shrink"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "priority" ],
+					"failed": [ "#points list-style-type" ],
+					"ms": 28285,
+					"pass": false,
+					"usage": {
+						"cache_read": 703,
+						"cache_write": 970,
+						"cost_reported": 0.00314453,
+						"input": 2607,
+						"other_models": {},
+						"output": 5576,
+						"thinking": 4943
+					}
+				},
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 7679,
+					"pass": true,
+					"usage": {
+						"cache_read": 1673,
+						"cache_write": 5656,
+						"cost_reported": 0.0015236300000000002,
+						"input": 6710,
+						"other_models": {},
+						"output": 751,
+						"thinking": 126
+					}
+				}
+			],
+			"categories": [ "priority" ],
+			"failed": [ "#points list-style-type" ],
+			"holdout": false,
+			"key": "article|click|3",
+			"ms": 35964,
+			"pass1": false,
+			"pass2": true,
+			"run": 3,
+			"task": "article"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 15306,
+					"pass": true,
+					"usage": {
+						"cache_read": 1782,
+						"cache_write": 0,
+						"cost_reported": 0.00150622,
+						"input": 2825,
+						"other_models": {},
+						"output": 2644,
+						"thinking": 2390
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-nav|click|6",
+			"ms": 15306,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "edit-nav"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 13658,
+					"pass": true,
+					"usage": {
+						"cache_read": 1782,
+						"cache_write": 0,
+						"cost_reported": 0.00124772,
+						"input": 2825,
+						"other_models": {},
+						"output": 2127,
+						"thinking": 1846
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-nav|click|2",
+			"ms": 13658,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "edit-nav"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 16156,
+					"pass": true,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 990,
+						"cost_reported": 0.0017762,
+						"input": 1876,
+						"other_models": {},
+						"output": 2855,
+						"thinking": 2232
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "shrink|plain|10",
+			"ms": 16156,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "shrink"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 10423,
+					"pass": true,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 976,
+						"cost_reported": 0.0011045,
+						"input": 1848,
+						"other_models": {},
+						"output": 1520,
+						"thinking": 1111
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "files|plain|6",
+			"ms": 10423,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "files"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 17159,
+					"pass": true,
+					"usage": {
+						"cache_read": 703,
+						"cache_write": 835,
+						"cost_reported": 0.00211553,
+						"input": 2337,
+						"other_models": {},
+						"output": 3599,
+						"thinking": 2911
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "grids|click|6",
+			"ms": 17159,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "grids"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 9663,
+					"pass": true,
+					"usage": {
+						"cache_read": 1260,
+						"cache_write": 0,
+						"cost_reported": 0.0010033,
+						"input": 2416,
+						"other_models": {},
+						"output": 1626,
+						"thinking": 1284
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-nav|plain|3",
+			"ms": 9663,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "edit-nav"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 20071,
+					"pass": true,
+					"usage": {
+						"cache_read": 703,
+						"cache_write": 908,
+						"cost_reported": 0.00230293,
+						"input": 2483,
+						"other_models": {},
+						"output": 3930,
+						"thinking": 3566
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "files|click|9",
+			"ms": 20071,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "files"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 23970,
+					"pass": true,
+					"usage": {
+						"cache_read": 1538,
+						"cache_write": 0,
+						"cost_reported": 0.0027608800000000003,
+						"input": 2337,
+						"other_models": {},
+						"output": 5207,
+						"thinking": 4673
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "grids|click|2",
+			"ms": 23970,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "grids"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 15414,
+					"pass": true,
+					"usage": {
+						"cache_read": 1611,
+						"cache_write": 0,
+						"cost_reported": 0.0015794099999999998,
+						"input": 2483,
+						"other_models": {},
+						"output": 2828,
+						"thinking": 2470
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "files|click|5",
+			"ms": 15414,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "files"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 38992,
+					"pass": true,
+					"usage": {
+						"cache_read": 1673,
+						"cache_write": 0,
+						"cost_reported": 0.00432523,
+						"input": 2607,
+						"other_models": {},
+						"output": 8306,
+						"thinking": 7709
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "article|click|10",
+			"ms": 38992,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "article"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 18163,
+					"pass": true,
+					"usage": {
+						"cache_read": 1782,
+						"cache_write": 0,
+						"cost_reported": 0.00196422,
+						"input": 2825,
+						"other_models": {},
+						"output": 3560,
+						"thinking": 3266
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-nav|click|5",
+			"ms": 18163,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "edit-nav"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 20300,
+					"pass": true,
+					"usage": {
+						"cache_read": 1625,
+						"cache_write": 0,
+						"cost_reported": 0.00212095,
+						"input": 2511,
+						"other_models": {},
+						"output": 3908,
+						"thinking": 3473
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "shrink|click|7",
+			"ms": 20300,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "shrink"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 12188,
+					"pass": true,
+					"usage": {
+						"cache_read": 990,
+						"cache_write": 0,
+						"cost_reported": 0.0010461,
+						"input": 1876,
+						"other_models": {},
+						"output": 1771,
+						"thinking": 1064
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "shrink|plain|9",
+			"ms": 12188,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "shrink"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 17590,
+					"pass": true,
+					"usage": {
+						"cache_read": 1548,
+						"cache_write": 0,
+						"cost_reported": 0.00186898,
+						"input": 2357,
+						"other_models": {},
+						"output": 3421,
+						"thinking": 3001
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "cq|click|4",
+			"ms": 17590,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "cq"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 12063,
+					"pass": true,
+					"usage": {
+						"cache_read": 703,
+						"cache_write": 801,
+						"cost_reported": 0.00130983,
+						"input": 2269,
+						"other_models": {},
+						"output": 2008,
+						"thinking": 1743
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "theme|click|4",
+			"ms": 12063,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "theme"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 15276,
+					"pass": true,
+					"usage": {
+						"cache_read": 1538,
+						"cache_write": 0,
+						"cost_reported": 0.00160638,
+						"input": 2337,
+						"other_models": {},
+						"output": 2898,
+						"thinking": 2224
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "grids|click|8",
+			"ms": 15276,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "grids"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 10797,
+					"pass": true,
+					"usage": {
+						"cache_read": 913,
+						"cache_write": 0,
+						"cost_reported": 0.00105563,
+						"input": 1722,
+						"other_models": {},
+						"output": 1807,
+						"thinking": 1075
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "cq|plain|9",
+			"ms": 10797,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "cq"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 9531,
+					"pass": true,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 903,
+						"cost_reported": 0.0010641000000000001,
+						"input": 1702,
+						"other_models": {},
+						"output": 1483,
+						"thinking": 524
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "grids|plain|2",
+			"ms": 9531,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "grids"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 18224,
+					"pass": true,
+					"usage": {
+						"cache_read": 1782,
+						"cache_write": 0,
+						"cost_reported": 0.00179772,
+						"input": 2825,
+						"other_models": {},
+						"output": 3227,
+						"thinking": 2943
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-nav|click|1",
+			"ms": 18224,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "edit-nav"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 8703,
+					"pass": true,
+					"usage": {
+						"cache_read": 912,
+						"cache_write": 0,
+						"cost_reported": 0.0007995200000000002,
+						"input": 1720,
+						"other_models": {},
+						"output": 1295,
+						"thinking": 651
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "gallery|plain|10",
+			"ms": 8703,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "gallery"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 22683,
+					"pass": true,
+					"usage": {
+						"cache_read": 1611,
+						"cache_write": 0,
+						"cost_reported": 0.00231041,
+						"input": 2483,
+						"other_models": {},
+						"output": 4290,
+						"thinking": 3926
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "files|click|6",
+			"ms": 22683,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "files"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 9878,
+					"pass": true,
+					"usage": {
+						"cache_read": 1260,
+						"cache_write": 0,
+						"cost_reported": 0.0008908000000000001,
+						"input": 2416,
+						"other_models": {},
+						"output": 1401,
+						"thinking": 1071
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-nav|plain|9",
+			"ms": 9878,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "edit-nav"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 15766,
+					"pass": true,
+					"usage": {
+						"cache_read": 1504,
+						"cache_write": 0,
+						"cost_reported": 0.0015736399999999998,
+						"input": 2269,
+						"other_models": {},
+						"output": 2840,
+						"thinking": 2580
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "theme|click|3",
+			"ms": 15766,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "theme"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 25444,
+					"pass": true,
+					"usage": {
+						"cache_read": 1611,
+						"cache_write": 0,
+						"cost_reported": 0.0027164100000000003,
+						"input": 2483,
+						"other_models": {},
+						"output": 5102,
+						"thinking": 4731
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "files|click|7",
+			"ms": 25444,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "files"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 15654,
+					"pass": true,
+					"usage": {
+						"cache_read": 1538,
+						"cache_write": 0,
+						"cost_reported": 0.0017383799999999999,
+						"input": 2337,
+						"other_models": {},
+						"output": 3162,
+						"thinking": 2442
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "grids|click|4",
+			"ms": 15654,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "grids"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 17232,
+					"pass": true,
+					"usage": {
+						"cache_read": 1548,
+						"cache_write": 0,
+						"cost_reported": 0.0016914799999999998,
+						"input": 2357,
+						"other_models": {},
+						"output": 3066,
+						"thinking": 2611
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "cq|click|2",
+			"ms": 17232,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "cq"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 10221,
+					"pass": true,
+					"usage": {
+						"cache_read": 976,
+						"cache_write": 0,
+						"cost_reported": 0.0009560600000000001,
+						"input": 1848,
+						"other_models": {},
+						"output": 1594,
+						"thinking": 1219
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "files|plain|3",
+			"ms": 10221,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "files"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 20605,
+					"pass": true,
+					"usage": {
+						"cache_read": 1548,
+						"cache_write": 0,
+						"cost_reported": 0.00229498,
+						"input": 2357,
+						"other_models": {},
+						"output": 4273,
+						"thinking": 3802
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "cq|click|6",
+			"ms": 20605,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "cq"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 7589,
+					"pass": true,
+					"usage": {
+						"cache_read": 912,
+						"cache_write": 0,
+						"cost_reported": 0.0007110200000000001,
+						"input": 1720,
+						"other_models": {},
+						"output": 1118,
+						"thinking": 528
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "gallery|plain|2",
+			"ms": 7589,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "gallery"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 14478,
+					"pass": true,
+					"usage": {
+						"cache_read": 1548,
+						"cache_write": 0,
+						"cost_reported": 0.0015729799999999999,
+						"input": 2357,
+						"other_models": {},
+						"output": 2829,
+						"thinking": 2424
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "cq|click|9",
+			"ms": 14478,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "cq"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 30017,
+					"pass": true,
+					"usage": {
+						"cache_read": 1673,
+						"cache_write": 0,
+						"cost_reported": 0.00343273,
+						"input": 2607,
+						"other_models": {},
+						"output": 6521,
+						"thinking": 5933
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "article|click|1",
+			"ms": 30017,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "article"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 8698,
+					"pass": true,
+					"usage": {
+						"cache_read": 1260,
+						"cache_write": 0,
+						"cost_reported": 0.0008093,
+						"input": 2416,
+						"other_models": {},
+						"output": 1238,
+						"thinking": 908
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-nav|plain|7",
+			"ms": 8698,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "edit-nav"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 10528,
+					"pass": true,
+					"usage": {
+						"cache_read": 1038,
+						"cache_write": 0,
+						"cost_reported": 0.0010738800000000001,
+						"input": 1972,
+						"other_models": {},
+						"output": 1816,
+						"thinking": 962
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "article|plain|2",
+			"ms": 10528,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "article"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 23276,
+					"pass": true,
+					"usage": {
+						"cache_read": 1673,
+						"cache_write": 0,
+						"cost_reported": 0.00251723,
+						"input": 2607,
+						"other_models": {},
+						"output": 4690,
+						"thinking": 3955
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "article|click|6",
+			"ms": 23276,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "article"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 11196,
+					"pass": true,
+					"usage": {
+						"cache_read": 1038,
+						"cache_write": 0,
+						"cost_reported": 0.0012053799999999998,
+						"input": 1972,
+						"other_models": {},
+						"output": 2079,
+						"thinking": 1168
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "article|plain|9",
+			"ms": 11196,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "article"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 13486,
+					"pass": true,
+					"usage": {
+						"cache_read": 1504,
+						"cache_write": 0,
+						"cost_reported": 0.00137514,
+						"input": 2269,
+						"other_models": {},
+						"output": 2443,
+						"thinking": 2168
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "theme|click|9",
+			"ms": 13486,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "theme"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 10891,
+					"pass": true,
+					"usage": {
+						"cache_read": 976,
+						"cache_write": 0,
+						"cost_reported": 0.0011145600000000001,
+						"input": 1848,
+						"other_models": {},
+						"output": 1911,
+						"thinking": 1481
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "files|plain|8",
+			"ms": 10891,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "files"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6857,
+					"pass": true,
+					"usage": {
+						"cache_read": 912,
+						"cache_write": 0,
+						"cost_reported": 0.00064802,
+						"input": 1720,
+						"other_models": {},
+						"output": 992,
+						"thinking": 406
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "gallery|plain|6",
+			"ms": 6857,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "gallery"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 8781,
+					"pass": true,
+					"usage": {
+						"cache_read": 903,
+						"cache_write": 0,
+						"cost_reported": 0.00084953,
+						"input": 1702,
+						"other_models": {},
+						"output": 1397,
+						"thinking": 652
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "grids|plain|7",
+			"ms": 8781,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "grids"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 15502,
+					"pass": true,
+					"usage": {
+						"cache_read": 1538,
+						"cache_write": 0,
+						"cost_reported": 0.0017443799999999998,
+						"input": 2337,
+						"other_models": {},
+						"output": 3174,
+						"thinking": 2439
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "grids|click|10",
+			"ms": 15502,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "grids"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6363,
+					"pass": true,
+					"usage": {
+						"cache_read": 869,
+						"cache_write": 0,
+						"cost_reported": 0.00046929,
+						"input": 1634,
+						"other_models": {},
+						"output": 644,
+						"thinking": 215
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "theme|plain|9",
+			"ms": 6363,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "theme"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 17876,
+					"pass": true,
+					"usage": {
+						"cache_read": 1611,
+						"cache_write": 0,
+						"cost_reported": 0.0018719099999999999,
+						"input": 2483,
+						"other_models": {},
+						"output": 3413,
+						"thinking": 3012
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "files|click|10",
+			"ms": 17876,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "files"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 11179,
+					"pass": true,
+					"usage": {
+						"cache_read": 990,
+						"cache_write": 0,
+						"cost_reported": 0.0009886,
+						"input": 1876,
+						"other_models": {},
+						"output": 1656,
+						"thinking": 970
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "shrink|plain|7",
+			"ms": 11179,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "shrink"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 11945,
+					"pass": true,
+					"usage": {
+						"cache_read": 990,
+						"cache_write": 0,
+						"cost_reported": 0.0010756,
+						"input": 1876,
+						"other_models": {},
+						"output": 1830,
+						"thinking": 1233
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "shrink|plain|1",
+			"ms": 11945,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "shrink"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 15981,
+					"pass": true,
+					"usage": {
+						"cache_read": 1538,
+						"cache_write": 0,
+						"cost_reported": 0.00163588,
+						"input": 2337,
+						"other_models": {},
+						"output": 2957,
+						"thinking": 2230
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "grids|click|9",
+			"ms": 15981,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "grids"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6986,
+					"pass": true,
+					"usage": {
+						"cache_read": 869,
+						"cache_write": 0,
+						"cost_reported": 0.00045429,
+						"input": 1634,
+						"other_models": {},
+						"output": 614,
+						"thinking": 180
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "theme|plain|1",
+			"ms": 6986,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "theme"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 16944,
+					"pass": true,
+					"usage": {
+						"cache_read": 1038,
+						"cache_write": 0,
+						"cost_reported": 0.0015548799999999998,
+						"input": 1972,
+						"other_models": {},
+						"output": 2778,
+						"thinking": 1910
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "article|plain|7",
+			"ms": 16944,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "article"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 9859,
+					"pass": true,
+					"usage": {
+						"cache_read": 990,
+						"cache_write": 0,
+						"cost_reported": 0.0008585999999999999,
+						"input": 1876,
+						"other_models": {},
+						"output": 1396,
+						"thinking": 754
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "shrink|plain|2",
+			"ms": 9859,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "shrink"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 7704,
+					"pass": true,
+					"usage": {
+						"cache_read": 869,
+						"cache_write": 0,
+						"cost_reported": 0.00048829,
+						"input": 1634,
+						"other_models": {},
+						"output": 682,
+						"thinking": 247
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "theme|plain|10",
+			"ms": 7704,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "theme"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 13610,
+					"pass": true,
+					"usage": {
+						"cache_read": 1038,
+						"cache_write": 0,
+						"cost_reported": 0.0012138799999999999,
+						"input": 1972,
+						"other_models": {},
+						"output": 2096,
+						"thinking": 1287
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "article|plain|5",
+			"ms": 13610,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "article"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 10862,
+					"pass": true,
+					"usage": {
+						"cache_read": 1038,
+						"cache_write": 0,
+						"cost_reported": 0.00093738,
+						"input": 1972,
+						"other_models": {},
+						"output": 1543,
+						"thinking": 616
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "article|plain|8",
+			"ms": 10862,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "article"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6556,
+					"pass": true,
+					"usage": {
+						"cache_read": 869,
+						"cache_write": 0,
+						"cost_reported": 0.00046529,
+						"input": 1634,
+						"other_models": {},
+						"output": 636,
+						"thinking": 207
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "theme|plain|6",
+			"ms": 6556,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "theme"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 8927,
+					"pass": true,
+					"usage": {
+						"cache_read": 903,
+						"cache_write": 0,
+						"cost_reported": 0.00088053,
+						"input": 1702,
+						"other_models": {},
+						"output": 1459,
+						"thinking": 476
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "grids|plain|5",
+			"ms": 8927,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "grids"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 9224,
+					"pass": true,
+					"usage": {
+						"cache_read": 1260,
+						"cache_write": 0,
+						"cost_reported": 0.0008078,
+						"input": 2416,
+						"other_models": {},
+						"output": 1235,
+						"thinking": 996
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-nav|plain|5",
+			"ms": 9224,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "edit-nav"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 11317,
+					"pass": true,
+					"usage": {
+						"cache_read": 990,
+						"cache_write": 0,
+						"cost_reported": 0.0010031,
+						"input": 1876,
+						"other_models": {},
+						"output": 1685,
+						"thinking": 1000
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "shrink|plain|3",
+			"ms": 11317,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "shrink"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 11017,
+					"pass": true,
+					"usage": {
+						"cache_read": 976,
+						"cache_write": 0,
+						"cost_reported": 0.0010785600000000001,
+						"input": 1848,
+						"other_models": {},
+						"output": 1839,
+						"thinking": 1437
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "files|plain|4",
+			"ms": 11017,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "files"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 10108,
+					"pass": true,
+					"usage": {
+						"cache_read": 913,
+						"cache_write": 0,
+						"cost_reported": 0.0009131300000000001,
+						"input": 1722,
+						"other_models": {},
+						"output": 1522,
+						"thinking": 701
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "cq|plain|2",
+			"ms": 10108,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "cq"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6137,
+					"pass": true,
+					"usage": {
+						"cache_read": 869,
+						"cache_write": 0,
+						"cost_reported": 0.00042129000000000005,
+						"input": 1634,
+						"other_models": {},
+						"output": 548,
+						"thinking": 111
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "theme|plain|8",
+			"ms": 6137,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "theme"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 20911,
+					"pass": true,
+					"usage": {
+						"cache_read": 1611,
+						"cache_write": 0,
+						"cost_reported": 0.0021114099999999998,
+						"input": 2483,
+						"other_models": {},
+						"output": 3892,
+						"thinking": 3526
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "files|click|4",
+			"ms": 20911,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "files"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 19125,
+					"pass": true,
+					"usage": {
+						"cache_read": 703,
+						"cache_write": 844,
+						"cost_reported": 0.00225823,
+						"input": 2355,
+						"other_models": {},
+						"output": 3879,
+						"thinking": 3463
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "gallery|click|2",
+			"ms": 19125,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "gallery"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 10232,
+					"pass": true,
+					"usage": {
+						"cache_read": 976,
+						"cache_write": 0,
+						"cost_reported": 0.00097756,
+						"input": 1848,
+						"other_models": {},
+						"output": 1637,
+						"thinking": 1247
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "files|plain|2",
+			"ms": 10232,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "files"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 16800,
+					"pass": true,
+					"usage": {
+						"cache_read": 1547,
+						"cache_write": 0,
+						"cost_reported": 0.00186787,
+						"input": 2355,
+						"other_models": {},
+						"output": 3419,
+						"thinking": 2882
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "gallery|click|1",
+			"ms": 16800,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "gallery"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 9768,
+					"pass": true,
+					"usage": {
+						"cache_read": 1260,
+						"cache_write": 0,
+						"cost_reported": 0.0008913,
+						"input": 2416,
+						"other_models": {},
+						"output": 1402,
+						"thinking": 1057
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-nav|plain|2",
+			"ms": 9768,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "edit-nav"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 16406,
+					"pass": true,
+					"usage": {
+						"cache_read": 1538,
+						"cache_write": 0,
+						"cost_reported": 0.00177638,
+						"input": 2337,
+						"other_models": {},
+						"output": 3238,
+						"thinking": 2559
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "grids|click|3",
+			"ms": 16406,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "grids"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 8249,
+					"pass": true,
+					"usage": {
+						"cache_read": 912,
+						"cache_write": 0,
+						"cost_reported": 0.0008035200000000001,
+						"input": 1720,
+						"other_models": {},
+						"output": 1303,
+						"thinking": 774
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "gallery|plain|8",
+			"ms": 8249,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "gallery"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 9818,
+					"pass": true,
+					"usage": {
+						"cache_read": 903,
+						"cache_write": 0,
+						"cost_reported": 0.0008515300000000001,
+						"input": 1702,
+						"other_models": {},
+						"output": 1401,
+						"thinking": 685
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "grids|plain|10",
+			"ms": 9818,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "grids"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 21349,
+					"pass": true,
+					"usage": {
+						"cache_read": 1625,
+						"cache_write": 0,
+						"cost_reported": 0.00222045,
+						"input": 2511,
+						"other_models": {},
+						"output": 4107,
+						"thinking": 3656
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "shrink|click|10",
+			"ms": 21349,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "shrink"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 17827,
+					"pass": true,
+					"usage": {
+						"cache_read": 1782,
+						"cache_write": 0,
+						"cost_reported": 0.00181172,
+						"input": 2825,
+						"other_models": {},
+						"output": 3255,
+						"thinking": 2970
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-nav|click|3",
+			"ms": 17827,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "edit-nav"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6284,
+					"pass": true,
+					"usage": {
+						"cache_read": 869,
+						"cache_write": 0,
+						"cost_reported": 0.00045329,
+						"input": 1634,
+						"other_models": {},
+						"output": 612,
+						"thinking": 185
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "theme|plain|3",
+			"ms": 6284,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "theme"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 9146,
+					"pass": true,
+					"usage": {
+						"cache_read": 903,
+						"cache_write": 0,
+						"cost_reported": 0.0007440300000000001,
+						"input": 1702,
+						"other_models": {},
+						"output": 1186,
+						"thinking": 535
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "grids|plain|6",
+			"ms": 9146,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "grids"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 8782,
+					"pass": true,
+					"usage": {
+						"cache_read": 990,
+						"cache_write": 0,
+						"cost_reported": 0.0008751,
+						"input": 1876,
+						"other_models": {},
+						"output": 1429,
+						"thinking": 828
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "shrink|plain|6",
+			"ms": 8782,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "shrink"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 17079,
+					"pass": true,
+					"usage": {
+						"cache_read": 1538,
+						"cache_write": 0,
+						"cost_reported": 0.0018148799999999998,
+						"input": 2337,
+						"other_models": {},
+						"output": 3315,
+						"thinking": 2597
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "grids|click|7",
+			"ms": 17079,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "grids"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 11650,
+					"pass": true,
+					"usage": {
+						"cache_read": 903,
+						"cache_write": 0,
+						"cost_reported": 0.0013165299999999998,
+						"input": 1702,
+						"other_models": {},
+						"output": 2331,
+						"thinking": 1521
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "grids|plain|3",
+			"ms": 11650,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "grids"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 10285,
+					"pass": true,
+					"usage": {
+						"cache_read": 976,
+						"cache_write": 0,
+						"cost_reported": 0.00108556,
+						"input": 1848,
+						"other_models": {},
+						"output": 1853,
+						"thinking": 1499
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "files|plain|1",
+			"ms": 10285,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "files"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 10917,
+					"pass": true,
+					"usage": {
+						"cache_read": 1504,
+						"cache_write": 0,
+						"cost_reported": 0.00112864,
+						"input": 2269,
+						"other_models": {},
+						"output": 1950,
+						"thinking": 1686
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "theme|click|6",
+			"ms": 10917,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "theme"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 16265,
+					"pass": true,
+					"usage": {
+						"cache_read": 1538,
+						"cache_write": 0,
+						"cost_reported": 0.0019228799999999999,
+						"input": 2337,
+						"other_models": {},
+						"output": 3531,
+						"thinking": 2821
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "grids|click|5",
+			"ms": 16265,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "grids"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 7133,
+					"pass": true,
+					"usage": {
+						"cache_read": 1260,
+						"cache_write": 0,
+						"cost_reported": 0.0007883,
+						"input": 2416,
+						"other_models": {},
+						"output": 1196,
+						"thinking": 866
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-nav|plain|8",
+			"ms": 7133,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "edit-nav"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 39205,
+					"pass": true,
+					"usage": {
+						"cache_read": 1673,
+						"cache_write": 0,
+						"cost_reported": 0.004416730000000001,
+						"input": 2607,
+						"other_models": {},
+						"output": 8489,
+						"thinking": 7885
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "article|click|4",
+			"ms": 39205,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "article"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 19232,
+					"pass": true,
+					"usage": {
+						"cache_read": 1625,
+						"cache_write": 0,
+						"cost_reported": 0.00206195,
+						"input": 2511,
+						"other_models": {},
+						"output": 3790,
+						"thinking": 3236
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "shrink|click|2",
+			"ms": 19232,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "shrink"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 7199,
+					"pass": true,
+					"usage": {
+						"cache_read": 912,
+						"cache_write": 0,
+						"cost_reported": 0.0007170200000000001,
+						"input": 1720,
+						"other_models": {},
+						"output": 1130,
+						"thinking": 564
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "gallery|plain|3",
+			"ms": 7199,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "gallery"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6893,
+					"pass": true,
+					"usage": {
+						"cache_read": 903,
+						"cache_write": 0,
+						"cost_reported": 0.00075103,
+						"input": 1702,
+						"other_models": {},
+						"output": 1200,
+						"thinking": 454
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "grids|plain|4",
+			"ms": 6893,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "grids"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 11238,
+					"pass": true,
+					"usage": {
+						"cache_read": 1038,
+						"cache_write": 0,
+						"cost_reported": 0.0012163799999999998,
+						"input": 1972,
+						"other_models": {},
+						"output": 2101,
+						"thinking": 1161
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "article|plain|4",
+			"ms": 11238,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "article"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 20439,
+					"pass": true,
+					"usage": {
+						"cache_read": 1625,
+						"cache_write": 0,
+						"cost_reported": 0.00228845,
+						"input": 2511,
+						"other_models": {},
+						"output": 4243,
+						"thinking": 3752
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "shrink|click|3",
+			"ms": 20439,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "shrink"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 12267,
+					"pass": true,
+					"usage": {
+						"cache_read": 1504,
+						"cache_write": 0,
+						"cost_reported": 0.0014051399999999998,
+						"input": 2269,
+						"other_models": {},
+						"output": 2503,
+						"thinking": 2242
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "theme|click|10",
+			"ms": 12267,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "theme"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 10748,
+					"pass": true,
+					"usage": {
+						"cache_read": 1504,
+						"cache_write": 0,
+						"cost_reported": 0.0012471399999999999,
+						"input": 2269,
+						"other_models": {},
+						"output": 2187,
+						"thinking": 1912
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "theme|click|8",
+			"ms": 10748,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "theme"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6375,
+					"pass": true,
+					"usage": {
+						"cache_read": 869,
+						"cache_write": 0,
+						"cost_reported": 0.0006397899999999999,
+						"input": 1634,
+						"other_models": {},
+						"output": 985,
+						"thinking": 557
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "theme|plain|4",
+			"ms": 6375,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "theme"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 10258,
+					"pass": true,
+					"usage": {
+						"cache_read": 990,
+						"cache_write": 0,
+						"cost_reported": 0.0010726,
+						"input": 1876,
+						"other_models": {},
+						"output": 1824,
+						"thinking": 1105
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "shrink|plain|8",
+			"ms": 10258,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "shrink"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 29519,
+					"pass": true,
+					"usage": {
+						"cache_read": 1673,
+						"cache_write": 0,
+						"cost_reported": 0.00344173,
+						"input": 2607,
+						"other_models": {},
+						"output": 6539,
+						"thinking": 5973
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "article|click|2",
+			"ms": 29519,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "article"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 16059,
+					"pass": true,
+					"usage": {
+						"cache_read": 1547,
+						"cache_write": 0,
+						"cost_reported": 0.00182937,
+						"input": 2355,
+						"other_models": {},
+						"output": 3342,
+						"thinking": 2786
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "gallery|click|6",
+			"ms": 16059,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "gallery"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 15290,
+					"pass": true,
+					"usage": {
+						"cache_read": 1547,
+						"cache_write": 0,
+						"cost_reported": 0.0017233700000000001,
+						"input": 2355,
+						"other_models": {},
+						"output": 3130,
+						"thinking": 2568
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "gallery|click|10",
+			"ms": 15290,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "gallery"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 13616,
+					"pass": true,
+					"usage": {
+						"cache_read": 1548,
+						"cache_write": 0,
+						"cost_reported": 0.0014824799999999998,
+						"input": 2357,
+						"other_models": {},
+						"output": 2648,
+						"thinking": 2188
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "cq|click|3",
+			"ms": 13616,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "cq"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 18596,
+					"pass": true,
+					"usage": {
+						"cache_read": 1625,
+						"cache_write": 0,
+						"cost_reported": 0.0021599500000000003,
+						"input": 2511,
+						"other_models": {},
+						"output": 3986,
+						"thinking": 3593
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "shrink|click|1",
+			"ms": 18596,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "shrink"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 10830,
+					"pass": true,
+					"usage": {
+						"cache_read": 1504,
+						"cache_write": 0,
+						"cost_reported": 0.00123514,
+						"input": 2269,
+						"other_models": {},
+						"output": 2163,
+						"thinking": 1901
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "theme|click|7",
+			"ms": 10830,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "theme"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 16217,
+					"pass": true,
+					"usage": {
+						"cache_read": 1625,
+						"cache_write": 0,
+						"cost_reported": 0.00180995,
+						"input": 2511,
+						"other_models": {},
+						"output": 3286,
+						"thinking": 2802
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "shrink|click|9",
+			"ms": 16217,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "shrink"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 28771,
+					"pass": true,
+					"usage": {
+						"cache_read": 1611,
+						"cache_write": 0,
+						"cost_reported": 0.0032944100000000002,
+						"input": 2483,
+						"other_models": {},
+						"output": 6258,
+						"thinking": 5887
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "files|click|8",
+			"ms": 28771,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "files"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6838,
+					"pass": true,
+					"usage": {
+						"cache_read": 976,
+						"cache_write": 0,
+						"cost_reported": 0.00067456,
+						"input": 1848,
+						"other_models": {},
+						"output": 1031,
+						"thinking": 591
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "files|plain|10",
+			"ms": 6838,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "files"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 21825,
+					"pass": true,
+					"usage": {
+						"cache_read": 1547,
+						"cache_write": 0,
+						"cost_reported": 0.0025358700000000004,
+						"input": 2355,
+						"other_models": {},
+						"output": 4755,
+						"thinking": 4359
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "gallery|click|7",
+			"ms": 21825,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "gallery"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 27652,
+					"pass": true,
+					"usage": {
+						"cache_read": 1625,
+						"cache_write": 0,
+						"cost_reported": 0.0031984500000000003,
+						"input": 2511,
+						"other_models": {},
+						"output": 6063,
+						"thinking": 5643
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "shrink|click|5",
+			"ms": 27652,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "shrink"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 9170,
+					"pass": true,
+					"usage": {
+						"cache_read": 976,
+						"cache_write": 0,
+						"cost_reported": 0.00095856,
+						"input": 1848,
+						"other_models": {},
+						"output": 1599,
+						"thinking": 1022
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "files|plain|7",
+			"ms": 9170,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "files"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 4282,
+					"pass": true,
+					"usage": {
+						"cache_read": 912,
+						"cache_write": 0,
+						"cost_reported": 0.00045902000000000003,
+						"input": 1720,
+						"other_models": {},
+						"output": 614,
+						"thinking": 0
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "gallery|plain|5",
+			"ms": 4282,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "gallery"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 20505,
+					"pass": true,
+					"usage": {
+						"cache_read": 1625,
+						"cache_write": 0,
+						"cost_reported": 0.0022934500000000003,
+						"input": 2511,
+						"other_models": {},
+						"output": 4253,
+						"thinking": 3836
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "shrink|click|8",
+			"ms": 20505,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "shrink"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 21109,
+					"pass": true,
+					"usage": {
+						"cache_read": 1548,
+						"cache_write": 0,
+						"cost_reported": 0.00235948,
+						"input": 2357,
+						"other_models": {},
+						"output": 4402,
+						"thinking": 3949
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "cq|click|1",
+			"ms": 21109,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "cq"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 19489,
+					"pass": true,
+					"usage": {
+						"cache_read": 1673,
+						"cache_write": 0,
+						"cost_reported": 0.00229373,
+						"input": 2607,
+						"other_models": {},
+						"output": 4243,
+						"thinking": 3655
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "article|click|5",
+			"ms": 19489,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "article"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 8099,
+					"pass": true,
+					"usage": {
+						"cache_read": 990,
+						"cache_write": 0,
+						"cost_reported": 0.0008736,
+						"input": 1876,
+						"other_models": {},
+						"output": 1426,
+						"thinking": 829
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "shrink|plain|4",
+			"ms": 8099,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "shrink"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 8761,
+					"pass": true,
+					"usage": {
+						"cache_read": 1260,
+						"cache_write": 0,
+						"cost_reported": 0.0009223,
+						"input": 2416,
+						"other_models": {},
+						"output": 1464,
+						"thinking": 1246
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-nav|plain|10",
+			"ms": 8761,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "edit-nav"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 20467,
+					"pass": true,
+					"usage": {
+						"cache_read": 1625,
+						"cache_write": 0,
+						"cost_reported": 0.0023034500000000003,
+						"input": 2511,
+						"other_models": {},
+						"output": 4273,
+						"thinking": 3824
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "shrink|click|4",
+			"ms": 20467,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "shrink"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 27316,
+					"pass": true,
+					"usage": {
+						"cache_read": 1673,
+						"cache_write": 0,
+						"cost_reported": 0.00316973,
+						"input": 2607,
+						"other_models": {},
+						"output": 5995,
+						"thinking": 5390
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "article|click|8",
+			"ms": 27316,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "article"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 19948,
+					"pass": true,
+					"usage": {
+						"cache_read": 1547,
+						"cache_write": 0,
+						"cost_reported": 0.0023693700000000004,
+						"input": 2355,
+						"other_models": {},
+						"output": 4422,
+						"thinking": 4001
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "gallery|click|4",
+			"ms": 19948,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "gallery"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 8347,
+					"pass": true,
+					"usage": {
+						"cache_read": 913,
+						"cache_write": 0,
+						"cost_reported": 0.00091863,
+						"input": 1722,
+						"other_models": {},
+						"output": 1533,
+						"thinking": 746
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "cq|plain|10",
+			"ms": 8347,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "cq"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 24791,
+					"pass": true,
+					"usage": {
+						"cache_read": 1673,
+						"cache_write": 0,
+						"cost_reported": 0.00296773,
+						"input": 2607,
+						"other_models": {},
+						"output": 5591,
+						"thinking": 4976
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "article|click|9",
+			"ms": 24791,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "article"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 10512,
+					"pass": true,
+					"usage": {
+						"cache_read": 990,
+						"cache_write": 0,
+						"cost_reported": 0.0012615999999999999,
+						"input": 1876,
+						"other_models": {},
+						"output": 2202,
+						"thinking": 1550
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "shrink|plain|5",
+			"ms": 10512,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "shrink"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 15307,
+					"pass": true,
+					"usage": {
+						"cache_read": 1782,
+						"cache_write": 0,
+						"cost_reported": 0.00174122,
+						"input": 2825,
+						"other_models": {},
+						"output": 3114,
+						"thinking": 2819
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-nav|click|8",
+			"ms": 15307,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "edit-nav"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 12880,
+					"pass": true,
+					"usage": {
+						"cache_read": 913,
+						"cache_write": 0,
+						"cost_reported": 0.0014871299999999997,
+						"input": 1722,
+						"other_models": {},
+						"output": 2670,
+						"thinking": 1856
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "cq|plain|5",
+			"ms": 12880,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "cq"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 18869,
+					"pass": true,
+					"usage": {
+						"cache_read": 1547,
+						"cache_write": 0,
+						"cost_reported": 0.00220737,
+						"input": 2355,
+						"other_models": {},
+						"output": 4098,
+						"thinking": 3691
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "gallery|click|8",
+			"ms": 18869,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "gallery"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 19949,
+					"pass": true,
+					"usage": {
+						"cache_read": 1547,
+						"cache_write": 0,
+						"cost_reported": 0.0024148700000000004,
+						"input": 2355,
+						"other_models": {},
+						"output": 4513,
+						"thinking": 3988
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "gallery|click|3",
+			"ms": 19949,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "gallery"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6926,
+					"pass": true,
+					"usage": {
+						"cache_read": 912,
+						"cache_write": 0,
+						"cost_reported": 0.0007515200000000001,
+						"input": 1720,
+						"other_models": {},
+						"output": 1199,
+						"thinking": 685
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "gallery|plain|7",
+			"ms": 6926,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "gallery"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 8268,
+					"pass": true,
+					"usage": {
+						"cache_read": 913,
+						"cache_write": 0,
+						"cost_reported": 0.00091913,
+						"input": 1722,
+						"other_models": {},
+						"output": 1534,
+						"thinking": 736
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "cq|plain|8",
+			"ms": 8268,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "cq"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 15468,
+					"pass": true,
+					"usage": {
+						"cache_read": 1547,
+						"cache_write": 0,
+						"cost_reported": 0.00181287,
+						"input": 2355,
+						"other_models": {},
+						"output": 3309,
+						"thinking": 2753
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "gallery|click|9",
+			"ms": 15468,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "gallery"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 19026,
+					"pass": true,
+					"usage": {
+						"cache_read": 1611,
+						"cache_write": 0,
+						"cost_reported": 0.0021679100000000003,
+						"input": 2483,
+						"other_models": {},
+						"output": 4005,
+						"thinking": 3641
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "files|click|2",
+			"ms": 19026,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "files"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 7028,
+					"pass": true,
+					"usage": {
+						"cache_read": 912,
+						"cache_write": 0,
+						"cost_reported": 0.0007515200000000001,
+						"input": 1720,
+						"other_models": {},
+						"output": 1199,
+						"thinking": 642
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "gallery|plain|1",
+			"ms": 7028,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "gallery"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 8174,
+					"pass": true,
+					"usage": {
+						"cache_read": 903,
+						"cache_write": 0,
+						"cost_reported": 0.00092253,
+						"input": 1702,
+						"other_models": {},
+						"output": 1543,
+						"thinking": 700
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "grids|plain|8",
+			"ms": 8174,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "grids"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 14582,
+					"pass": true,
+					"usage": {
+						"cache_read": 1548,
+						"cache_write": 0,
+						"cost_reported": 0.00162898,
+						"input": 2357,
+						"other_models": {},
+						"output": 2941,
+						"thinking": 2524
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "cq|click|10",
+			"ms": 14582,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "cq"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6923,
+					"pass": true,
+					"usage": {
+						"cache_read": 913,
+						"cache_write": 0,
+						"cost_reported": 0.00071013,
+						"input": 1722,
+						"other_models": {},
+						"output": 1116,
+						"thinking": 451
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "cq|plain|7",
+			"ms": 6923,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "cq"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 7300,
+					"pass": true,
+					"usage": {
+						"cache_read": 1260,
+						"cache_write": 0,
+						"cost_reported": 0.0008173000000000001,
+						"input": 2416,
+						"other_models": {},
+						"output": 1254,
+						"thinking": 919
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-nav|plain|1",
+			"ms": 7300,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "edit-nav"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 10991,
+					"pass": true,
+					"usage": {
+						"cache_read": 1038,
+						"cache_write": 0,
+						"cost_reported": 0.0012698799999999997,
+						"input": 1972,
+						"other_models": {},
+						"output": 2208,
+						"thinking": 1338
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "article|plain|6",
+			"ms": 10991,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "article"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 16555,
+					"pass": true,
+					"usage": {
+						"cache_read": 1782,
+						"cache_write": 0,
+						"cost_reported": 0.00195772,
+						"input": 2825,
+						"other_models": {},
+						"output": 3547,
+						"thinking": 3263
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-nav|click|9",
+			"ms": 16555,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "edit-nav"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 7984,
+					"pass": true,
+					"usage": {
+						"cache_read": 903,
+						"cache_write": 0,
+						"cost_reported": 0.0008220300000000001,
+						"input": 1702,
+						"other_models": {},
+						"output": 1342,
+						"thinking": 698
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "grids|plain|9",
+			"ms": 7984,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "grids"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 11515,
+					"pass": true,
+					"usage": {
+						"cache_read": 1038,
+						"cache_write": 0,
+						"cost_reported": 0.0013263799999999998,
+						"input": 1972,
+						"other_models": {},
+						"output": 2321,
+						"thinking": 1524
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "article|plain|10",
+			"ms": 11515,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "article"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 15506,
+					"pass": true,
+					"usage": {
+						"cache_read": 1782,
+						"cache_write": 0,
+						"cost_reported": 0.0017767199999999999,
+						"input": 2825,
+						"other_models": {},
+						"output": 3185,
+						"thinking": 2894
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-nav|click|7",
+			"ms": 15506,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "edit-nav"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 11619,
+					"pass": true,
+					"usage": {
+						"cache_read": 913,
+						"cache_write": 0,
+						"cost_reported": 0.0012881299999999997,
+						"input": 1722,
+						"other_models": {},
+						"output": 2272,
+						"thinking": 1422
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "cq|plain|3",
+			"ms": 11619,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "cq"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 18088,
+					"pass": true,
+					"usage": {
+						"cache_read": 1611,
+						"cache_write": 0,
+						"cost_reported": 0.00206391,
+						"input": 2483,
+						"other_models": {},
+						"output": 3797,
+						"thinking": 3421
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "files|click|1",
+			"ms": 18088,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "files"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6941,
+					"pass": true,
+					"usage": {
+						"cache_read": 913,
+						"cache_write": 0,
+						"cost_reported": 0.00078563,
+						"input": 1722,
+						"other_models": {},
+						"output": 1267,
+						"thinking": 439
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "cq|plain|1",
+			"ms": 6941,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "cq"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 10881,
+					"pass": true,
+					"usage": {
+						"cache_read": 1782,
+						"cache_write": 0,
+						"cost_reported": 0.00123822,
+						"input": 2825,
+						"other_models": {},
+						"output": 2108,
+						"thinking": 1826
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-nav|click|10",
+			"ms": 10881,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "edit-nav"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 9377,
+					"pass": true,
+					"usage": {
+						"cache_read": 976,
+						"cache_write": 0,
+						"cost_reported": 0.00109306,
+						"input": 1848,
+						"other_models": {},
+						"output": 1868,
+						"thinking": 1293
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "files|plain|9",
+			"ms": 9377,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "files"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 10352,
+					"pass": true,
+					"usage": {
+						"cache_read": 1504,
+						"cache_write": 0,
+						"cost_reported": 0.0011371399999999998,
+						"input": 2269,
+						"other_models": {},
+						"output": 1967,
+						"thinking": 1666
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "theme|click|1",
+			"ms": 10352,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "theme"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 25997,
+					"pass": true,
+					"usage": {
+						"cache_read": 1548,
+						"cache_write": 0,
+						"cost_reported": 0.00301498,
+						"input": 2357,
+						"other_models": {},
+						"output": 5713,
+						"thinking": 5249
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "cq|click|7",
+			"ms": 25997,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "cq"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 9318,
+					"pass": true,
+					"usage": {
+						"cache_read": 976,
+						"cache_write": 0,
+						"cost_reported": 0.00105056,
+						"input": 1848,
+						"other_models": {},
+						"output": 1783,
+						"thinking": 1374
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "files|plain|5",
+			"ms": 9318,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "files"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 21966,
+					"pass": true,
+					"usage": {
+						"cache_read": 1611,
+						"cache_write": 0,
+						"cost_reported": 0.0025599100000000003,
+						"input": 2483,
+						"other_models": {},
+						"output": 4789,
+						"thinking": 4427
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "files|click|3",
+			"ms": 21966,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "files"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 7353,
+					"pass": true,
+					"usage": {
+						"cache_read": 1260,
+						"cache_write": 0,
+						"cost_reported": 0.0008528,
+						"input": 2416,
+						"other_models": {},
+						"output": 1325,
+						"thinking": 983
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-nav|plain|4",
+			"ms": 7353,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "edit-nav"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 14674,
+					"pass": true,
+					"usage": {
+						"cache_read": 1538,
+						"cache_write": 0,
+						"cost_reported": 0.0017753799999999998,
+						"input": 2337,
+						"other_models": {},
+						"output": 3236,
+						"thinking": 2517
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "grids|click|1",
+			"ms": 14674,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "grids"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 12112,
+					"pass": true,
+					"usage": {
+						"cache_read": 1504,
+						"cache_write": 0,
+						"cost_reported": 0.00136064,
+						"input": 2269,
+						"other_models": {},
+						"output": 2414,
+						"thinking": 2139
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "theme|click|2",
+			"ms": 12112,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "theme"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 7790,
+					"pass": true,
+					"usage": {
+						"cache_read": 912,
+						"cache_write": 0,
+						"cost_reported": 0.0008035200000000001,
+						"input": 1720,
+						"other_models": {},
+						"output": 1303,
+						"thinking": 731
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "gallery|plain|4",
+			"ms": 7790,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "gallery"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 21009,
+					"pass": true,
+					"usage": {
+						"cache_read": 1547,
+						"cache_write": 0,
+						"cost_reported": 0.00246137,
+						"input": 2355,
+						"other_models": {},
+						"output": 4606,
+						"thinking": 4188
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "gallery|click|5",
+			"ms": 21009,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "gallery"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 9904,
+					"pass": true,
+					"usage": {
+						"cache_read": 1504,
+						"cache_write": 0,
+						"cost_reported": 0.00105264,
+						"input": 2269,
+						"other_models": {},
+						"output": 1798,
+						"thinking": 1520
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "theme|click|5",
+			"ms": 9904,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "theme"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 8443,
+					"pass": true,
+					"usage": {
+						"cache_read": 903,
+						"cache_write": 0,
+						"cost_reported": 0.0009465300000000001,
+						"input": 1702,
+						"other_models": {},
+						"output": 1591,
+						"thinking": 620
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "grids|plain|1",
+			"ms": 8443,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "grids"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 33257,
+					"pass": true,
+					"usage": {
+						"cache_read": 1038,
+						"cache_write": 0,
+						"cost_reported": 0.0012933799999999998,
+						"input": 1972,
+						"other_models": {},
+						"output": 2255,
+						"thinking": 1336
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "article|plain|1",
+			"ms": 33257,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "article"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 11430,
+					"pass": true,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 957,
+						"cost_reported": 0.0014238,
+						"input": 1810,
+						"other_models": {},
+						"output": 2170,
+						"thinking": 1428
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "form|plain|10",
+			"ms": 11430,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "form"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 5129,
+					"pass": true,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 922,
+						"cost_reported": 0.0006473,
+						"input": 1740,
+						"other_models": {},
+						"output": 638,
+						"thinking": 0
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "states|plain|2",
+			"ms": 5129,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "states"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "dead-token" ],
+					"failed": [ "#badge position", "#badge corner" ],
+					"ms": 9226,
+					"pass": false,
+					"usage": {
+						"cache_read": 703,
+						"cache_write": 1102,
+						"cost_reported": 0.00117763,
+						"input": 2871,
+						"other_models": {},
+						"output": 1563,
+						"thinking": 1232
+					}
+				},
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 9531,
+					"pass": true,
+					"usage": {
+						"cache_read": 1805,
+						"cache_write": 1714,
+						"cost_reported": 0.00116755,
+						"input": 2900,
+						"other_models": {},
+						"output": 1613,
+						"thinking": 1305
+					}
+				}
+			],
+			"categories": [ "dead-token" ],
+			"failed": [ "#badge position", "#badge corner" ],
+			"holdout": false,
+			"key": "edit-card|click|1",
+			"ms": 18757,
+			"pass1": false,
+			"pass2": true,
+			"run": 1,
+			"task": "edit-card"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 23199,
+					"pass": true,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 876,
+						"cost_reported": 0.002505,
+						"input": 1648,
+						"other_models": {},
+						"output": 4381,
+						"thinking": 606
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "layout|plain|9",
+			"ms": 23199,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "layout"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 5708,
+					"pass": true,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 920,
+						"cost_reported": 0.0007297,
+						"input": 1736,
+						"other_models": {},
+						"output": 804,
+						"thinking": 173
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "card|plain|4",
+			"ms": 5708,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "card"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 5692,
+					"pass": true,
+					"usage": {
+						"cache_read": 920,
+						"cache_write": 0,
+						"cost_reported": 0.0005239000000000001,
+						"input": 1736,
+						"other_models": {},
+						"output": 742,
+						"thinking": 90
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "card|plain|5",
+			"ms": 5692,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "card"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 18892,
+					"pass": true,
+					"usage": {
+						"cache_read": 703,
+						"cache_write": 1168,
+						"cost_reported": 0.00231243,
+						"input": 3003,
+						"other_models": {},
+						"output": 3793,
+						"thinking": 3250
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "edit-table|click|8",
+			"ms": 18892,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "edit-table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 9953,
+					"pass": true,
+					"usage": {
+						"cache_read": 1229,
+						"cache_write": 0,
+						"cost_reported": 0.0011213899999999999,
+						"input": 2354,
+						"other_models": {},
+						"output": 1869,
+						"thinking": 1247
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "edit-table|plain|9",
+			"ms": 9953,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "edit-table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 12039,
+					"pass": true,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 1229,
+						"cost_reported": 0.0015699,
+						"input": 2354,
+						"other_models": {},
+						"output": 2299,
+						"thinking": 1637
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "edit-table|plain|4",
+			"ms": 12039,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "edit-table"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "other" ],
+					"failed": [ "#main fill" ],
+					"ms": 28436,
+					"pass": false,
+					"usage": {
+						"cache_read": 703,
+						"cache_write": 808,
+						"cost_reported": 0.00302793,
+						"input": 2283,
+						"other_models": {},
+						"output": 5440,
+						"thinking": 2621
+					}
+				},
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 13446,
+					"pass": true,
+					"usage": {
+						"cache_read": 1511,
+						"cache_write": 5516,
+						"cost_reported": 0.0028590100000000004,
+						"input": 6408,
+						"other_models": {},
+						"output": 3481,
+						"thinking": 683
+					}
+				}
+			],
+			"categories": [ "other" ],
+			"failed": [ "#main fill" ],
+			"holdout": true,
+			"key": "layout|click|5",
+			"ms": 41882,
+			"pass1": false,
+			"pass2": true,
+			"run": 5,
+			"task": "layout"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 10425,
+					"pass": true,
+					"usage": {
+						"cache_read": 957,
+						"cache_write": 0,
+						"cost_reported": 0.0011574699999999999,
+						"input": 1810,
+						"other_models": {},
+						"output": 2001,
+						"thinking": 1317
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "form|plain|7",
+			"ms": 10425,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "form"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 14090,
+					"pass": true,
+					"usage": {
+						"cache_read": 703,
+						"cache_write": 844,
+						"cost_reported": 0.0017562300000000001,
+						"input": 2355,
+						"other_models": {},
+						"output": 2875,
+						"thinking": 2396
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "modal|click|7",
+			"ms": 14090,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "modal"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6755,
+					"pass": true,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 1314,
+						"cost_reported": 0.0010529,
+						"input": 2524,
+						"other_models": {},
+						"output": 1214,
+						"thinking": 902
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-card|plain|9",
+			"ms": 6755,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "edit-card"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 5746,
+					"pass": true,
+					"usage": {
+						"cache_read": 922,
+						"cache_write": 0,
+						"cost_reported": 0.0006171200000000001,
+						"input": 1740,
+						"other_models": {},
+						"output": 928,
+						"thinking": 306
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "states|plain|9",
+			"ms": 5746,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "states"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 19130,
+					"pass": true,
+					"usage": {
+						"cache_read": 876,
+						"cache_write": 0,
+						"cost_reported": 0.00212406,
+						"input": 1648,
+						"other_models": {},
+						"output": 3952,
+						"thinking": 1356
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "layout|plain|4",
+			"ms": 19130,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "layout"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 4677,
+					"pass": true,
+					"usage": {
+						"cache_read": 922,
+						"cache_write": 0,
+						"cost_reported": 0.00046012,
+						"input": 1740,
+						"other_models": {},
+						"output": 614,
+						"thinking": 0
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "states|plain|7",
+			"ms": 4677,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "states"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 15208,
+					"pass": true,
+					"usage": {
+						"cache_read": 703,
+						"cache_write": 812,
+						"cost_reported": 0.00193913,
+						"input": 2291,
+						"other_models": {},
+						"output": 3260,
+						"thinking": 2962
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "nav|click|8",
+			"ms": 15208,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "nav"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 7821,
+					"pass": true,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 883,
+						"cost_reported": 0.0010846,
+						"input": 1662,
+						"other_models": {},
+						"output": 1536,
+						"thinking": 886
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "table|plain|1",
+			"ms": 7821,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "table"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 34454,
+					"pass": true,
+					"usage": {
+						"cache_read": 703,
+						"cache_write": 889,
+						"cost_reported": 0.00427623,
+						"input": 2445,
+						"other_models": {},
+						"output": 7888,
+						"thinking": 7375
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "form|click|10",
+			"ms": 34454,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "form"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 24210,
+					"pass": true,
+					"usage": {
+						"cache_read": 703,
+						"cache_write": 815,
+						"cost_reported": 0.0028865299999999996,
+						"input": 2297,
+						"other_models": {},
+						"output": 5153,
+						"thinking": 4641
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "table|click|8",
+			"ms": 24210,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6596,
+					"pass": true,
+					"usage": {
+						"cache_read": 920,
+						"cache_write": 0,
+						"cost_reported": 0.0006919000000000001,
+						"input": 1736,
+						"other_models": {},
+						"output": 1078,
+						"thinking": 486
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "card|plain|6",
+			"ms": 6596,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "card"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 26839,
+					"pass": true,
+					"usage": {
+						"cache_read": 1518,
+						"cache_write": 0,
+						"cost_reported": 0.0031371800000000003,
+						"input": 2297,
+						"other_models": {},
+						"output": 5964,
+						"thinking": 5382
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "table|click|1",
+			"ms": 26839,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "table"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 19770,
+					"pass": true,
+					"usage": {
+						"cache_read": 703,
+						"cache_write": 852,
+						"cost_reported": 0.0024351299999999998,
+						"input": 2371,
+						"other_models": {},
+						"output": 4228,
+						"thinking": 3872
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "card|click|4",
+			"ms": 19770,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "card"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 9608,
+					"pass": true,
+					"usage": {
+						"cache_read": 1229,
+						"cache_write": 0,
+						"cost_reported": 0.00118539,
+						"input": 2354,
+						"other_models": {},
+						"output": 1997,
+						"thinking": 1413
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "edit-table|plain|7",
+			"ms": 9608,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "edit-table"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 32940,
+					"pass": true,
+					"usage": {
+						"cache_read": 1592,
+						"cache_write": 0,
+						"cost_reported": 0.00380532,
+						"input": 2445,
+						"other_models": {},
+						"output": 7284,
+						"thinking": 6799
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "form|click|2",
+			"ms": 32940,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "form"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 12071,
+					"pass": true,
+					"usage": {
+						"cache_read": 957,
+						"cache_write": 0,
+						"cost_reported": 0.0016134699999999999,
+						"input": 1810,
+						"other_models": {},
+						"output": 2913,
+						"thinking": 2107
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "form|plain|6",
+			"ms": 12071,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "form"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 7315,
+					"pass": true,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 880,
+						"cost_reported": 0.0009047,
+						"input": 1656,
+						"other_models": {},
+						"output": 1178,
+						"thinking": 635
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "nav|plain|4",
+			"ms": 7315,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "nav"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 17727,
+					"pass": true,
+					"usage": {
+						"cache_read": 1518,
+						"cache_write": 0,
+						"cost_reported": 0.00214018,
+						"input": 2297,
+						"other_models": {},
+						"output": 3970,
+						"thinking": 3166
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "table|click|3",
+			"ms": 17727,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 17688,
+					"pass": true,
+					"usage": {
+						"cache_read": 876,
+						"cache_write": 0,
+						"cost_reported": 0.00194656,
+						"input": 1648,
+						"other_models": {},
+						"output": 3597,
+						"thinking": 578
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "layout|plain|3",
+			"ms": 17688,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "layout"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 32136,
+					"pass": true,
+					"usage": {
+						"cache_read": 1592,
+						"cache_write": 0,
+						"cost_reported": 0.00385282,
+						"input": 2445,
+						"other_models": {},
+						"output": 7379,
+						"thinking": 6991
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "form|click|8",
+			"ms": 32136,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "form"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 7016,
+					"pass": true,
+					"usage": {
+						"cache_read": 883,
+						"cache_write": 0,
+						"cost_reported": 0.0008448300000000001,
+						"input": 1662,
+						"other_models": {},
+						"output": 1392,
+						"thinking": 680
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "table|plain|3",
+			"ms": 7016,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "table"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 16385,
+					"pass": true,
+					"usage": {
+						"cache_read": 703,
+						"cache_write": 854,
+						"cost_reported": 0.00202023,
+						"input": 2375,
+						"other_models": {},
+						"output": 3397,
+						"thinking": 3086
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "states|click|10",
+			"ms": 16385,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "states"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 18741,
+					"pass": true,
+					"usage": {
+						"cache_read": 1547,
+						"cache_write": 0,
+						"cost_reported": 0.0021698700000000004,
+						"input": 2355,
+						"other_models": {},
+						"output": 4023,
+						"thinking": 3535
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "modal|click|9",
+			"ms": 18741,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "modal"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 13434,
+					"pass": true,
+					"usage": {
+						"cache_read": 1555,
+						"cache_write": 0,
+						"cost_reported": 0.0015537499999999998,
+						"input": 2371,
+						"other_models": {},
+						"output": 2789,
+						"thinking": 2439
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "card|click|10",
+			"ms": 13434,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "card"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 17893,
+					"pass": true,
+					"usage": {
+						"cache_read": 1515,
+						"cache_write": 0,
+						"cost_reported": 0.0019773499999999997,
+						"input": 2291,
+						"other_models": {},
+						"output": 3645,
+						"thinking": 3347
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "nav|click|10",
+			"ms": 17893,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "nav"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 15000,
+					"pass": true,
+					"usage": {
+						"cache_read": 1871,
+						"cache_write": 0,
+						"cost_reported": 0.0017660099999999997,
+						"input": 3003,
+						"other_models": {},
+						"output": 3144,
+						"thinking": 2597
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "edit-table|click|9",
+			"ms": 15000,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "edit-table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 7377,
+					"pass": true,
+					"usage": {
+						"cache_read": 880,
+						"cache_write": 0,
+						"cost_reported": 0.0008985,
+						"input": 1656,
+						"other_models": {},
+						"output": 1500,
+						"thinking": 965
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "nav|plain|9",
+			"ms": 7377,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "nav"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 13622,
+					"pass": true,
+					"usage": {
+						"cache_read": 1557,
+						"cache_write": 0,
+						"cost_reported": 0.0016589699999999998,
+						"input": 2375,
+						"other_models": {},
+						"output": 2999,
+						"thinking": 2682
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "states|click|7",
+			"ms": 13622,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "states"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 16037,
+					"pass": true,
+					"usage": {
+						"cache_read": 1557,
+						"cache_write": 0,
+						"cost_reported": 0.0018709699999999998,
+						"input": 2375,
+						"other_models": {},
+						"output": 3423,
+						"thinking": 3082
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "states|click|3",
+			"ms": 16037,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "states"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 14305,
+					"pass": true,
+					"usage": {
+						"cache_read": 1557,
+						"cache_write": 0,
+						"cost_reported": 0.00156947,
+						"input": 2375,
+						"other_models": {},
+						"output": 2820,
+						"thinking": 2481
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "states|click|4",
+			"ms": 14305,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "states"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 17200,
+					"pass": true,
+					"usage": {
+						"cache_read": 1518,
+						"cache_write": 0,
+						"cost_reported": 0.00210268,
+						"input": 2297,
+						"other_models": {},
+						"output": 3895,
+						"thinking": 3103
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "table|click|2",
+			"ms": 17200,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "table"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 41224,
+					"pass": true,
+					"usage": {
+						"cache_read": 1592,
+						"cache_write": 0,
+						"cost_reported": 0.00481482,
+						"input": 2445,
+						"other_models": {},
+						"output": 9303,
+						"thinking": 8809
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "form|click|6",
+			"ms": 41224,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "form"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 7601,
+					"pass": true,
+					"usage": {
+						"cache_read": 1229,
+						"cache_write": 0,
+						"cost_reported": 0.0008768900000000001,
+						"input": 2354,
+						"other_models": {},
+						"output": 1380,
+						"thinking": 864
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "edit-table|plain|5",
+			"ms": 7601,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "edit-table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 8826,
+					"pass": true,
+					"usage": {
+						"cache_read": 1229,
+						"cache_write": 0,
+						"cost_reported": 0.00103839,
+						"input": 2354,
+						"other_models": {},
+						"output": 1703,
+						"thinking": 1189
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "edit-table|plain|10",
+			"ms": 8826,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "edit-table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6724,
+					"pass": true,
+					"usage": {
+						"cache_read": 1314,
+						"cache_write": 0,
+						"cost_reported": 0.0008087400000000001,
+						"input": 2524,
+						"other_models": {},
+						"output": 1225,
+						"thinking": 887
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-card|plain|8",
+			"ms": 6724,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "edit-card"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 25792,
+					"pass": true,
+					"usage": {
+						"cache_read": 1518,
+						"cache_write": 0,
+						"cost_reported": 0.00302568,
+						"input": 2297,
+						"other_models": {},
+						"output": 5741,
+						"thinking": 5191
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "table|click|4",
+			"ms": 25792,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6894,
+					"pass": true,
+					"usage": {
+						"cache_read": 1314,
+						"cache_write": 0,
+						"cost_reported": 0.00081424,
+						"input": 2524,
+						"other_models": {},
+						"output": 1236,
+						"thinking": 848
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-card|plain|7",
+			"ms": 6894,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "edit-card"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6892,
+					"pass": true,
+					"usage": {
+						"cache_read": 957,
+						"cache_write": 0,
+						"cost_reported": 0.00085197,
+						"input": 1810,
+						"other_models": {},
+						"output": 1390,
+						"thinking": 670
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "form|plain|9",
+			"ms": 6892,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "form"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 7795,
+					"pass": true,
+					"usage": {
+						"cache_read": 883,
+						"cache_write": 0,
+						"cost_reported": 0.00091883,
+						"input": 1662,
+						"other_models": {},
+						"output": 1540,
+						"thinking": 861
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "table|plain|2",
+			"ms": 7795,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "table"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 13527,
+					"pass": true,
+					"usage": {
+						"cache_read": 1555,
+						"cache_write": 0,
+						"cost_reported": 0.0016307499999999998,
+						"input": 2371,
+						"other_models": {},
+						"output": 2943,
+						"thinking": 2574
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "card|click|7",
+			"ms": 13527,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "card"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 8058,
+					"pass": true,
+					"usage": {
+						"cache_read": 883,
+						"cache_write": 0,
+						"cost_reported": 0.0009533300000000001,
+						"input": 1662,
+						"other_models": {},
+						"output": 1609,
+						"thinking": 923
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "table|plain|6",
+			"ms": 8058,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 16526,
+					"pass": true,
+					"usage": {
+						"cache_read": 876,
+						"cache_write": 0,
+						"cost_reported": 0.00181756,
+						"input": 1648,
+						"other_models": {},
+						"output": 3339,
+						"thinking": 564
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "layout|plain|2",
+			"ms": 16526,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "layout"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 12118,
+					"pass": true,
+					"usage": {
+						"cache_read": 957,
+						"cache_write": 0,
+						"cost_reported": 0.00150497,
+						"input": 1810,
+						"other_models": {},
+						"output": 2696,
+						"thinking": 1968
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "form|plain|5",
+			"ms": 12118,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "form"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 17905,
+					"pass": true,
+					"usage": {
+						"cache_read": 1871,
+						"cache_write": 0,
+						"cost_reported": 0.00217751,
+						"input": 3003,
+						"other_models": {},
+						"output": 3967,
+						"thinking": 3493
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "edit-table|click|10",
+			"ms": 17905,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "edit-table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 9196,
+					"pass": true,
+					"usage": {
+						"cache_read": 1229,
+						"cache_write": 0,
+						"cost_reported": 0.00114239,
+						"input": 2354,
+						"other_models": {},
+						"output": 1911,
+						"thinking": 1380
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "edit-table|plain|8",
+			"ms": 9196,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "edit-table"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 16361,
+					"pass": true,
+					"usage": {
+						"cache_read": 1871,
+						"cache_write": 0,
+						"cost_reported": 0.00196651,
+						"input": 3003,
+						"other_models": {},
+						"output": 3545,
+						"thinking": 3087
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "edit-table|click|1",
+			"ms": 16361,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "edit-table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 15728,
+					"pass": true,
+					"usage": {
+						"cache_read": 876,
+						"cache_write": 0,
+						"cost_reported": 0.0017035599999999998,
+						"input": 1648,
+						"other_models": {},
+						"output": 3111,
+						"thinking": 449
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "layout|plain|10",
+			"ms": 15728,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "layout"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 31724,
+					"pass": true,
+					"usage": {
+						"cache_read": 1511,
+						"cache_write": 0,
+						"cost_reported": 0.00338141,
+						"input": 2283,
+						"other_models": {},
+						"output": 6454,
+						"thinking": 4157
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "layout|click|10",
+			"ms": 31724,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "layout"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 17583,
+					"pass": true,
+					"usage": {
+						"cache_read": 1557,
+						"cache_write": 0,
+						"cost_reported": 0.00208547,
+						"input": 2375,
+						"other_models": {},
+						"output": 3852,
+						"thinking": 3507
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "states|click|1",
+			"ms": 17583,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "states"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "dead-token" ],
+					"failed": [ "#badge position", "#badge corner" ],
+					"ms": 11265,
+					"pass": false,
+					"usage": {
+						"cache_read": 1805,
+						"cache_write": 0,
+						"cost_reported": 0.00098525,
+						"input": 2871,
+						"other_models": {},
+						"output": 1597,
+						"thinking": 1267
+					}
+				},
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 4425,
+					"pass": true,
+					"usage": {
+						"cache_read": 1805,
+						"cache_write": 1745,
+						"cost_reported": 0.00073175,
+						"input": 2931,
+						"other_models": {},
+						"output": 729,
+						"thinking": 463
+					}
+				}
+			],
+			"categories": [ "dead-token" ],
+			"failed": [ "#badge position", "#badge corner" ],
+			"holdout": false,
+			"key": "edit-card|click|4",
+			"ms": 15690,
+			"pass1": false,
+			"pass2": true,
+			"run": 4,
+			"task": "edit-card"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 10729,
+					"pass": true,
+					"usage": {
+						"cache_read": 880,
+						"cache_write": 0,
+						"cost_reported": 0.0012935,
+						"input": 1656,
+						"other_models": {},
+						"output": 2290,
+						"thinking": 1778
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "nav|plain|6",
+			"ms": 10729,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "nav"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6359,
+					"pass": true,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 912,
+						"cost_reported": 0.0010463,
+						"input": 1720,
+						"other_models": {},
+						"output": 1442,
+						"thinking": 490
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "modal|plain|1",
+			"ms": 6359,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "modal"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 9211,
+					"pass": true,
+					"usage": {
+						"cache_read": 957,
+						"cache_write": 0,
+						"cost_reported": 0.00118297,
+						"input": 1810,
+						"other_models": {},
+						"output": 2052,
+						"thinking": 1330
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "form|plain|1",
+			"ms": 9211,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "form"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 13768,
+					"pass": true,
+					"usage": {
+						"cache_read": 1515,
+						"cache_write": 0,
+						"cost_reported": 0.00164835,
+						"input": 2291,
+						"other_models": {},
+						"output": 2987,
+						"thinking": 2629
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "nav|click|7",
+			"ms": 13768,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "nav"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 9188,
+					"pass": true,
+					"usage": {
+						"cache_read": 880,
+						"cache_write": 0,
+						"cost_reported": 0.001119,
+						"input": 1656,
+						"other_models": {},
+						"output": 1941,
+						"thinking": 1458
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "nav|plain|5",
+			"ms": 9188,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "nav"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 38749,
+					"pass": true,
+					"usage": {
+						"cache_read": 1518,
+						"cache_write": 0,
+						"cost_reported": 0.0021686800000000005,
+						"input": 2297,
+						"other_models": {},
+						"output": 4027,
+						"thinking": 3261
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "table|click|10",
+			"ms": 38749,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 7566,
+					"pass": true,
+					"usage": {
+						"cache_read": 957,
+						"cache_write": 0,
+						"cost_reported": 0.00091897,
+						"input": 1810,
+						"other_models": {},
+						"output": 1524,
+						"thinking": 738
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "form|plain|8",
+			"ms": 7566,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "form"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "other" ],
+					"failed": [ "#side display [narrow]" ],
+					"ms": 24670,
+					"pass": false,
+					"usage": {
+						"cache_read": 1511,
+						"cache_write": 0,
+						"cost_reported": 0.00279241,
+						"input": 2283,
+						"other_models": {},
+						"output": 5276,
+						"thinking": 3426
+					}
+				},
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 8238,
+					"pass": true,
+					"usage": {
+						"cache_read": 1511,
+						"cache_write": 5355,
+						"cost_reported": 0.0021453099999999997,
+						"input": 6247,
+						"other_models": {},
+						"output": 2118,
+						"thinking": 286
+					}
+				}
+			],
+			"categories": [ "other" ],
+			"failed": [ "#side display [narrow]" ],
+			"holdout": true,
+			"key": "layout|click|9",
+			"ms": 32908,
+			"pass1": false,
+			"pass2": true,
+			"run": 9,
+			"task": "layout"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 16904,
+					"pass": true,
+					"usage": {
+						"cache_read": 1515,
+						"cache_write": 0,
+						"cost_reported": 0.00199135,
+						"input": 2291,
+						"other_models": {},
+						"output": 3673,
+						"thinking": 3371
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "nav|click|1",
+			"ms": 16904,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "nav"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 13418,
+					"pass": true,
+					"usage": {
+						"cache_read": 1515,
+						"cache_write": 0,
+						"cost_reported": 0.00155485,
+						"input": 2291,
+						"other_models": {},
+						"output": 2800,
+						"thinking": 2504
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "nav|click|4",
+			"ms": 13418,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "nav"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 17557,
+					"pass": true,
+					"usage": {
+						"cache_read": 1547,
+						"cache_write": 0,
+						"cost_reported": 0.00209537,
+						"input": 2355,
+						"other_models": {},
+						"output": 3874,
+						"thinking": 3423
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "modal|click|5",
+			"ms": 17557,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "modal"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 10949,
+					"pass": true,
+					"usage": {
+						"cache_read": 1557,
+						"cache_write": 0,
+						"cost_reported": 0.00126097,
+						"input": 2375,
+						"other_models": {},
+						"output": 2203,
+						"thinking": 1879
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "states|click|2",
+			"ms": 10949,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "states"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 14074,
+					"pass": true,
+					"usage": {
+						"cache_read": 1547,
+						"cache_write": 0,
+						"cost_reported": 0.0016363699999999998,
+						"input": 2355,
+						"other_models": {},
+						"output": 2956,
+						"thinking": 2518
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "modal|click|8",
+			"ms": 14074,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "modal"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "dead-token" ],
+					"failed": [ "#badge position", "#badge corner" ],
+					"ms": 9015,
+					"pass": false,
+					"usage": {
+						"cache_read": 1805,
+						"cache_write": 0,
+						"cost_reported": 0.00103325,
+						"input": 2871,
+						"other_models": {},
+						"output": 1693,
+						"thinking": 1362
+					}
+				},
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 5906,
+					"pass": true,
+					"usage": {
+						"cache_read": 1805,
+						"cache_write": 1844,
+						"cost_reported": 0.00090905,
+						"input": 3030,
+						"other_models": {},
+						"output": 1044,
+						"thinking": 741
+					}
+				}
+			],
+			"categories": [ "dead-token" ],
+			"failed": [ "#badge position", "#badge corner" ],
+			"holdout": false,
+			"key": "edit-card|click|2",
+			"ms": 14921,
+			"pass1": false,
+			"pass2": true,
+			"run": 2,
+			"task": "edit-card"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 11847,
+					"pass": true,
+					"usage": {
+						"cache_read": 1555,
+						"cache_write": 0,
+						"cost_reported": 0.0013122499999999998,
+						"input": 2371,
+						"other_models": {},
+						"output": 2306,
+						"thinking": 1942
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "card|click|9",
+			"ms": 11847,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "card"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 16747,
+					"pass": true,
+					"usage": {
+						"cache_read": 1871,
+						"cache_write": 0,
+						"cost_reported": 0.0021090099999999997,
+						"input": 3003,
+						"other_models": {},
+						"output": 3830,
+						"thinking": 3280
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "edit-table|click|4",
+			"ms": 16747,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "edit-table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 4213,
+					"pass": true,
+					"usage": {
+						"cache_read": 920,
+						"cache_write": 0,
+						"cost_reported": 0.0005159,
+						"input": 1736,
+						"other_models": {},
+						"output": 726,
+						"thinking": 113
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "card|plain|7",
+			"ms": 4213,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "card"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [ "#dialog max width" ],
+					"ms": 6539,
+					"pass": false,
+					"usage": {
+						"cache_read": 912,
+						"cache_write": 0,
+						"cost_reported": 0.0008555200000000001,
+						"input": 1720,
+						"other_models": {},
+						"output": 1407,
+						"thinking": 416
+					}
+				},
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 5570,
+					"pass": true,
+					"usage": {
+						"cache_read": 912,
+						"cache_write": 1492,
+						"cost_reported": 0.0009062200000000002,
+						"input": 1785,
+						"other_models": {},
+						"output": 1197,
+						"thinking": 210
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [ "#dialog max width" ],
+			"holdout": false,
+			"key": "modal|plain|8",
+			"ms": 12109,
+			"pass1": false,
+			"pass2": true,
+			"run": 8,
+			"task": "modal"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6503,
+					"pass": true,
+					"usage": {
+						"cache_read": 880,
+						"cache_write": 0,
+						"cost_reported": 0.0006904999999999999,
+						"input": 1656,
+						"other_models": {},
+						"output": 1084,
+						"thinking": 679
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "nav|plain|3",
+			"ms": 6503,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "nav"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 8787,
+					"pass": true,
+					"usage": {
+						"cache_read": 957,
+						"cache_write": 0,
+						"cost_reported": 0.00117747,
+						"input": 1810,
+						"other_models": {},
+						"output": 2041,
+						"thinking": 1262
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "form|plain|3",
+			"ms": 8787,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "form"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 42060,
+					"pass": true,
+					"usage": {
+						"cache_read": 1592,
+						"cache_write": 0,
+						"cost_reported": 0.00495132,
+						"input": 2445,
+						"other_models": {},
+						"output": 9576,
+						"thinking": 9169
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "form|click|4",
+			"ms": 42060,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "form"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 9517,
+					"pass": true,
+					"usage": {
+						"cache_read": 1229,
+						"cache_write": 0,
+						"cost_reported": 0.00116489,
+						"input": 2354,
+						"other_models": {},
+						"output": 1956,
+						"thinking": 1429
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "edit-table|plain|1",
+			"ms": 9517,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "edit-table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 5691,
+					"pass": true,
+					"usage": {
+						"cache_read": 920,
+						"cache_write": 0,
+						"cost_reported": 0.0006793999999999999,
+						"input": 1736,
+						"other_models": {},
+						"output": 1053,
+						"thinking": 469
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "card|plain|3",
+			"ms": 5691,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "card"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 40116,
+					"pass": true,
+					"usage": {
+						"cache_read": 1547,
+						"cache_write": 0,
+						"cost_reported": 0.0023123700000000002,
+						"input": 2355,
+						"other_models": {},
+						"output": 4308,
+						"thinking": 3723
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "modal|click|3",
+			"ms": 40116,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "modal"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 4185,
+					"pass": true,
+					"usage": {
+						"cache_read": 922,
+						"cache_write": 0,
+						"cost_reported": 0.00046512,
+						"input": 1740,
+						"other_models": {},
+						"output": 624,
+						"thinking": 0
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "states|plain|3",
+			"ms": 4185,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "states"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 11490,
+					"pass": true,
+					"usage": {
+						"cache_read": 1229,
+						"cache_write": 0,
+						"cost_reported": 0.00145389,
+						"input": 2354,
+						"other_models": {},
+						"output": 2534,
+						"thinking": 1936
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "edit-table|plain|2",
+			"ms": 11490,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "edit-table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 27801,
+					"pass": true,
+					"usage": {
+						"cache_read": 876,
+						"cache_write": 0,
+						"cost_reported": 0.00291956,
+						"input": 1648,
+						"other_models": {},
+						"output": 5543,
+						"thinking": 575
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "layout|plain|8",
+			"ms": 27801,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "layout"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 32207,
+					"pass": true,
+					"usage": {
+						"cache_read": 1511,
+						"cache_write": 0,
+						"cost_reported": 0.00381541,
+						"input": 2283,
+						"other_models": {},
+						"output": 7322,
+						"thinking": 4873
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "layout|click|7",
+			"ms": 32207,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "layout"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 23172,
+					"pass": true,
+					"usage": {
+						"cache_read": 1518,
+						"cache_write": 0,
+						"cost_reported": 0.00275768,
+						"input": 2297,
+						"other_models": {},
+						"output": 5205,
+						"thinking": 4605
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "table|click|9",
+			"ms": 23172,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "table"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 37129,
+					"pass": true,
+					"usage": {
+						"cache_read": 1592,
+						"cache_write": 0,
+						"cost_reported": 0.00438732,
+						"input": 2445,
+						"other_models": {},
+						"output": 8448,
+						"thinking": 8036
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "form|click|5",
+			"ms": 37129,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "form"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 5212,
+					"pass": true,
+					"usage": {
+						"cache_read": 912,
+						"cache_write": 0,
+						"cost_reported": 0.00059852,
+						"input": 1720,
+						"other_models": {},
+						"output": 893,
+						"thinking": 331
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "modal|plain|6",
+			"ms": 5212,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "modal"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 17659,
+					"pass": true,
+					"usage": {
+						"cache_read": 1871,
+						"cache_write": 0,
+						"cost_reported": 0.00210701,
+						"input": 3003,
+						"other_models": {},
+						"output": 3826,
+						"thinking": 3222
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "edit-table|click|2",
+			"ms": 17659,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "edit-table"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 28238,
+					"pass": true,
+					"usage": {
+						"cache_read": 1511,
+						"cache_write": 0,
+						"cost_reported": 0.0032069100000000003,
+						"input": 2283,
+						"other_models": {},
+						"output": 6105,
+						"thinking": 4121
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "layout|click|3",
+			"ms": 28238,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "layout"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 16959,
+					"pass": true,
+					"usage": {
+						"cache_read": 1871,
+						"cache_write": 0,
+						"cost_reported": 0.0021385099999999997,
+						"input": 3003,
+						"other_models": {},
+						"output": 3889,
+						"thinking": 3459
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "edit-table|click|5",
+			"ms": 16959,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "edit-table"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 18004,
+					"pass": true,
+					"usage": {
+						"cache_read": 1871,
+						"cache_write": 0,
+						"cost_reported": 0.0018190099999999998,
+						"input": 3003,
+						"other_models": {},
+						"output": 3250,
+						"thinking": 2745
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "edit-table|click|3",
+			"ms": 18004,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "edit-table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 10357,
+					"pass": true,
+					"usage": {
+						"cache_read": 957,
+						"cache_write": 0,
+						"cost_reported": 0.00133797,
+						"input": 1810,
+						"other_models": {},
+						"output": 2362,
+						"thinking": 1610
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "form|plain|4",
+			"ms": 10357,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "form"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 15161,
+					"pass": true,
+					"usage": {
+						"cache_read": 1557,
+						"cache_write": 0,
+						"cost_reported": 0.0018149699999999997,
+						"input": 2375,
+						"other_models": {},
+						"output": 3311,
+						"thinking": 2996
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "states|click|5",
+			"ms": 15161,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "states"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6362,
+					"pass": true,
+					"usage": {
+						"cache_read": 1314,
+						"cache_write": 0,
+						"cost_reported": 0.0008267400000000001,
+						"input": 2524,
+						"other_models": {},
+						"output": 1261,
+						"thinking": 856
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-card|plain|4",
+			"ms": 6362,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "edit-card"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 14963,
+					"pass": true,
+					"usage": {
+						"cache_read": 1515,
+						"cache_write": 0,
+						"cost_reported": 0.00175235,
+						"input": 2291,
+						"other_models": {},
+						"output": 3195,
+						"thinking": 2897
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "nav|click|6",
+			"ms": 14963,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "nav"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 4142,
+					"pass": true,
+					"usage": {
+						"cache_read": 920,
+						"cache_write": 0,
+						"cost_reported": 0.0004439,
+						"input": 1736,
+						"other_models": {},
+						"output": 582,
+						"thinking": 0
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "card|plain|9",
+			"ms": 4142,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "card"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 11682,
+					"pass": true,
+					"usage": {
+						"cache_read": 1557,
+						"cache_write": 0,
+						"cost_reported": 0.0013824699999999998,
+						"input": 2375,
+						"other_models": {},
+						"output": 2446,
+						"thinking": 2133
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "states|click|8",
+			"ms": 11682,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "states"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 18740,
+					"pass": true,
+					"usage": {
+						"cache_read": 1547,
+						"cache_write": 0,
+						"cost_reported": 0.0022963700000000003,
+						"input": 2355,
+						"other_models": {},
+						"output": 4276,
+						"thinking": 3786
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "modal|click|1",
+			"ms": 18740,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "modal"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 9107,
+					"pass": true,
+					"usage": {
+						"cache_read": 1805,
+						"cache_write": 0,
+						"cost_reported": 0.0011237500000000002,
+						"input": 2871,
+						"other_models": {},
+						"output": 1874,
+						"thinking": 1545
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-card|click|6",
+			"ms": 9107,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "edit-card"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 5187,
+					"pass": true,
+					"usage": {
+						"cache_read": 912,
+						"cache_write": 0,
+						"cost_reported": 0.00063452,
+						"input": 1720,
+						"other_models": {},
+						"output": 965,
+						"thinking": 430
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "modal|plain|7",
+			"ms": 5187,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "modal"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6125,
+					"pass": true,
+					"usage": {
+						"cache_read": 912,
+						"cache_write": 0,
+						"cost_reported": 0.00073802,
+						"input": 1720,
+						"other_models": {},
+						"output": 1172,
+						"thinking": 609
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "modal|plain|9",
+			"ms": 6125,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "modal"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 26071,
+					"pass": true,
+					"usage": {
+						"cache_read": 1511,
+						"cache_write": 0,
+						"cost_reported": 0.0030109100000000003,
+						"input": 2283,
+						"other_models": {},
+						"output": 5713,
+						"thinking": 3481
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "layout|click|1",
+			"ms": 26071,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "layout"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 8457,
+					"pass": true,
+					"usage": {
+						"cache_read": 1314,
+						"cache_write": 0,
+						"cost_reported": 0.0009157400000000001,
+						"input": 2524,
+						"other_models": {},
+						"output": 1439,
+						"thinking": 1112
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-card|plain|3",
+			"ms": 8457,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "edit-card"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6301,
+					"pass": true,
+					"usage": {
+						"cache_read": 922,
+						"cache_write": 0,
+						"cost_reported": 0.00066212,
+						"input": 1740,
+						"other_models": {},
+						"output": 1018,
+						"thinking": 476
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "states|plain|1",
+			"ms": 6301,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "states"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 33667,
+					"pass": true,
+					"usage": {
+						"cache_read": 1592,
+						"cache_write": 0,
+						"cost_reported": 0.00389282,
+						"input": 2445,
+						"other_models": {},
+						"output": 7459,
+						"thinking": 7057
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "form|click|3",
+			"ms": 33667,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "form"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 4366,
+					"pass": true,
+					"usage": {
+						"cache_read": 922,
+						"cache_write": 0,
+						"cost_reported": 0.00047212,
+						"input": 1740,
+						"other_models": {},
+						"output": 638,
+						"thinking": 0
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "states|plain|4",
+			"ms": 4366,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "states"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 31984,
+					"pass": true,
+					"usage": {
+						"cache_read": 1511,
+						"cache_write": 0,
+						"cost_reported": 0.00371641,
+						"input": 2283,
+						"other_models": {},
+						"output": 7124,
+						"thinking": 4204
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "layout|click|2",
+			"ms": 31984,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "layout"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6470,
+					"pass": true,
+					"usage": {
+						"cache_read": 1314,
+						"cache_write": 0,
+						"cost_reported": 0.00076674,
+						"input": 2524,
+						"other_models": {},
+						"output": 1141,
+						"thinking": 829
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-card|plain|6",
+			"ms": 6470,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "edit-card"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "dead-token" ],
+					"failed": [ "#badge position", "#badge corner" ],
+					"ms": 7855,
+					"pass": false,
+					"usage": {
+						"cache_read": 1805,
+						"cache_write": 0,
+						"cost_reported": 0.00093775,
+						"input": 2871,
+						"other_models": {},
+						"output": 1502,
+						"thinking": 1174
+					}
+				},
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 4955,
+					"pass": true,
+					"usage": {
+						"cache_read": 1805,
+						"cache_write": 1653,
+						"cost_reported": 0.00071035,
+						"input": 2839,
+						"other_models": {},
+						"output": 723,
+						"thinking": 426
+					}
+				}
+			],
+			"categories": [ "dead-token" ],
+			"failed": [ "#badge position", "#badge corner" ],
+			"holdout": false,
+			"key": "edit-card|click|9",
+			"ms": 12810,
+			"pass1": false,
+			"pass2": true,
+			"run": 9,
+			"task": "edit-card"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6806,
+					"pass": true,
+					"usage": {
+						"cache_read": 1314,
+						"cache_write": 0,
+						"cost_reported": 0.00082824,
+						"input": 2524,
+						"other_models": {},
+						"output": 1264,
+						"thinking": 953
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-card|plain|2",
+			"ms": 6806,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "edit-card"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 8497,
+					"pass": true,
+					"usage": {
+						"cache_read": 883,
+						"cache_write": 0,
+						"cost_reported": 0.0010158300000000001,
+						"input": 1662,
+						"other_models": {},
+						"output": 1734,
+						"thinking": 1015
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "table|plain|8",
+			"ms": 8497,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6038,
+					"pass": true,
+					"usage": {
+						"cache_read": 920,
+						"cache_write": 0,
+						"cost_reported": 0.0007874,
+						"input": 1736,
+						"other_models": {},
+						"output": 1269,
+						"thinking": 703
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "card|plain|1",
+			"ms": 6038,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "card"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 12665,
+					"pass": true,
+					"usage": {
+						"cache_read": 1555,
+						"cache_write": 0,
+						"cost_reported": 0.00150075,
+						"input": 2371,
+						"other_models": {},
+						"output": 2683,
+						"thinking": 2323
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "card|click|3",
+			"ms": 12665,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "card"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 4789,
+					"pass": true,
+					"usage": {
+						"cache_read": 922,
+						"cache_write": 0,
+						"cost_reported": 0.00046761999999999997,
+						"input": 1740,
+						"other_models": {},
+						"output": 629,
+						"thinking": 0
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "states|plain|5",
+			"ms": 4789,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "states"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 19599,
+					"pass": true,
+					"usage": {
+						"cache_read": 1871,
+						"cache_write": 0,
+						"cost_reported": 0.00241851,
+						"input": 3003,
+						"other_models": {},
+						"output": 4449,
+						"thinking": 3896
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "edit-table|click|7",
+			"ms": 19599,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "edit-table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6280,
+					"pass": true,
+					"usage": {
+						"cache_read": 912,
+						"cache_write": 0,
+						"cost_reported": 0.0008700200000000001,
+						"input": 1720,
+						"other_models": {},
+						"output": 1436,
+						"thinking": 444
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "modal|plain|4",
+			"ms": 6280,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "modal"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 11204,
+					"pass": true,
+					"usage": {
+						"cache_read": 1557,
+						"cache_write": 0,
+						"cost_reported": 0.0013464699999999998,
+						"input": 2375,
+						"other_models": {},
+						"output": 2374,
+						"thinking": 2058
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "states|click|9",
+			"ms": 11204,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "states"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [ "#dialog max width" ],
+					"ms": 5685,
+					"pass": false,
+					"usage": {
+						"cache_read": 912,
+						"cache_write": 0,
+						"cost_reported": 0.00061802,
+						"input": 1720,
+						"other_models": {},
+						"output": 932,
+						"thinking": 411
+					}
+				},
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 5255,
+					"pass": true,
+					"usage": {
+						"cache_read": 912,
+						"cache_write": 1017,
+						"cost_reported": 0.0006142199999999998,
+						"input": 1310,
+						"other_models": {},
+						"output": 803,
+						"thinking": 286
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [ "#dialog max width" ],
+			"holdout": false,
+			"key": "modal|plain|2",
+			"ms": 10940,
+			"pass1": false,
+			"pass2": true,
+			"run": 2,
+			"task": "modal"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 19890,
+					"pass": true,
+					"usage": {
+						"cache_read": 1515,
+						"cache_write": 0,
+						"cost_reported": 0.0023853499999999996,
+						"input": 2291,
+						"other_models": {},
+						"output": 4461,
+						"thinking": 4121
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "nav|click|3",
+			"ms": 19890,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "nav"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 7325,
+					"pass": true,
+					"usage": {
+						"cache_read": 883,
+						"cache_write": 0,
+						"cost_reported": 0.00088133,
+						"input": 1662,
+						"other_models": {},
+						"output": 1465,
+						"thinking": 763
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "table|plain|9",
+			"ms": 7325,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 23580,
+					"pass": true,
+					"usage": {
+						"cache_read": 876,
+						"cache_write": 0,
+						"cost_reported": 0.00244306,
+						"input": 1648,
+						"other_models": {},
+						"output": 4590,
+						"thinking": 808
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "layout|plain|1",
+			"ms": 23580,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "layout"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 4302,
+					"pass": true,
+					"usage": {
+						"cache_read": 920,
+						"cache_write": 0,
+						"cost_reported": 0.0004644,
+						"input": 1736,
+						"other_models": {},
+						"output": 623,
+						"thinking": 0
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "card|plain|8",
+			"ms": 4302,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "card"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 5487,
+					"pass": true,
+					"usage": {
+						"cache_read": 880,
+						"cache_write": 0,
+						"cost_reported": 0.0005775,
+						"input": 1656,
+						"other_models": {},
+						"output": 858,
+						"thinking": 472
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "nav|plain|8",
+			"ms": 5487,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "nav"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 31189,
+					"pass": true,
+					"usage": {
+						"cache_read": 1547,
+						"cache_write": 0,
+						"cost_reported": 0.00391237,
+						"input": 2355,
+						"other_models": {},
+						"output": 7508,
+						"thinking": 6907
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "modal|click|2",
+			"ms": 31189,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "modal"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 7035,
+					"pass": true,
+					"usage": {
+						"cache_read": 880,
+						"cache_write": 0,
+						"cost_reported": 0.0008684999999999999,
+						"input": 1656,
+						"other_models": {},
+						"output": 1440,
+						"thinking": 922
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "nav|plain|10",
+			"ms": 7035,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "nav"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 23120,
+					"pass": true,
+					"usage": {
+						"cache_read": 1518,
+						"cache_write": 0,
+						"cost_reported": 0.00275468,
+						"input": 2297,
+						"other_models": {},
+						"output": 5199,
+						"thinking": 4687
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "table|click|6",
+			"ms": 23120,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 4278,
+					"pass": true,
+					"usage": {
+						"cache_read": 920,
+						"cache_write": 0,
+						"cost_reported": 0.0005279,
+						"input": 1736,
+						"other_models": {},
+						"output": 750,
+						"thinking": 164
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "card|plain|10",
+			"ms": 4278,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "card"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 16521,
+					"pass": true,
+					"usage": {
+						"cache_read": 1555,
+						"cache_write": 0,
+						"cost_reported": 0.0018972499999999998,
+						"input": 2371,
+						"other_models": {},
+						"output": 3476,
+						"thinking": 3107
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "card|click|5",
+			"ms": 16521,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "card"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 28474,
+					"pass": true,
+					"usage": {
+						"cache_read": 1592,
+						"cache_write": 0,
+						"cost_reported": 0.00340182,
+						"input": 2445,
+						"other_models": {},
+						"output": 6477,
+						"thinking": 5964
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "form|click|7",
+			"ms": 28474,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "form"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "apply" ],
+					"failed": [ "apply" ],
+					"ms": 10512,
+					"pass": false,
+					"usage": {
+						"cache_read": 1805,
+						"cache_write": 0,
+						"cost_reported": 0.0012907499999999998,
+						"input": 2871,
+						"other_models": {},
+						"output": 2208,
+						"thinking": 1808
+					}
+				},
+				{
+					"categories": [ "priority" ],
+					"failed": [ "#price color [edit]" ],
+					"ms": 6439,
+					"pass": false,
+					"usage": {
+						"cache_read": 1805,
+						"cache_write": 2342,
+						"cost_reported": 0.0010901500000000002,
+						"input": 3528,
+						"other_models": {},
+						"output": 1207,
+						"thinking": 998
+					}
+				}
+			],
+			"categories": [ "apply" ],
+			"failed": [ "apply" ],
+			"holdout": false,
+			"key": "edit-card|click|10",
+			"ms": 16951,
+			"pass1": false,
+			"pass2": false,
+			"run": 10,
+			"task": "edit-card"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 4905,
+					"pass": true,
+					"usage": {
+						"cache_read": 912,
+						"cache_write": 0,
+						"cost_reported": 0.00061302,
+						"input": 1720,
+						"other_models": {},
+						"output": 922,
+						"thinking": 387
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "modal|plain|5",
+			"ms": 4905,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "modal"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 15338,
+					"pass": true,
+					"usage": {
+						"cache_read": 1518,
+						"cache_write": 0,
+						"cost_reported": 0.00183618,
+						"input": 2297,
+						"other_models": {},
+						"output": 3362,
+						"thinking": 2555
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "table|click|7",
+			"ms": 15338,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 7491,
+					"pass": true,
+					"usage": {
+						"cache_read": 883,
+						"cache_write": 0,
+						"cost_reported": 0.0008848300000000001,
+						"input": 1662,
+						"other_models": {},
+						"output": 1472,
+						"thinking": 764
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "table|plain|5",
+			"ms": 7491,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 3816,
+					"pass": true,
+					"usage": {
+						"cache_read": 922,
+						"cache_write": 0,
+						"cost_reported": 0.00047562,
+						"input": 1740,
+						"other_models": {},
+						"output": 645,
+						"thinking": 0
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "states|plain|10",
+			"ms": 3816,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "states"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 4207,
+					"pass": true,
+					"usage": {
+						"cache_read": 922,
+						"cache_write": 0,
+						"cost_reported": 0.0005026200000000001,
+						"input": 1740,
+						"other_models": {},
+						"output": 699,
+						"thinking": 115
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "states|plain|8",
+			"ms": 4207,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "states"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 8022,
+					"pass": true,
+					"usage": {
+						"cache_read": 1805,
+						"cache_write": 0,
+						"cost_reported": 0.0009997500000000002,
+						"input": 2871,
+						"other_models": {},
+						"output": 1626,
+						"thinking": 1300
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-card|click|7",
+			"ms": 8022,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "edit-card"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 9874,
+					"pass": true,
+					"usage": {
+						"cache_read": 1229,
+						"cache_write": 0,
+						"cost_reported": 0.00120089,
+						"input": 2354,
+						"other_models": {},
+						"output": 2028,
+						"thinking": 1445
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "edit-table|plain|6",
+			"ms": 9874,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "edit-table"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 15620,
+					"pass": true,
+					"usage": {
+						"cache_read": 1557,
+						"cache_write": 0,
+						"cost_reported": 0.00191297,
+						"input": 2375,
+						"other_models": {},
+						"output": 3507,
+						"thinking": 3188
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "states|click|6",
+			"ms": 15620,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "states"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 8599,
+					"pass": true,
+					"usage": {
+						"cache_read": 1229,
+						"cache_write": 0,
+						"cost_reported": 0.00105589,
+						"input": 2354,
+						"other_models": {},
+						"output": 1738,
+						"thinking": 1219
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "edit-table|plain|3",
+			"ms": 8599,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "edit-table"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "priority" ],
+					"failed": [ "#buy background-color [hover]" ],
+					"ms": 14217,
+					"pass": false,
+					"usage": {
+						"cache_read": 1555,
+						"cache_write": 0,
+						"cost_reported": 0.00169875,
+						"input": 2371,
+						"other_models": {},
+						"output": 3079,
+						"thinking": 2723
+					}
+				},
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 3915,
+					"pass": true,
+					"usage": {
+						"cache_read": 1555,
+						"cache_write": 3187,
+						"cost_reported": 0.0009246500000000002,
+						"input": 4123,
+						"other_models": {},
+						"output": 543,
+						"thinking": 186
+					}
+				}
+			],
+			"categories": [ "priority" ],
+			"failed": [ "#buy background-color [hover]" ],
+			"holdout": false,
+			"key": "card|click|1",
+			"ms": 18132,
+			"pass1": false,
+			"pass2": true,
+			"run": 1,
+			"task": "card"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 9929,
+					"pass": true,
+					"usage": {
+						"cache_read": 1555,
+						"cache_write": 0,
+						"cost_reported": 0.00106525,
+						"input": 2371,
+						"other_models": {},
+						"output": 1812,
+						"thinking": 1458
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "card|click|6",
+			"ms": 9929,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "card"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 7100,
+					"pass": true,
+					"usage": {
+						"cache_read": 883,
+						"cache_write": 0,
+						"cost_reported": 0.00080533,
+						"input": 1662,
+						"other_models": {},
+						"output": 1313,
+						"thinking": 663
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "table|plain|7",
+			"ms": 7100,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 5201,
+					"pass": true,
+					"usage": {
+						"cache_read": 880,
+						"cache_write": 0,
+						"cost_reported": 0.0005924999999999999,
+						"input": 1656,
+						"other_models": {},
+						"output": 888,
+						"thinking": 354
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "nav|plain|2",
+			"ms": 5201,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "nav"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 35166,
+					"pass": true,
+					"usage": {
+						"cache_read": 1511,
+						"cache_write": 0,
+						"cost_reported": 0.00427041,
+						"input": 2283,
+						"other_models": {},
+						"output": 8232,
+						"thinking": 4788
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "layout|click|8",
+			"ms": 35166,
+			"pass1": true,
+			"pass2": true,
+			"run": 8,
+			"task": "layout"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 16400,
+					"pass": true,
+					"usage": {
+						"cache_read": 1515,
+						"cache_write": 0,
+						"cost_reported": 0.0019748499999999998,
+						"input": 2291,
+						"other_models": {},
+						"output": 3640,
+						"thinking": 3332
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "nav|click|5",
+			"ms": 16400,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "nav"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "priority" ],
+					"failed": [ "#buy background-color [hover]" ],
+					"ms": 13774,
+					"pass": false,
+					"usage": {
+						"cache_read": 1555,
+						"cache_write": 0,
+						"cost_reported": 0.0016092499999999998,
+						"input": 2371,
+						"other_models": {},
+						"output": 2900,
+						"thinking": 2502
+					}
+				},
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 4478,
+					"pass": true,
+					"usage": {
+						"cache_read": 1555,
+						"cache_write": 3008,
+						"cost_reported": 0.0009373499999999998,
+						"input": 3944,
+						"other_models": {},
+						"output": 640,
+						"thinking": 269
+					}
+				}
+			],
+			"categories": [ "priority" ],
+			"failed": [ "#buy background-color [hover]" ],
+			"holdout": false,
+			"key": "card|click|2",
+			"ms": 18252,
+			"pass1": false,
+			"pass2": true,
+			"run": 2,
+			"task": "card"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 14859,
+					"pass": true,
+					"usage": {
+						"cache_read": 1515,
+						"cache_write": 0,
+						"cost_reported": 0.00177735,
+						"input": 2291,
+						"other_models": {},
+						"output": 3245,
+						"thinking": 2949
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "nav|click|9",
+			"ms": 14859,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "nav"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 24996,
+					"pass": true,
+					"usage": {
+						"cache_read": 1547,
+						"cache_write": 0,
+						"cost_reported": 0.0031208700000000004,
+						"input": 2355,
+						"other_models": {},
+						"output": 5925,
+						"thinking": 5303
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "modal|click|10",
+			"ms": 24996,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "modal"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 21646,
+					"pass": true,
+					"usage": {
+						"cache_read": 1547,
+						"cache_write": 0,
+						"cost_reported": 0.00265537,
+						"input": 2355,
+						"other_models": {},
+						"output": 4994,
+						"thinking": 4442
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "modal|click|4",
+			"ms": 21646,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "modal"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6241,
+					"pass": true,
+					"usage": {
+						"cache_read": 922,
+						"cache_write": 0,
+						"cost_reported": 0.0006826200000000001,
+						"input": 1740,
+						"other_models": {},
+						"output": 1059,
+						"thinking": 512
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "states|plain|6",
+			"ms": 6241,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "states"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6802,
+					"pass": true,
+					"usage": {
+						"cache_read": 1314,
+						"cache_write": 0,
+						"cost_reported": 0.00083124,
+						"input": 2524,
+						"other_models": {},
+						"output": 1270,
+						"thinking": 943
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-card|plain|10",
+			"ms": 6802,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "edit-card"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 16014,
+					"pass": true,
+					"usage": {
+						"cache_read": 1871,
+						"cache_write": 0,
+						"cost_reported": 0.0019180099999999997,
+						"input": 3003,
+						"other_models": {},
+						"output": 3448,
+						"thinking": 2987
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "edit-table|click|6",
+			"ms": 16014,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "edit-table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 18567,
+					"pass": true,
+					"usage": {
+						"cache_read": 876,
+						"cache_write": 0,
+						"cost_reported": 0.00196556,
+						"input": 1648,
+						"other_models": {},
+						"output": 3635,
+						"thinking": 915
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "layout|plain|7",
+			"ms": 18567,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "layout"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "dead-token" ],
+					"failed": [ "#badge position", "#badge corner" ],
+					"ms": 8269,
+					"pass": false,
+					"usage": {
+						"cache_read": 1805,
+						"cache_write": 0,
+						"cost_reported": 0.00104125,
+						"input": 2871,
+						"other_models": {},
+						"output": 1709,
+						"thinking": 1313
+					}
+				},
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 5014,
+					"pass": true,
+					"usage": {
+						"cache_read": 1805,
+						"cache_write": 1860,
+						"cost_reported": 0.0007702500000000001,
+						"input": 3046,
+						"other_models": {},
+						"output": 760,
+						"thinking": 463
+					}
+				}
+			],
+			"categories": [ "dead-token" ],
+			"failed": [ "#badge position", "#badge corner" ],
+			"holdout": false,
+			"key": "edit-card|click|8",
+			"ms": 13283,
+			"pass1": false,
+			"pass2": true,
+			"run": 8,
+			"task": "edit-card"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 19293,
+					"pass": true,
+					"usage": {
+						"cache_read": 1518,
+						"cache_write": 0,
+						"cost_reported": 0.00233568,
+						"input": 2297,
+						"other_models": {},
+						"output": 4361,
+						"thinking": 3620
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "table|click|5",
+			"ms": 19293,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "table"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 8317,
+					"pass": true,
+					"usage": {
+						"cache_read": 1805,
+						"cache_write": 0,
+						"cost_reported": 0.0010137500000000001,
+						"input": 2871,
+						"other_models": {},
+						"output": 1654,
+						"thinking": 1328
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-card|click|5",
+			"ms": 8317,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "edit-card"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 5279,
+					"pass": true,
+					"usage": {
+						"cache_read": 912,
+						"cache_write": 0,
+						"cost_reported": 0.00065302,
+						"input": 1720,
+						"other_models": {},
+						"output": 1002,
+						"thinking": 469
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "modal|plain|10",
+			"ms": 5279,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "modal"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "priority" ],
+					"failed": [ "#buy background-color [hover]" ],
+					"ms": 14463,
+					"pass": false,
+					"usage": {
+						"cache_read": 1555,
+						"cache_write": 0,
+						"cost_reported": 0.00170875,
+						"input": 2371,
+						"other_models": {},
+						"output": 3099,
+						"thinking": 2709
+					}
+				},
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 4790,
+					"pass": true,
+					"usage": {
+						"cache_read": 1555,
+						"cache_write": 3207,
+						"cost_reported": 0.00104165,
+						"input": 4143,
+						"other_models": {},
+						"output": 769,
+						"thinking": 393
+					}
+				}
+			],
+			"categories": [ "priority" ],
+			"failed": [ "#buy background-color [hover]" ],
+			"holdout": false,
+			"key": "card|click|8",
+			"ms": 19253,
+			"pass1": false,
+			"pass2": true,
+			"run": 8,
+			"task": "card"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6900,
+					"pass": true,
+					"usage": {
+						"cache_read": 883,
+						"cache_write": 0,
+						"cost_reported": 0.00078983,
+						"input": 1662,
+						"other_models": {},
+						"output": 1282,
+						"thinking": 574
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "table|plain|4",
+			"ms": 6900,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "table"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 7318,
+					"pass": true,
+					"usage": {
+						"cache_read": 883,
+						"cache_write": 0,
+						"cost_reported": 0.0008263300000000001,
+						"input": 1662,
+						"other_models": {},
+						"output": 1355,
+						"thinking": 662
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "table|plain|10",
+			"ms": 7318,
+			"pass1": true,
+			"pass2": true,
+			"run": 10,
+			"task": "table"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 9276,
+					"pass": true,
+					"usage": {
+						"cache_read": 1805,
+						"cache_write": 0,
+						"cost_reported": 0.00106425,
+						"input": 2871,
+						"other_models": {},
+						"output": 1755,
+						"thinking": 1426
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-card|click|3",
+			"ms": 9276,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "edit-card"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 30461,
+					"pass": true,
+					"usage": {
+						"cache_read": 1511,
+						"cache_write": 0,
+						"cost_reported": 0.00319241,
+						"input": 2283,
+						"other_models": {},
+						"output": 6076,
+						"thinking": 3269
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "layout|click|6",
+			"ms": 30461,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "layout"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [ "#dialog max width" ],
+					"ms": 6271,
+					"pass": false,
+					"usage": {
+						"cache_read": 912,
+						"cache_write": 0,
+						"cost_reported": 0.0007490200000000001,
+						"input": 1720,
+						"other_models": {},
+						"output": 1194,
+						"thinking": 480
+					}
+				},
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 5618,
+					"pass": true,
+					"usage": {
+						"cache_read": 912,
+						"cache_write": 1279,
+						"cost_reported": 0.00076762,
+						"input": 1572,
+						"other_models": {},
+						"output": 1005,
+						"thinking": 295
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [ "#dialog max width" ],
+			"holdout": false,
+			"key": "modal|plain|3",
+			"ms": 11889,
+			"pass1": false,
+			"pass2": true,
+			"run": 3,
+			"task": "modal"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 15966,
+					"pass": true,
+					"usage": {
+						"cache_read": 1547,
+						"cache_write": 0,
+						"cost_reported": 0.00189287,
+						"input": 2355,
+						"other_models": {},
+						"output": 3469,
+						"thinking": 3006
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "modal|click|6",
+			"ms": 15966,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "modal"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 7817,
+					"pass": true,
+					"usage": {
+						"cache_read": 1314,
+						"cache_write": 0,
+						"cost_reported": 0.0008947400000000001,
+						"input": 2524,
+						"other_models": {},
+						"output": 1397,
+						"thinking": 927
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-card|plain|5",
+			"ms": 7817,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "edit-card"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 19343,
+					"pass": true,
+					"usage": {
+						"cache_read": 876,
+						"cache_write": 0,
+						"cost_reported": 0.00211106,
+						"input": 1648,
+						"other_models": {},
+						"output": 3926,
+						"thinking": 815
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "layout|plain|6",
+			"ms": 19343,
+			"pass1": true,
+			"pass2": true,
+			"run": 6,
+			"task": "layout"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6756,
+					"pass": true,
+					"usage": {
+						"cache_read": 1314,
+						"cache_write": 0,
+						"cost_reported": 0.0007327400000000001,
+						"input": 2524,
+						"other_models": {},
+						"output": 1073,
+						"thinking": 718
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "edit-card|plain|1",
+			"ms": 6756,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "edit-card"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 9473,
+					"pass": true,
+					"usage": {
+						"cache_read": 880,
+						"cache_write": 0,
+						"cost_reported": 0.000882,
+						"input": 1656,
+						"other_models": {},
+						"output": 1467,
+						"thinking": 967
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "nav|plain|7",
+			"ms": 9473,
+			"pass1": true,
+			"pass2": true,
+			"run": 7,
+			"task": "nav"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 5355,
+					"pass": true,
+					"usage": {
+						"cache_read": 920,
+						"cache_write": 0,
+						"cost_reported": 0.0006084,
+						"input": 1736,
+						"other_models": {},
+						"output": 911,
+						"thinking": 321
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "card|plain|2",
+			"ms": 5355,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "card"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 15971,
+					"pass": true,
+					"usage": {
+						"cache_read": 1515,
+						"cache_write": 0,
+						"cost_reported": 0.00187885,
+						"input": 2291,
+						"other_models": {},
+						"output": 3448,
+						"thinking": 3152
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "nav|click|2",
+			"ms": 15971,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "nav"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 6696,
+					"pass": true,
+					"usage": {
+						"cache_read": 957,
+						"cache_write": 0,
+						"cost_reported": 0.00082097,
+						"input": 1810,
+						"other_models": {},
+						"output": 1328,
+						"thinking": 549
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "form|plain|2",
+			"ms": 6696,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "form"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 5789,
+					"pass": true,
+					"usage": {
+						"cache_read": 880,
+						"cache_write": 0,
+						"cost_reported": 0.0006345,
+						"input": 1656,
+						"other_models": {},
+						"output": 972,
+						"thinking": 457
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": false,
+			"key": "nav|plain|1",
+			"ms": 5789,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "nav"
+		},
+		{
+			"arm": "plain",
+			"attempts": [
+				{
+					"categories": [ "foreign" ],
+					"failed": [],
+					"ms": 18535,
+					"pass": true,
+					"usage": {
+						"cache_read": 876,
+						"cache_write": 0,
+						"cost_reported": 0.0018800599999999998,
+						"input": 1648,
+						"other_models": {},
+						"output": 3464,
+						"thinking": 675
+					}
+				}
+			],
+			"categories": [ "foreign" ],
+			"failed": [],
+			"holdout": true,
+			"key": "layout|plain|5",
+			"ms": 18535,
+			"pass1": true,
+			"pass2": true,
+			"run": 5,
+			"task": "layout"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 38413,
+					"pass": true,
+					"usage": {
+						"cache_read": 1592,
+						"cache_write": 0,
+						"cost_reported": 0.00460232,
+						"input": 2445,
+						"other_models": {},
+						"output": 8878,
+						"thinking": 8474
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "form|click|9",
+			"ms": 38413,
+			"pass1": true,
+			"pass2": true,
+			"run": 9,
+			"task": "form"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 30725,
+					"pass": true,
+					"usage": {
+						"cache_read": 1511,
+						"cache_write": 0,
+						"cost_reported": 0.0033044100000000002,
+						"input": 2283,
+						"other_models": {},
+						"output": 6300,
+						"thinking": 4064
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": true,
+			"key": "layout|click|4",
+			"ms": 30725,
+			"pass1": true,
+			"pass2": true,
+			"run": 4,
+			"task": "layout"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "priority" ],
+					"failed": [ "#error display [invalid]" ],
+					"ms": 40912,
+					"pass": false,
+					"usage": {
+						"cache_read": 1592,
+						"cache_write": 0,
+						"cost_reported": 0.00471232,
+						"input": 2445,
+						"other_models": {},
+						"output": 9098,
+						"thinking": 8632
+					}
+				},
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 7060,
+					"pass": true,
+					"usage": {
+						"cache_read": 1592,
+						"cache_write": 9177,
+						"cost_reported": 0.0024185199999999995,
+						"input": 10150,
+						"other_models": {},
+						"output": 1134,
+						"thinking": 662
+					}
+				}
+			],
+			"categories": [ "priority" ],
+			"failed": [ "#error display [invalid]" ],
+			"holdout": true,
+			"key": "form|click|1",
+			"ms": 47972,
+			"pass1": false,
+			"pass2": true,
+			"run": 1,
+			"task": "form"
+		}
+	]
+}

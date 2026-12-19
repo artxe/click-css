@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Header</title>
+	<style>
+		body {
+			margin: 0;
+			font-family: sans-serif;
+		}
+		#top {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			height: 64px;
+			padding: 0 24px;
+			background: #ffffff;
+		}
+		#logo {
+			font-weight: 700;
+			color: #111827;
+			text-decoration: none;
+		}
+		#links {
+			display: flex;
+			flex-direction: row;
+			gap: 24px;
+		}
+		#links a {
+			color: #374151;
+			font-size: 15px;
+			text-decoration: none;
+		}
+		#links a:hover {
+			color: #111827;
+		}
+		#links a[aria-current="page"] {
+			color: #2563eb;
+			border-bottom: 2px solid #2563eb;
+		}
+		@media (max-width: 639px) {
+			#links {
+				flex-direction: column;
+			}
+		}
+	</style>
+</head>
+<body>
+	<header id="top">
+		<a id="logo" href="#">Acme</a>
+		<nav id="links">
+			<a href="#">Home</a>
+			<a href="#" aria-current="page">Docs</a>
+			<a href="#">Pricing</a>
+		</nav>
+	</header>
+</body>
+</html>

@@ -1,0 +1,107 @@
+{
+	"meta": {
+		"date": "2026-12-18",
+		"effort": "high",
+		"guide": { "hash": "874f4552", "tokens": 412 },
+		"model": "claude-opus-5-5",
+		"name": "r2-g1b",
+		"overhead": 596,
+		"runner": "claude-cli",
+		"runs": 3
+	},
+	"trials": [
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "dead-token" ],
+					"failed": [],
+					"ms": 7035,
+					"pass": true,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 1353,
+						"cost_reported": 0.025612,
+						"input": 759,
+						"other_models": {
+							"claude-haiku-5-5": { "input": 1428, "output": 15 }
+						},
+						"output": 739,
+						"thinking": 183
+					}
+				}
+			],
+			"categories": [ "dead-token" ],
+			"failed": [],
+			"holdout": false,
+			"key": "cq|click|3",
+			"ms": 7035,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "cq"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "dead-token" ],
+					"failed": [],
+					"ms": 7371,
+					"pass": true,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 1353,
+						"cost_reported": 0.025872,
+						"input": 759,
+						"other_models": {
+							"claude-haiku-5-5": { "input": 1428, "output": 15 }
+						},
+						"output": 752,
+						"thinking": 231
+					}
+				}
+			],
+			"categories": [ "dead-token" ],
+			"failed": [],
+			"holdout": false,
+			"key": "cq|click|1",
+			"ms": 7371,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "cq"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "dead-token" ],
+					"failed": [],
+					"ms": 9627,
+					"pass": true,
+					"usage": {
+						"cache_read": 1353,
+						"cache_write": 0,
+						"cost_reported": 0.0195586,
+						"input": 759,
+						"other_models": {
+							"claude-haiku-5-5": { "input": 1428, "output": 15 }
+						},
+						"output": 964,
+						"thinking": 336
+					}
+				}
+			],
+			"categories": [ "dead-token" ],
+			"failed": [],
+			"holdout": false,
+			"key": "cq|click|2",
+			"ms": 9627,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "cq"
+		}
+	]
+}

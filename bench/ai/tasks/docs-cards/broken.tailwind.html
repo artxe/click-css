@@ -1,0 +1,250 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ferry documentation</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-white font-sans text-[#111827]">
+<header id="top" class="flex items-center justify-between bg-[#111827] px-6 py-3 text-white">
+	<a id="brand" href="#" class="text-lg font-bold">Ferry</a>
+	<nav id="topnav" class="flex gap-4">
+		<a href="#" class="text-sm text-[#d1d5db]">Docs</a>
+		<a href="#" class="text-sm text-[#d1d5db]">API</a>
+		<a href="#" class="text-sm text-[#d1d5db]">Examples</a>
+		<a href="#" class="text-sm text-[#d1d5db]">Blog</a>
+		<a href="#" class="text-sm text-[#d1d5db]">GitHub</a>
+	</nav>
+</header>
+<div id="layout" class="grid grid-cols-[240px_1fr]">
+<aside id="side" class="border-r border-[#e5e7eb] bg-[#f9fafb] px-4 py-6">
+	<h4 class="mb-1 mt-4 text-xs font-semibold uppercase text-[#6b7280]">Getting started</h4>
+	<ul>
+		<li><a href="#s1" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Introduction</a></li>
+		<li><a href="#s2" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Installation</a></li>
+		<li><a href="#s3" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Quick start</a></li>
+		<li><a href="#" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Project layout</a></li>
+		<li><a href="#" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Editor setup</a></li>
+		<li><a href="#" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Glossary</a></li>
+	</ul>
+	<h4 class="mb-1 mt-4 text-xs font-semibold uppercase text-[#6b7280]">Guides</h4>
+	<ul>
+		<li><a href="#s4" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Configuration</a></li>
+		<li><a href="#s5" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Queues</a></li>
+		<li><a href="#" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Workers</a></li>
+		<li><a href="#" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Scheduling</a></li>
+		<li><a href="#" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Priorities</a></li>
+		<li><a href="#" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Rate limits</a></li>
+	</ul>
+	<h4 class="mb-1 mt-4 text-xs font-semibold uppercase text-[#6b7280]">Reliability</h4>
+	<ul>
+		<li><a href="#s7" aria-current="page" class="block rounded-md bg-[#eff6ff] px-2 py-1 text-sm font-semibold text-[#2563eb]">Retries</a></li>
+		<li><a href="#" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Dead letters</a></li>
+		<li><a href="#" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Idempotency</a></li>
+		<li><a href="#" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Timeouts</a></li>
+		<li><a href="#" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Graceful shutdown</a></li>
+		<li><a href="#" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Health checks</a></li>
+	</ul>
+	<h4 class="mb-1 mt-4 text-xs font-semibold uppercase text-[#6b7280]">Reference</h4>
+	<ul>
+		<li><a href="#s6" class="block rounded-md px-2 py-1 text-sm text-[#374151]">API reference</a></li>
+		<li><a href="#" class="block rounded-md px-2 py-1 text-sm text-[#374151]">CLI</a></li>
+		<li><a href="#" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Events</a></li>
+		<li><a href="#" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Metrics</a></li>
+		<li><a href="#" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Plugins</a></li>
+		<li><a href="#" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Error codes</a></li>
+	</ul>
+	<h4 class="mb-1 mt-4 text-xs font-semibold uppercase text-[#6b7280]">Project</h4>
+	<ul>
+		<li><a href="#s8" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Migration</a></li>
+		<li><a href="#s9" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Examples</a></li>
+		<li><a href="#s10" class="block rounded-md px-2 py-1 text-sm text-[#374151]">FAQ</a></li>
+		<li><a href="#" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Changelog</a></li>
+		<li><a href="#" class="block rounded-md px-2 py-1 text-sm text-[#374151]">Contributing</a></li>
+		<li><a href="#" class="block rounded-md px-2 py-1 text-sm text-[#374151]">License</a></li>
+	</ul>
+</aside>
+<main id="main" class="max-w-[860px] px-12 py-8">
+<section id="s1" class="doc mb-10">
+	<h2 class="mb-3 text-2xl font-bold text-[#111827]">Introduction</h2>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">Ferry is a small task queue for Node. It moves slow work out of the request path: a web handler adds a job to a queue and answers at once, while a worker process picks the job up a moment later and does the work in the background.</p>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">Jobs live in Redis, so any number of workers on any number of machines can share one queue. A job that fails is retried with a growing delay, and a job that keeps failing ends in a dead letter queue where you can inspect it and run it again by hand.</p>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">This guide walks through installing Ferry, writing a first worker, configuring queues for production, and the reference of every option. Each section stands on its own, so jump to the part you need from the menu on the left.</p>
+	<div class="note mb-4 border-l-4 border-[#2563eb] bg-[#eff6ff] px-4 py-3 text-[#1e3a8a]">Ferry 3 needs Node 20 or later and a Redis server of version 6.2 or later. Older Redis versions lack the commands the scheduler relies on.</div>
+	<pre class="mb-4 overflow-x-auto rounded-lg bg-[#0f172a] p-4 font-mono text-[13px] text-[#e2e8f0]"><code>import { Ferry } from "ferry"
+
+let ferry = new Ferry({ url: "redis://localhost:6379" })
+ferry.queue("mail").process(async job =&gt; {
+	await send_mail(job.data.to, job.data.subject)
+})</code></pre>
+</section>
+<section id="s2" class="doc mb-10">
+	<h2 class="mb-3 text-2xl font-bold text-[#111827]">Installation</h2>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">Install Ferry from the npm registry with the package manager your project already uses. The package ships its own type declarations, so TypeScript projects need nothing else.</p>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">Ferry talks to Redis through its own small client and has no other runtime dependencies. In development a local Redis started by <code class="rounded bg-[#f3f4f6] px-1 py-0.5 font-mono text-sm">docker run -p 6379:6379 redis</code> is enough; in production point Ferry at the managed Redis your platform offers.</p>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">The command line tool installs with the package. Run <code class="rounded bg-[#f3f4f6] px-1 py-0.5 font-mono text-sm">npx ferry --help</code> to see its commands: it lists queues, shows waiting and failed jobs, and moves dead letters back into their queue.</p>
+	<pre class="mb-4 overflow-x-auto rounded-lg bg-[#0f172a] p-4 font-mono text-[13px] text-[#e2e8f0]"><code>npm install ferry
+# or
+pnpm add ferry</code></pre>
+</section>
+<section id="s3" class="doc mb-10">
+	<h2 class="mb-3 text-2xl font-bold text-[#111827]">Quick start</h2>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">A queue is named by a string and created on first use. Producers add jobs with <code class="rounded bg-[#f3f4f6] px-1 py-0.5 font-mono text-sm">queue.add(data)</code>; the call resolves once Redis has stored the job, which takes well under a millisecond on a local network.</p>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">Workers register a handler with <code class="rounded bg-[#f3f4f6] px-1 py-0.5 font-mono text-sm">queue.process(handler)</code>. The handler receives the job and returns a promise: when it resolves the job is done, when it rejects the job is retried according to the queue's retry policy.</p>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">Start producers and workers as separate processes in production. A worker that shares a process with your web server competes with it for the event loop, and a long job then delays every request that arrives meanwhile.</p>
+	<div class="note mb-4 border-l-4 border-[#2563eb] bg-[#eff6ff] px-4 py-3 text-[#1e3a8a]">A job's data is stored as JSON. Pass ids and plain values, never open connections, class instances or functions.</div>
+	<pre class="mb-4 overflow-x-auto rounded-lg bg-[#0f172a] p-4 font-mono text-[13px] text-[#e2e8f0]"><code>let queue = ferry.queue("thumbnails")
+
+app.post("/upload", async (request, response) =&gt; {
+	let file = await store(request.body)
+	await queue.add({ file: file.id, sizes: [ 64, 256 ] })
+	response.status(202).end()
+})</code></pre>
+</section>
+<section id="s4" class="doc mb-10">
+	<h2 class="mb-3 text-2xl font-bold text-[#111827]">Configuration</h2>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">Every option has a default that suits development, so a new project starts with nothing but the Redis address. The options passed to <code class="rounded bg-[#f3f4f6] px-1 py-0.5 font-mono text-sm">new Ferry()</code> apply to every queue; a queue can override any of them when it is created.</p>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">The prefix keeps the keys of several applications apart when they share one Redis database. Choose a short, stable name: changing it later hides every job stored under the old prefix until you change it back.</p>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">Concurrency sets how many jobs one worker process runs at the same time. Raise it for jobs that mostly wait on the network, and keep it low for jobs that use the processor, since those block each other anyway.</p>
+	<pre class="mb-4 overflow-x-auto rounded-lg bg-[#0f172a] p-4 font-mono text-[13px] text-[#e2e8f0]"><code>let ferry = new Ferry({
+	url: process.env.REDIS_URL,
+	prefix: "shop",
+	concurrency: 8,
+	retry: { attempts: 5, backoff: "exponential" }
+})</code></pre>
+</section>
+<section id="s5" class="doc mb-10">
+	<h2 class="mb-3 text-2xl font-bold text-[#111827]">Queues</h2>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">Split work into queues by how it behaves, not by which part of the code adds it. Fast jobs that must run soon belong in their own queue, so that a burst of slow reports never holds back the password reset mails behind them.</p>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">Each queue keeps its own concurrency, timeout and retry policy. A worker process can serve several queues at once; it then splits its attention between them, taking the next job from whichever queue has one waiting.</p>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">Pause a queue with <code class="rounded bg-[#f3f4f6] px-1 py-0.5 font-mono text-sm">queue.pause()</code> during a deploy or an incident. Producers can still add jobs to a paused queue; workers stop taking new ones and finish the jobs they already hold before they go idle.</p>
+	<div class="note mb-4 border-l-4 border-[#2563eb] bg-[#eff6ff] px-4 py-3 text-[#1e3a8a]">Queue names are part of the Redis keys. Renaming a queue leaves its waiting jobs under the old name.</div>
+	<pre class="mb-4 overflow-x-auto rounded-lg bg-[#0f172a] p-4 font-mono text-[13px] text-[#e2e8f0]"><code>let reports = ferry.queue("reports", { concurrency: 1, timeout: 120000 })
+let emails = ferry.queue("emails", { concurrency: 20 })</code></pre>
+</section>
+<section id="s6" class="doc mb-10">
+	<h2 class="mb-3 text-2xl font-bold text-[#111827]">API reference</h2>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">The table lists every option of <code class="rounded bg-[#f3f4f6] px-1 py-0.5 font-mono text-sm">new Ferry()</code> and <code class="rounded bg-[#f3f4f6] px-1 py-0.5 font-mono text-sm">ferry.queue()</code>. Options of a queue override the options of the instance; options of a single job passed to <code class="rounded bg-[#f3f4f6] px-1 py-0.5 font-mono text-sm">queue.add()</code> override both.</p>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">Durations are in milliseconds unless the name says otherwise. Options marked as instance-only are ignored when passed to a queue or a job.</p>
+	<table id="api" class="w-full border-collapse text-sm">
+		<thead>
+			<tr><th class="border-b border-[#e5e7eb] bg-[#f9fafb] px-3 py-2 text-left font-semibold">Option</th><th class="border-b border-[#e5e7eb] bg-[#f9fafb] px-3 py-2 text-left font-semibold">Type</th><th class="border-b border-[#e5e7eb] bg-[#f9fafb] px-3 py-2 text-left font-semibold">Default</th><th class="border-b border-[#e5e7eb] bg-[#f9fafb] px-3 py-2 text-left font-semibold">Description</th></tr>
+		</thead>
+		<tbody>
+			<tr><td class="border-b border-[#e5e7eb] px-3 py-2 align-top font-mono text-[#1d4ed8]">url</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">string</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">redis://localhost:6379</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">Address of the Redis server. Instance-only.</td></tr>
+			<tr><td class="border-b border-[#e5e7eb] px-3 py-2 align-top font-mono text-[#1d4ed8]">prefix</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">string</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">ferry</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">Prefix of every Redis key Ferry writes. Instance-only.</td></tr>
+			<tr><td class="border-b border-[#e5e7eb] px-3 py-2 align-top font-mono text-[#1d4ed8]">memory</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">boolean</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">false</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">Keep jobs in memory instead of Redis, for tests. Instance-only.</td></tr>
+			<tr><td class="border-b border-[#e5e7eb] px-3 py-2 align-top font-mono text-[#1d4ed8]">concurrency</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">number</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">1</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">Jobs one worker process runs at the same time.</td></tr>
+			<tr><td class="border-b border-[#e5e7eb] px-3 py-2 align-top font-mono text-[#1d4ed8]">timeout</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">number</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">30000</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">Time a handler may run before the job counts as failed.</td></tr>
+			<tr><td class="border-b border-[#e5e7eb] px-3 py-2 align-top font-mono text-[#1d4ed8]">lock</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">number</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">60000</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">Time a worker holds a job before another worker may take it.</td></tr>
+			<tr><td class="border-b border-[#e5e7eb] px-3 py-2 align-top font-mono text-[#1d4ed8]">priority</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">number</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">0</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">Higher numbers run first among the jobs waiting in a queue.</td></tr>
+			<tr><td class="border-b border-[#e5e7eb] px-3 py-2 align-top font-mono text-[#1d4ed8]">delay</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">number</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">0</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">Time to wait after adding a job before it may run.</td></tr>
+			<tr><td class="border-b border-[#e5e7eb] px-3 py-2 align-top font-mono text-[#1d4ed8]">every</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">string</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">none</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">Repeat the job on a cron pattern such as 0 * * * *.</td></tr>
+			<tr><td class="border-b border-[#e5e7eb] px-3 py-2 align-top font-mono text-[#1d4ed8]">limit.max</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">number</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">none</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">Most jobs the queue starts within one limit window.</td></tr>
+			<tr><td class="border-b border-[#e5e7eb] px-3 py-2 align-top font-mono text-[#1d4ed8]">limit.window</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">number</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">1000</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">Length of the window that limit.max counts within.</td></tr>
+			<tr><td class="border-b border-[#e5e7eb] px-3 py-2 align-top font-mono text-[#1d4ed8]">retry.attempts</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">number</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">3</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">Runs of a job before it moves to the dead letter queue.</td></tr>
+			<tr><td class="border-b border-[#e5e7eb] px-3 py-2 align-top font-mono text-[#1d4ed8]">retry.backoff</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">string</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">exponential</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">Growth of the delay between retries: fixed or exponential.</td></tr>
+			<tr><td class="border-b border-[#e5e7eb] px-3 py-2 align-top font-mono text-[#1d4ed8]">retry.delay</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">number</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">1000</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">Delay before the first retry.</td></tr>
+			<tr><td class="border-b border-[#e5e7eb] px-3 py-2 align-top font-mono text-[#1d4ed8]">retry.jitter</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">number</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">0.2</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">Random share added to each delay so retries spread out.</td></tr>
+			<tr><td class="border-b border-[#e5e7eb] px-3 py-2 align-top font-mono text-[#1d4ed8]">backoff.min</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">number</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">1000</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">Shortest delay between two retries.</td></tr>
+			<tr><td class="border-b border-[#e5e7eb] px-3 py-2 align-top font-mono text-[#1d4ed8]">backoff.max</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">number</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">300000</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">Longest delay between two retries, however many runs failed.</td></tr>
+			<tr><td class="border-b border-[#e5e7eb] px-3 py-2 align-top font-mono text-[#1d4ed8]">dead.keep</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">number</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">1000</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">Failed jobs kept in the dead letter queue before the oldest go.</td></tr>
+			<tr><td class="border-b border-[#e5e7eb] px-3 py-2 align-top font-mono text-[#1d4ed8]">done.keep</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">number</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">100</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">Finished jobs kept for inspection before the oldest go.</td></tr>
+			<tr><td class="border-b border-[#e5e7eb] px-3 py-2 align-top font-mono text-[#1d4ed8]">events</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">boolean</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">true</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">Publish job events that listeners on other machines receive.</td></tr>
+			<tr><td class="border-b border-[#e5e7eb] px-3 py-2 align-top font-mono text-[#1d4ed8]">metrics</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">boolean</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">false</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">Count jobs per minute and expose them to ferry.metrics().</td></tr>
+			<tr><td class="border-b border-[#e5e7eb] px-3 py-2 align-top font-mono text-[#1d4ed8]">shutdown</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">number</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">10000</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">Time a closing worker waits for its running jobs to finish.</td></tr>
+			<tr><td class="border-b border-[#e5e7eb] px-3 py-2 align-top font-mono text-[#1d4ed8]">logger</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">object</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">console</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">Object whose warn and error methods receive Ferry's messages.</td></tr>
+			<tr><td class="border-b border-[#e5e7eb] px-3 py-2 align-top font-mono text-[#1d4ed8]">serializer</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">object</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">JSON</td><td class="border-b border-[#e5e7eb] px-3 py-2 align-top">Object with stringify and parse used to store job data.</td></tr>
+		</tbody>
+	</table>
+</section>
+<section id="s7" class="doc mb-10">
+	<h2 class="mb-3 text-2xl font-bold text-[#111827]">Retries</h2>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">A job whose handler throws is retried after a delay. With the default exponential backoff the first retry comes after one second, the second after two, the third after four, and so on up to the ceiling set by <code class="rounded bg-[#f3f4f6] px-1 py-0.5 font-mono text-sm">backoff.max</code>.</p>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">Throw <code class="rounded bg-[#f3f4f6] px-1 py-0.5 font-mono text-sm">RetryLater</code> to choose the delay yourself, for example from a rate limit header. Throw <code class="rounded bg-[#f3f4f6] px-1 py-0.5 font-mono text-sm">Fatal</code> to skip the remaining attempts: the job goes straight to the dead letter queue with the error you gave.</p>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">Retries assume that running a job twice does no harm. Make handlers idempotent: check whether the mail was already sent or the row already written before doing it again, because a worker that crashes after the work but before the acknowledgement runs the job a second time.</p>
+	<pre class="mb-4 overflow-x-auto rounded-lg bg-[#0f172a] p-4 font-mono text-[13px] text-[#e2e8f0]"><code>queue.process(async job =&gt; {
+	let response = await fetch(job.data.url)
+	if (response.status === 429) {
+		throw new RetryLater(response.headers.get("retry-after") * 1000)
+	}
+})</code></pre>
+</section>
+<section id="s8" class="doc mb-10">
+	<h2 class="mb-3 text-2xl font-bold text-[#111827]">Migration</h2>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">Ferry 3 moves concurrency from the <code class="rounded bg-[#f3f4f6] px-1 py-0.5 font-mono text-sm">process()</code> call to the queue options, renames <code class="rounded bg-[#f3f4f6] px-1 py-0.5 font-mono text-sm">attempts</code> to <code class="rounded bg-[#f3f4f6] px-1 py-0.5 font-mono text-sm">retry.attempts</code>, and drops the callback form of handlers. Each change throws a clear error at start-up, so a missed one never fails silently.</p>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">Upgrade one service at a time. Stop its producers, wait until its queues are empty, deploy the new version of both producers and workers, and start them again. The command <code class="rounded bg-[#f3f4f6] px-1 py-0.5 font-mono text-sm">npx ferry drain</code> waits until every queue of a prefix is empty.</p>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">Events keep their names, but their payloads now carry the whole job instead of its id. Listeners that looked the job up by id can drop that lookup and read the fields directly.</p>
+	<div class="note mb-4 border-l-4 border-[#2563eb] bg-[#eff6ff] px-4 py-3 text-[#1e3a8a]">Drain every queue before upgrading. Ferry 3 stores jobs in a new format and cannot read jobs written by Ferry 2.</div>
+	<pre class="mb-4 overflow-x-auto rounded-lg bg-[#0f172a] p-4 font-mono text-[13px] text-[#e2e8f0]"><code>// Ferry 2
+queue.process(5, handler)
+// Ferry 3
+ferry.queue("mail", { concurrency: 5 }).process(handler)</code></pre>
+</section>
+<section id="s9" class="doc mb-10">
+	<h2 class="mb-3 text-2xl font-bold text-[#111827]">Examples</h2>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">Each example is a small, complete project in the repository's <code class="rounded bg-[#f3f4f6] px-1 py-0.5 font-mono text-sm">examples</code> folder. Clone the repository, start Redis, and run <code class="rounded bg-[#f3f4f6] px-1 py-0.5 font-mono text-sm">npm start</code> inside the example's folder to try it.</p>
+	<div id="cards" class="grid grid-cols-3 gap-4">
+		<div class="card rounded-xl border border-[#e5e7eb] bg-white p-5">
+			<h3 class="mb-1 text-base font-semibold text-[#1d4ed8]">Image thumbnails</h3>
+			<p class="text-sm leading-normal text-[#6b7280]">Resizes uploaded pictures in a worker pool and stores four sizes next to the original.</p>
+		</div>
+		<div class="card rounded-xl border border-[#e5e7eb] bg-white p-5">
+			<h3 class="mb-1 text-base font-semibold text-[#1d4ed8]">Password reset mail</h3>
+			<p class="text-sm leading-normal text-[#6b7280]">Sends reset mails from a fast queue that never waits behind slow jobs.</p>
+		</div>
+		<div class="card rounded-xl border border-[#e5e7eb] bg-white p-5">
+			<h3 class="mb-1 text-base font-semibold text-[#1d4ed8]">Nightly reports</h3>
+			<p class="text-sm leading-normal text-[#6b7280]">Builds a PDF report every night on a cron pattern and mails it to the team.</p>
+		</div>
+		<div class="card rounded-xl border border-[#e5e7eb] bg-white p-5">
+			<h3 class="mb-1 text-base font-semibold text-[#1d4ed8]">Webhook delivery</h3>
+			<p class="text-sm leading-normal text-[#6b7280]">Posts events to customer endpoints and retries with backoff when they are down.</p>
+		</div>
+		<div class="card rounded-xl border border-[#e5e7eb] bg-white p-5">
+			<h3 class="mb-1 text-base font-semibold text-[#1d4ed8]">Video transcoding</h3>
+			<p class="text-sm leading-normal text-[#6b7280]">Splits long videos into chunks that several workers encode in parallel.</p>
+		</div>
+		<div class="card rounded-xl border border-[#e5e7eb] bg-white p-5">
+			<h3 class="mb-1 text-base font-semibold text-[#1d4ed8]">Search indexing</h3>
+			<p class="text-sm leading-normal text-[#6b7280]">Updates the search index after each write, batching changes that arrive together.</p>
+		</div>
+		<div class="card rounded-xl border border-[#e5e7eb] bg-white p-5">
+			<h3 class="mb-1 text-base font-semibold text-[#1d4ed8]">Rate-limited API</h3>
+			<p class="text-sm leading-normal text-[#6b7280]">Calls a partner API that allows ten requests a second, using limit.max.</p>
+		</div>
+		<div class="card rounded-xl border border-[#e5e7eb] bg-white p-5">
+			<h3 class="mb-1 text-base font-semibold text-[#1d4ed8]">Payment capture</h3>
+			<p class="text-sm leading-normal text-[#6b7280]">Captures card payments idempotently so a retried job never charges twice.</p>
+		</div>
+		<div class="card rounded-xl border border-[#e5e7eb] bg-white p-5">
+			<h3 class="mb-1 text-base font-semibold text-[#1d4ed8]">Data export</h3>
+			<p class="text-sm leading-normal text-[#6b7280]">Writes large CSV exports to storage and mails a link when the file is ready.</p>
+		</div>
+		<div class="card rounded-xl border border-[#e5e7eb] bg-white p-5">
+			<h3 class="mb-1 text-base font-semibold text-[#1d4ed8]">Cache warming</h3>
+			<p class="text-sm leading-normal text-[#6b7280]">Refills hot cache keys after a deploy so the first visitors do not wait.</p>
+		</div>
+		<div class="card rounded-xl border border-[#e5e7eb] bg-white p-5">
+			<h3 class="mb-1 text-base font-semibold text-[#1d4ed8]">Scheduled posts</h3>
+			<p class="text-sm leading-normal text-[#6b7280]">Publishes posts at the time their authors chose, using delayed jobs.</p>
+		</div>
+		<div class="card rounded-lg border border-[#e5e7eb] bg-white p-5">
+			<h3 class="mb-1 text-base font-semibold text-[#1d4ed8]">Dead letter admin</h3>
+			<p class="text-sm leading-normal text-[#6b7280]">A small admin page that lists failed jobs and sends them back to their queue.</p>
+		</div>
+	</div>
+</section>
+<section id="s10" class="doc mb-10">
+	<h2 class="mb-3 text-2xl font-bold text-[#111827]">FAQ</h2>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">Why does a job run twice? A worker acknowledges a job only after its handler resolves. When the worker dies in between, the job's lock expires and another worker runs it again. This is by design: Ferry prefers running a job twice to losing it.</p>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">How do I see what failed? The command line tool lists the failed jobs of a queue with their last error, and moves them back into the queue once the cause is fixed. The same operations exist on the queue object for an admin page.</p>
+	<p class="mb-3 text-base leading-[1.7] text-[#374151]">Can I use Ferry without Redis? Not in production. For tests, pass <code class="rounded bg-[#f3f4f6] px-1 py-0.5 font-mono text-sm">{ memory: true }</code> to <code class="rounded bg-[#f3f4f6] px-1 py-0.5 font-mono text-sm">new Ferry()</code>: jobs then live in the process's memory, and every queue behaves the same apart from being lost on exit.</p>
+	<pre class="mb-4 overflow-x-auto rounded-lg bg-[#0f172a] p-4 font-mono text-[13px] text-[#e2e8f0]"><code>npx ferry failed mail --limit 20
+npx ferry retry mail --all</code></pre>
+</section>
+</main>
+</div>
+<footer id="foot" class="border-t border-[#e5e7eb] p-6 text-center text-sm text-[#6b7280]">Ferry is released under the MIT license.</footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Modal</title>
+<script src="/min.js"></script>
+</head>
+<body>
+<button id="open">Open</button>
+<div id="overlay" class="none fixed in=0 bg=rgba(0,0,0,0.5) z=50 ai=center jc=center [data-open]/d=flex">
+	<div id="dialog" class="bg=#fff p=24 br=12 w=480 maw=90vw">
+		<h2>Hello</h2>
+		<p>This is a modal dialog.</p>
+		<button id="close">Close</button>
+	</div>
+</div>
+<script>
+let overlay = document.getElementById("overlay")
+document.getElementById("open").onclick = () => overlay.setAttribute("data-open", "")
+document.getElementById("close").onclick = () => overlay.removeAttribute("data-open")
+</script>
+</body>
+</html>

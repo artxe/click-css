@@ -1,0 +1,584 @@
+{
+	"meta": {
+		"date": "2026-12-18",
+		"effort": "high",
+		"guide": { "hash": "4ea7be97", "tokens": 252 },
+		"model": "claude-opus-5-5",
+		"name": "probe-hard",
+		"overhead": 853,
+		"runner": "claude-cli",
+		"runs": 3
+	},
+	"trials": [
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 9295,
+					"pass": true,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 1545,
+						"cost_reported": 0.031588000000000005,
+						"input": 694,
+						"other_models": {
+							"claude-haiku-5-5": { "input": 1523, "output": 17 }
+						},
+						"output": 961,
+						"thinking": 313
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "article|click|1",
+			"ms": 9295,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "article"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 10004,
+					"pass": true,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 1438,
+						"cost_reported": 0.030512,
+						"input": 587,
+						"other_models": {
+							"claude-haiku-5-5": { "input": 1416, "output": 20 }
+						},
+						"output": 950,
+						"thinking": 569
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "footer|click|2",
+			"ms": 10004,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "footer"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "dead-token" ],
+					"failed": [],
+					"ms": 11116,
+					"pass": true,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 1545,
+						"cost_reported": 0.035708000000000004,
+						"input": 694,
+						"other_models": {
+							"claude-haiku-5-5": { "input": 1523, "output": 17 }
+						},
+						"output": 1167,
+						"thinking": 334
+					}
+				}
+			],
+			"categories": [ "dead-token" ],
+			"failed": [],
+			"holdout": false,
+			"key": "article|click|2",
+			"ms": 11116,
+			"pass1": true,
+			"pass2": true,
+			"run": 2,
+			"task": "article"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "priority" ],
+					"failed": [ "#files a background-image" ],
+					"ms": 15035,
+					"pass": false,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 1513,
+						"cost_reported": 0.040071999999999997,
+						"input": 662,
+						"other_models": {
+							"claude-haiku-5-5": { "input": 1491, "output": 17 }
+						},
+						"output": 1398,
+						"thinking": 1088
+					}
+				},
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 6387,
+					"pass": true,
+					"usage": {
+						"cache_read": 1513,
+						"cache_write": 1509,
+						"cost_reported": 0.0222826,
+						"input": 2171,
+						"other_models": { "claude-haiku-5-5": { "input": 0, "output": 0 } },
+						"output": 495,
+						"thinking": 184
+					}
+				}
+			],
+			"categories": [ "priority" ],
+			"failed": [ "#files a background-image" ],
+			"holdout": false,
+			"key": "files|click|2",
+			"ms": 21422,
+			"pass1": false,
+			"pass2": true,
+			"run": 2,
+			"task": "files"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "other" ],
+					"failed": [ "#cards > div width" ],
+					"ms": 7838,
+					"pass": false,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 1527,
+						"cost_reported": 0.026144,
+						"input": 676,
+						"other_models": {
+							"claude-haiku-5-5": { "input": 1505, "output": 17 }
+						},
+						"output": 696,
+						"thinking": 300
+					}
+				},
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 6747,
+					"pass": true,
+					"usage": {
+						"cache_read": 1527,
+						"cache_write": 775,
+						"cost_reported": 0.0182934,
+						"input": 1451,
+						"other_models": { "claude-haiku-5-5": { "input": 0, "output": 0 } },
+						"output": 589,
+						"thinking": 203
+					}
+				}
+			],
+			"categories": [ "other" ],
+			"failed": [ "#cards > div width" ],
+			"holdout": false,
+			"key": "shrink|click|2",
+			"ms": 14585,
+			"pass1": false,
+			"pass2": true,
+			"run": 2,
+			"task": "shrink"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 7519,
+					"pass": true,
+					"usage": {
+						"cache_read": 1527,
+						"cache_write": 0,
+						"cost_reported": 0.0150534,
+						"input": 676,
+						"other_models": {
+							"claude-haiku-5-5": { "input": 1505, "output": 17 }
+						},
+						"output": 737,
+						"thinking": 338
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "shrink|click|3",
+			"ms": 7519,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "shrink"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "priority" ],
+					"failed": [ "#files a background-image" ],
+					"ms": 12943,
+					"pass": false,
+					"usage": {
+						"cache_read": 1513,
+						"cache_write": 0,
+						"cost_reported": 0.025410600000000002,
+						"input": 662,
+						"other_models": {
+							"claude-haiku-5-5": { "input": 1491, "output": 19 }
+						},
+						"output": 1255,
+						"thinking": 935
+					}
+				},
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 9986,
+					"pass": true,
+					"usage": {
+						"cache_read": 1513,
+						"cache_write": 1366,
+						"cost_reported": 0.0304386,
+						"input": 2028,
+						"other_models": { "claude-haiku-5-5": { "input": 0, "output": 0 } },
+						"output": 960,
+						"thinking": 637
+					}
+				}
+			],
+			"categories": [ "priority" ],
+			"failed": [ "#files a background-image" ],
+			"holdout": false,
+			"key": "files|click|1",
+			"ms": 22929,
+			"pass1": false,
+			"pass2": true,
+			"run": 1,
+			"task": "files"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "priority" ],
+					"failed": [ "#files a background-image" ],
+					"ms": 12778,
+					"pass": false,
+					"usage": {
+						"cache_read": 1513,
+						"cache_write": 0,
+						"cost_reported": 0.0252106,
+						"input": 662,
+						"other_models": {
+							"claude-haiku-5-5": { "input": 1491, "output": 19 }
+						},
+						"output": 1245,
+						"thinking": 935
+					}
+				},
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 9410,
+					"pass": true,
+					"usage": {
+						"cache_read": 1513,
+						"cache_write": 1356,
+						"cost_reported": 0.026538599999999996,
+						"input": 2018,
+						"other_models": { "claude-haiku-5-5": { "input": 0, "output": 0 } },
+						"output": 769,
+						"thinking": 456
+					}
+				}
+			],
+			"categories": [ "priority" ],
+			"failed": [ "#files a background-image" ],
+			"holdout": false,
+			"key": "files|click|3",
+			"ms": 22188,
+			"pass1": false,
+			"pass2": true,
+			"run": 3,
+			"task": "files"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "dead-token" ],
+					"failed": [],
+					"ms": 10282,
+					"pass": true,
+					"usage": {
+						"cache_read": 1545,
+						"cache_write": 0,
+						"cost_reported": 0.021477,
+						"input": 694,
+						"other_models": {
+							"claude-haiku-5-5": { "input": 1523, "output": 17 }
+						},
+						"output": 1058,
+						"thinking": 302
+					}
+				}
+			],
+			"categories": [ "dead-token" ],
+			"failed": [],
+			"holdout": false,
+			"key": "article|click|3",
+			"ms": 10282,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "article"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 11054,
+					"pass": true,
+					"usage": {
+						"cache_read": 1438,
+						"cache_write": 0,
+						"cost_reported": 0.0222156,
+						"input": 587,
+						"other_models": {
+							"claude-haiku-5-5": { "input": 1416, "output": 17 }
+						},
+						"output": 1096,
+						"thinking": 664
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "footer|click|3",
+			"ms": 11054,
+			"pass1": true,
+			"pass2": true,
+			"run": 3,
+			"task": "footer"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 7488,
+					"pass": true,
+					"usage": {
+						"cache_read": 1527,
+						"cache_write": 0,
+						"cost_reported": 0.0151134,
+						"input": 676,
+						"other_models": {
+							"claude-haiku-5-5": { "input": 1505, "output": 17 }
+						},
+						"output": 740,
+						"thinking": 335
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "shrink|click|1",
+			"ms": 7488,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "shrink"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [],
+					"failed": [],
+					"ms": 9334,
+					"pass": true,
+					"usage": {
+						"cache_read": 1438,
+						"cache_write": 0,
+						"cost_reported": 0.0178556,
+						"input": 587,
+						"other_models": {
+							"claude-haiku-5-5": { "input": 1416, "output": 17 }
+						},
+						"output": 878,
+						"thinking": 512
+					}
+				}
+			],
+			"categories": [],
+			"failed": [],
+			"holdout": false,
+			"key": "footer|click|1",
+			"ms": 9334,
+			"pass1": true,
+			"pass2": true,
+			"run": 1,
+			"task": "footer"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "dead-token", "priority" ],
+					"failed": [ "#card-a column-gap", "#card-a flex-direction" ],
+					"ms": 13738,
+					"pass": false,
+					"usage": {
+						"cache_read": 0,
+						"cache_write": 1450,
+						"cost_reported": 0.038627999999999996,
+						"input": 599,
+						"other_models": {
+							"claude-haiku-5-5": { "input": 1428, "output": 15 }
+						},
+						"output": 1351,
+						"thinking": 663
+					}
+				},
+				{
+					"categories": [ "dead-token", "priority" ],
+					"failed": [ "#card-a column-gap", "#card-a flex-direction" ],
+					"ms": 18045,
+					"pass": false,
+					"usage": {
+						"cache_read": 1450,
+						"cache_write": 1446,
+						"cost_reported": 0.047366000000000005,
+						"input": 2045,
+						"other_models": { "claude-haiku-5-5": { "input": 0, "output": 0 } },
+						"output": 1775,
+						"thinking": 983
+					}
+				}
+			],
+			"categories": [ "dead-token", "priority" ],
+			"failed": [ "#card-a column-gap", "#card-a flex-direction" ],
+			"holdout": false,
+			"key": "cq|click|2",
+			"ms": 31783,
+			"pass1": false,
+			"pass2": false,
+			"run": 2,
+			"task": "cq"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "dead-token" ],
+					"failed": [ "#card-b flex-direction" ],
+					"ms": 19945,
+					"pass": false,
+					"usage": {
+						"cache_read": 1450,
+						"cache_write": 0,
+						"cost_reported": 0.041098,
+						"input": 599,
+						"other_models": {
+							"claude-haiku-5-5": { "input": 1428, "output": 15 }
+						},
+						"output": 2040,
+						"thinking": 1104
+					}
+				},
+				{
+					"categories": [ "dead-token", "priority" ],
+					"failed": [ "#card-a flex-direction" ],
+					"ms": 14742,
+					"pass": false,
+					"usage": {
+						"cache_read": 1450,
+						"cache_write": 2115,
+						"cost_reported": 0.046877999999999996,
+						"input": 2714,
+						"other_models": { "claude-haiku-5-5": { "input": 0, "output": 0 } },
+						"output": 1483,
+						"thinking": 662
+					}
+				}
+			],
+			"categories": [ "dead-token" ],
+			"failed": [ "#card-b flex-direction" ],
+			"holdout": false,
+			"key": "cq|click|3",
+			"ms": 34687,
+			"pass1": false,
+			"pass2": false,
+			"run": 3,
+			"task": "cq"
+		},
+		{
+			"arm": "click",
+			"attempts": [
+				{
+					"categories": [ "dead-token", "priority" ],
+					"failed": [ "#card-b flex-direction" ],
+					"ms": 30112,
+					"pass": false,
+					"usage": {
+						"cache_read": 1450,
+						"cache_write": 0,
+						"cost_reported": 0.058738000000000005,
+						"input": 599,
+						"other_models": {
+							"claude-haiku-5-5": { "input": 1428, "output": 15 }
+						},
+						"output": 2922,
+						"thinking": 1959
+					}
+				},
+				{
+					"categories": [ "dead-token" ],
+					"failed": [],
+					"ms": 12285,
+					"pass": true,
+					"usage": {
+						"cache_read": 1450,
+						"cache_write": 2997,
+						"cost_reported": 0.048754,
+						"input": 3596,
+						"other_models": { "claude-haiku-5-5": { "input": 0, "output": 0 } },
+						"output": 1224,
+						"thinking": 453
+					}
+				}
+			],
+			"categories": [ "dead-token", "priority" ],
+			"failed": [ "#card-b flex-direction" ],
+			"holdout": false,
+			"key": "cq|click|1",
+			"ms": 42397,
+			"pass1": false,
+			"pass2": true,
+			"run": 1,
+			"task": "cq"
+		}
+	]
+}

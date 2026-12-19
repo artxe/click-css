@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- `rules/click-css.md`, the guide for Claude Code, is six lines instead of about a hundred. It keeps only what a model gets wrong without it: selector tokens and the element that carries them, media-query shorthands and `@key=value@` queries, `!` priority (only at the very end of a class), `@@` for at-rules other than `@media`, `_` as a space with the `\_` and `\=` escapes in values, and what the reset removes. In the AI bench it passes every first attempt on opus and as many as plain CSS on sonnet (`bench/ai/REPORT.md`).
+
 ## 2.0.1
 
 ### Fixed
