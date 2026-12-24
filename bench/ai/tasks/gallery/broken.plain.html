@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Gallery</title>
+	<style>
+		body {
+			margin: 0;
+		}
+		#banner {
+			height: 160px;
+			background-image: url(/img/banner_wide.png);
+			background-size: cover;
+		}
+		#grid {
+			display: grid;
+			grid-template-columns: 1fr;
+			gap: 16px;
+			padding: 16px;
+		}
+		#grid img {
+			width: 100%;
+			aspect-ratio: 1;
+			object-fit: cover;
+			border-radius: 4px;
+		}
+		@media (min-width: 640px) {
+			#grid {
+				grid-template-columns: repeat(2, 1fr);
+			}
+		}
+		@media (min-width: 1024px) {
+			#grid {
+				grid-template-columns: repeat(3, 1fr);
+			}
+		}
+	</style>
+</head>
+<body>
+	<div id="banner"></div>
+	<div id="grid">
+		<img src="/img/p1.png" alt="">
+		<img src="/img/p2.png" alt="">
+		<img src="/img/p3.png" alt="">
+		<img src="/img/p4.png" alt="">
+		<img src="/img/p5.png" alt="">
+		<img src="/img/p6.png" alt="">
+	</div>
+</body>
+</html>

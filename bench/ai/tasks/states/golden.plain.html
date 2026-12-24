@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>States</title>
+	<style>
+		body {
+			margin: 0;
+			padding: 24px;
+		}
+		#primary {
+			padding: 8px 16px;
+			border: 0;
+			border-radius: 8px;
+			background: #2563eb;
+			color: #ffffff;
+			cursor: pointer;
+		}
+		#primary:hover {
+			background: #1d4ed8;
+		}
+		#primary:focus-visible {
+			outline: 2px solid #2563eb;
+			outline-offset: 2px;
+		}
+		#primary:active {
+			transform: scale(0.95);
+		}
+		#off {
+			padding: 8px 16px;
+			border: 0;
+			border-radius: 8px;
+			background: #e5e7eb;
+			opacity: 0.5;
+			cursor: not-allowed;
+		}
+		#link {
+			color: #2563eb;
+			text-decoration: none;
+		}
+		#link:hover {
+			text-decoration: underline;
+		}
+	</style>
+</head>
+<body>
+	<button id="primary">Save</button>
+	<button id="off" disabled>Delete</button>
+	<a id="link" href="#">Learn more</a>
+</body>
+</html>

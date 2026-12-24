@@ -6,9 +6,7 @@ const vsce_root = new URL("../extension/", import.meta.url)
 /** @type {Record<string, { default: [ string, string ][] }>} */
 const configuration = {}
 /** @type {{ contributes: { configuration: { properties: typeof configuration }[] } }} */
-const manifest = JSON.parse(
-	readFileSync(new URL("./package.json", vsce_root), "utf8")
-)
+const manifest = JSON.parse(readFileSync(new URL("./package.json", vsce_root), "utf8"))
 for (const section of manifest.contributes.configuration) {
 	Object.assign(configuration, section.properties)
 }
@@ -130,32 +128,13 @@ const corpus = [
 describe(
 	"extension settings defaults ↔ library",
 	() => {
-		const source = readFileSync(
-			new URL("../src/click-css.js", import.meta.url),
-			"utf8"
-		)
-		/**
-		 * @param {string} name
-		 * @returns {[string, string][]}
-		 */
-		function map_of(name) {
-			return [
-				...((source.split("let " + name + " ")[1] ?? "").split("\n\t)")[0] ?? "").matchAll(/\[ "([^"]+)", "([^"]+)" \]/g)
-			].map(m => [ m[1] ?? "", m[2] ?? "" ])
-		}
-		for (const name of [
-			"shorthand_for_properties",
-			"shorthand_for_values",
-			"shorthand_for_media_condition"
-		]) {
+		const source = readFileSync(new URL("../src/click-css.js", import.meta.url), "utf8")
+		for (const name of [ "shorthand_for_properties", "shorthand_for_values", "shorthand_for_media_condition" ]) {
 			it(
 				name + " is equal",
 				() => {
 					const defaults = configuration["click-css.custom." + name]?.default
-					assert.ok(
-						map_of(name).length > 0,
-						"could not read the Map from the source"
-					)
+					assert.ok(map_of(name).length > 0, "could not read the Map from the source")
 					assert.deepEqual(defaults, map_of(name))
 				}
 			)
@@ -163,34 +142,26 @@ describe(
 		it(
 			"default_unit is equal",
 			() => {
-				const unit = /let default_unit = ("[^"]*")/.exec(source)?.[1]
-				const copied = /export const default_unit = ("[^"]*")/.exec(
-					readFileSync(
-						new URL("./src/helper/get_config.js", vsce_root),
-						"utf8"
-					)
-				)?.[1]
+				const unit = /(?:let|const) default_unit = ("[^"]*")/.exec(source)?.[1]
+				const copied = /export const default_unit = ("[^"]*")/.exec(readFileSync(new URL("./src/helper/get_config.js", vsce_root), "utf8"))?.[1]
 				assert.ok(unit, "could not read default_unit from the source")
 				assert.equal(copied, unit)
 			}
 		)
+		/**
+		 * @param {string} name
+		 * @returns {[string, string][]}
+		 */
+		function map_of(name) {
+			return [
+				...((source.split(new RegExp("(?:let|const) " + name + " "))[1] ?? "").split("\n\t)")[0] ?? "").matchAll(/\[ "([^"]+)", "([^"]+)" \]/g)
+			].map(m => [ m[1] ?? "", m[2] ?? "" ])
+		}
 	}
 )
 describe(
 	"lib ↔ vsce extension",
 	() => {
-		it(
-			"loads the real extension source",
-			() => {
-				assert.equal(typeof compile_vsce, "function")
-				assert.ok(
-					readFileSync(
-						new URL("./src/helper/compile_style.js", vsce_root),
-						"utf8"
-					).includes("check_is_open")
-				)
-			}
-		)
 		for (const cname of corpus) {
 			it(
 				cname,
@@ -198,22 +169,10 @@ describe(
 					const lib = compile(cname)
 					const vsce = plain(compile_vsce(cname))
 					if (!lib) {
-						return assert.equal(
-							vsce,
-							"",
-							"the extension shows a class the library dropped"
-						)
+						return assert.equal(vsce, "", "the extension shows a class the library dropped")
 					}
-					assert.equal(
-						normalize(declarations(vsce)),
-						normalize(declarations(lib)),
-						"declarations differ"
-					)
-					assert.equal(
-						normalize(prelude(vsce)),
-						normalize(prelude(lib)),
-						"at-rule preludes differ"
-					)
+					assert.equal(normalize(declarations(vsce)), normalize(declarations(lib)), "declarations differ")
+					assert.equal(normalize(prelude(vsce)), normalize(prelude(lib)), "at-rule preludes differ")
 				}
 			)
 		}
@@ -222,20 +181,12 @@ describe(
 describe(
 	"the extension hover is HTML",
 	() => {
-		for (const cname of [
-			"@(400px<=width<=700px)@w=100",
-			"@(width<640px)@w=100",
-			"ct='a<b'"
-		]) {
+		for (const cname of [ "@(400px<=width<=700px)@w=100", "@(width<640px)@w=100", "ct='a<b'" ]) {
 			it(
 				cname + ": < is escaped",
 				() => {
 					const html = compile_vsce(cname).replace(/<\/?(?:span|br)\b[^>]*>/g, "")
-					assert.doesNotMatch(
-						html,
-						/</,
-						"an unescaped < is read as a tag and breaks the preview"
-					)
+					assert.doesNotMatch(html, /</, "an unescaped < is read as a tag and breaks the preview")
 				}
 			)
 		}

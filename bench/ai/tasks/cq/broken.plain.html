@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Cards</title>
+	<style>
+		#wide { width: 640px; container-type: inline-size; }
+		#narrow { width: 280px; container-type: inline-size; }
+		#card-a, #card-b { display: flex; flex-direction: column; }
+		@container (min-width: 480px) { #card-a, #card-b { flex-direction: row; } }
+	</style>
+</head>
+<body>
+	<div id="wide">
+		<div id="card-a">
+			<img src="/img/p1.png" alt="">
+			<div>Short text</div>
+		</div>
+	</div>
+	<div id="narrow">
+		<div id="card-b">
+			<img src="/img/p1.png" alt="">
+			<div>Short text</div>
+		</div>
+	</div>
+</body>
+</html>

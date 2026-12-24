@@ -10,7 +10,7 @@ export function compile(...names) {
 	if (a !== b) {
 		throw Error(
 			"the collection paths diverged\n  class change: " + JSON.stringify(a)
-			+ "\n  insertion: " + JSON.stringify(b)
+				+ "\n  insertion: " + JSON.stringify(b)
 		)
 	}
 	return a
@@ -50,10 +50,13 @@ function decode_entities(text) {
 export function element(class_attribute, descendants = []) {
 	/** @type {ElementStub} */
 	const stub = {
-		contains: other => other === stub || descendants.includes(other),
 		getAttribute: name => name == "class" ? class_attribute : null,
 		nodeType: 1,
+		parentNode: null,
 		querySelectorAll: () => descendants.filter(e => e.getAttribute("class") !== null)
+	}
+	for (const e of descendants) {
+		e.parentNode ??= stub
 	}
 	return stub
 }
@@ -70,15 +73,15 @@ export function escape(value) {
 			out += "�"
 		} else if (
 			(c >= 0x1 && c <= 0x1f) || c === 0x7f
-			|| (i === 0 && c >= 0x30 && c <= 0x39)
-			|| (i === 1 && c >= 0x30 && c <= 0x39 && s.charCodeAt(0) === 0x2d)
+				|| (i === 0 && c >= 0x30 && c <= 0x39)
+				|| (i === 1 && c >= 0x30 && c <= 0x39 && s.charCodeAt(0) === 0x2d)
 		) {
 			out += "\\" + c.toString(16) + " "
 		} else if (i === 0 && c === 0x2d && s.length === 1) {
 			out += "\\" + s[i]
 		} else if (
 			c >= 0x80 || c === 0x2d || c === 0x5f
-			|| (c >= 0x30 && c <= 0x39) || (c >= 0x41 && c <= 0x5a) || (c >= 0x61 && c <= 0x7a)
+				|| (c >= 0x30 && c <= 0x39) || (c >= 0x41 && c <= 0x5a) || (c >= 0x61 && c <= 0x7a)
 		) {
 			out += s[i]
 		} else {
@@ -103,10 +106,13 @@ function find_brace(css) {
 }
 /**
  * @param {string} [source]
+ * @param {{ root?: ElementStub }} [page]
  * @returns {Instance}
  */
-export function load(source) {
-	const style = { setAttribute() {}, textContent: "" }
+export function load(source, { root = element(null) } = {}) {
+	/** @type {StyleStub[]} */
+	const styles = []
+	const body = element(null)
 	/** @type {((records: MutationRecordStub[]) => void)[]} */
 	const observers = []
 	/** @type {string | null} */
@@ -124,9 +130,13 @@ export function load(source) {
 			},
 			click: undefined,
 			document: {
-				createElement: () => style,
-				documentElement: {},
-				head: { append() {} }
+				createElement: style_element,
+				documentElement: root,
+				head: {
+					append: (/** @type {StyleStub[]} */ ...nodes) => {
+						styles.push(...nodes)
+					}
+				}
 			},
 			localStorage: { getItem: () => theme }
 		}
@@ -137,42 +147,47 @@ export function load(source) {
 		new Script(source).runInThisContext()
 	}
 	const build = globalThis.click
-	const reset = style.textContent
-	function added() {
-		return style.textContent.slice(reset.length)
-	}
+	const reset = styles[0]?.textContent ?? ""
 	const on_attribute = /** @type {(records: MutationRecordStub[]) => void} */(observers[0])/**/
 	const on_child_list = /** @type {(records: MutationRecordStub[]) => void} */(observers[1])/**/
 	return {
-		insert: (...targets) => {
-			on_child_list(targets.map(target => ({ target })))
-			return added()
-		},
+		added,
+		insert,
 		rebuild: next => {
 			theme = next ?? null
 			build()
-			return style.textContent
+			return all()
 		},
 		reset,
+		styles,
 		via_class_change: (...names) => {
-			on_attribute([ { target: element(names.join(" ")) } ])
+			on_attribute([ { addedNodes: [], target: element(names.join(" ")) } ])
 			return added()
 		},
 		via_insertion: (...names) => {
 			const attribute = serialize_attribute(names.join(" "))
-			on_child_list(
-				[
-					{
-						target: parse_html(`<div class="${attribute}"></div>`)
-					}
-				]
-			)
-			return added()
+			return insert(parse_html(`<div class="${attribute}"></div>`))
 		},
-		via_insertion_html: outer_html => {
-			on_child_list([ { target: parse_html(outer_html) } ])
-			return added()
-		}
+		via_insertion_html: outer_html => insert(parse_html(outer_html))
+	}
+	/** @returns {string} */
+	function added() {
+		return all().slice(reset.length)
+	}
+	/** @returns {string} */
+	function all() {
+		return styles.map(
+			style => style.textContent + style.sheet.cssRules.map(rule => rule.cssText).join("")
+		)
+			.join("")
+	}
+	/**
+	 * @param {...ElementStub} nodes
+	 * @returns {string}
+	 */
+	function insert(...nodes) {
+		on_child_list(nodes.map(node => ({ addedNodes: [ node ], target: node.parentNode ?? body })))
+		return added()
 	}
 }
 /**
@@ -183,9 +198,7 @@ export function parse_html(html) {
 	const tags = [ ...html.matchAll(/<[a-zA-Z][^\s/>]*([^>]*)>/g) ].map(
 		m => {
 			const value = (m[1] ?? "").match(/(?:^|\s)class="([^"]*)"/)?.[1]
-			return element(
-				value === undefined ? null : decode_entities(value)
-			)
+			return element(value === undefined ? null : decode_entities(value))
 		}
 	)
 	const [ root = element(null), ...descendants ] = tags
@@ -202,7 +215,7 @@ export function prelude(css) {
  * @param {string} text
  * @returns {string}
  */
-export function serialize_attribute(text) {
+function serialize_attribute(text) {
 	return text
 		.replace(/&/g, "&amp;")
 		.replace(/ /g, "&nbsp;")
@@ -210,17 +223,43 @@ export function serialize_attribute(text) {
 		.replace(/>/g, "&gt;")
 		.replace(/"/g, "&quot;")
 }
-/**
- * @returns {ElementStub}
- */
+/** @returns {StyleStub} */
+function style_element() {
+	let text = ""
+	/** @type {StyleStub} */
+	const style = {
+		setAttribute() {},
+		sheet: {
+			cssRules: [],
+			insertRule: (rule, index = 0) => {
+				if (rule.includes(":-rejected{") || index > style.sheet.cssRules.length) {
+					throw Error("rejected rule: " + rule)
+				}
+				style.sheet.cssRules.splice(index, 0, { cssText: rule })
+				return index
+			}
+		},
+		get textContent() {
+			return text
+		},
+		set textContent(value) {
+			text = value
+			style.sheet.cssRules.length = 0
+			style.writes++
+		},
+		writes: 0
+	}
+	return style
+}
+/** @returns {ElementStub} */
 export function text_node() {
 	return (
 		{
-			contains: () => false,
 			getAttribute: () => {
 				throw Error("a text node has no attributes")
 			},
 			nodeType: 3,
+			parentNode: null,
 			querySelectorAll: () => {
 				throw Error("a text node has no descendants")
 			}

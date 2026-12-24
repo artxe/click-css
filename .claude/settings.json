@@ -3,6 +3,90 @@
     "commit": "",
     "pr": ""
   },
+  "disableClaudeAiConnectors": true,
+  "enableArtifact": false,
+  "env": {
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "200000",
+    "CLAUDE_CODE_FORK_SUBAGENT": "0",
+    "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS": "32"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/scripts/read_guard.js"
+            ],
+            "command": "node",
+            "type": "command"
+          }
+        ],
+        "matcher": "Read"
+      },
+      {
+        "hooks": [
+          {
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/scripts/delegate_guard.js"
+            ],
+            "command": "node",
+            "type": "command"
+          }
+        ],
+        "matcher": "Edit|Write|NotebookEdit|Agent|Task"
+      },
+      {
+        "hooks": [
+          {
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/scripts/shell_guard.js"
+            ],
+            "command": "node",
+            "type": "command"
+          }
+        ],
+        "matcher": "Bash|PowerShell"
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/scripts/reflect.js"
+            ],
+            "command": "node",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/scripts/reflect.js"
+            ],
+            "command": "node",
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  },
+  "skillOverrides": {
+    "claude-api": "name-only",
+    "code-review": "name-only",
+    "init": "name-only",
+    "run": "name-only",
+    "security-review": "name-only",
+    "ship-local": "name-only",
+    "simplify": "name-only",
+    "steward": "name-only",
+    "update-config": "name-only"
+  },
   "worktree": {
     "baseRef": "head"
   },
@@ -11,11 +95,17 @@
       "Bash(awk *)",
       "Bash(cat *)",
       "Bash(cd *)",
+      "Bash(claude --version)",
       "Bash(cmp *)",
       "Bash(cp *)",
       "Bash(curl *://127.0.0.1*)",
       "Bash(curl *://localhost*)",
       "Bash(cut *)",
+      "Bash(date \"+*)",
+      "Bash(date +*)",
+      "Bash(date -u +*)",
+      "Bash(date -u)",
+      "Bash(date)",
       "Bash(diff *)",
       "Bash(du *)",
       "Bash(echo *)",
@@ -32,6 +122,7 @@
       "Bash(gh run list *)",
       "Bash(gh run view *)",
       "Bash(gh search *)",
+      "Bash(gh secret list *)",
       "Bash(git *)",
       "Bash(grep *)",
       "Bash(head *)",
@@ -39,8 +130,13 @@
       "Bash(ls *)",
       "Bash(mkdir *)",
       "Bash(mv *)",
+      "Bash(netstat -an -p tcp)",
+      "Bash(netstat -ano -p tcp)",
       "Bash(node *)",
+      "Bash(node .claude/scripts/*)",
+      "Bash(node .tmp/*)",
       "Bash(npm *)",
+      "Bash(nproc)",
       "Bash(npx *)",
       "Bash(nslookup *)",
       "Bash(pip *)",
@@ -54,6 +150,7 @@
       "Bash(rm *)",
       "Bash(rmdir *)",
       "Bash(sed *)",
+      "Bash(sha256sum *)",
       "Bash(sort *)",
       "Bash(stat *)",
       "Bash(tail *)",
@@ -63,7 +160,11 @@
       "Bash(touch *)",
       "Bash(tr *)",
       "Bash(uniq *)",
+      "Bash(unzip * -d .tmp*)",
+      "Bash(unzip -l *)",
+      "Bash(unzip -p *)",
       "Bash(wc *)",
+      "Bash(where *)",
       "Bash(which *)",
       "Bash(xargs *)",
       "Edit(/**)",
@@ -108,6 +209,7 @@
       "PowerShell(Write-Host *)",
       "PowerShell(Write-Output *)",
       "PowerShell(cd *)",
+      "PowerShell(claude --version)",
       "PowerShell(curl.exe *://127.0.0.1*)",
       "PowerShell(curl.exe *://localhost*)",
       "PowerShell(echo *)",
@@ -122,26 +224,37 @@
       "PowerShell(gh run list *)",
       "PowerShell(gh run view *)",
       "PowerShell(gh search *)",
+      "PowerShell(gh secret list *)",
       "PowerShell(git *)",
+      "PowerShell(ls *)",
+      "PowerShell(netstat -an -p tcp)",
+      "PowerShell(netstat -ano -p tcp)",
       "PowerShell(node *)",
+      "PowerShell(node .claude/scripts/*)",
+      "PowerShell(node .tmp/*)",
       "PowerShell(npm *)",
       "PowerShell(npx *)",
       "PowerShell(pip *)",
       "PowerShell(pnpm *)",
+      "PowerShell(pwd)",
       "PowerShell(py *)",
       "PowerShell(python *)",
       "PowerShell(python3 *)",
       "PowerShell(tar -t*)",
       "PowerShell(tar -x* -C .tmp*)",
+      "PowerShell(wc *)",
       "Read(~/.claude/projects/**)",
       "WebFetch",
       "WebSearch"
     ],
     "deny": [
+      "Artifact",
       "Bash(rm *.git*)",
       "Bash(rmdir *.git*)",
       "Edit(**/.git/**)",
-      "PowerShell(Remove-Item *.git*)"
+      "PowerShell(Remove-Item *.git*)",
+      "ScheduleWakeup",
+      "Workflow"
     ],
     "ask": [
       "Bash(cp *..*)",
@@ -242,6 +355,8 @@
       "Bash(rmdir *:/*)",
       "Bash(rmdir *:\\\\*)",
       "Bash(rmdir *~*)",
+      "Bash(sed * -i*)",
+      "Bash(sed -i*)",
       "Bash(tar -x*..*)",
       "Bash(touch *..*)",
       "Bash(touch */c/*)",
@@ -249,6 +364,7 @@
       "Bash(touch *:/*)",
       "Bash(touch *:\\\\*)",
       "Bash(touch *~*)",
+      "Bash(unzip *..*)",
       "PowerShell(Copy-Item *..*)",
       "PowerShell(Copy-Item */c/*)",
       "PowerShell(Copy-Item */d/*)",

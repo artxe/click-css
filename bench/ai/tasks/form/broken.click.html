@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Form</title>
+<script src="/min.js"></script>
+</head>
+<body class="p=24">
+<form id="form" class="maw=400 [data-invalid]_#error/d=block">
+	<label for="email" class="block fw=600 mb=4">Email</label>
+	<input id="email" type="email" class="block w=100% bd=1_solid_#d1d5dc br=6 p=8_12 mb=16 :focus/bdc=#2563eb :focus/ol=2_solid_#2563eb">
+	<label for="name" class="block fw=600 mb=4">Name</label>
+	<input id="name" type="text" class="block w=100% bd=1_solid_#d1d5dc br=6 p=8_12 mb=16 :focus/bdc=#2563eb :focus/ol=2_solid_#2563eb">
+	<p id="error" class="none c=#dc2626 fs=13">Please check your input</p>
+	<button id="submit" type="button" class="w=100% bg=#2563eb c=white br=6 p=10_12">Send</button>
+</form>
+</body>
+</html>

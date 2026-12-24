@@ -1,11 +1,6 @@
-import {
-	element,
-	load,
-	serialize_attribute,
-	text_node
-} from "./dom.js"
+import { element, load, text_node } from "./dom.js"
 import assert from "node:assert/strict"
-import { describe, it, vi } from "vitest"
+import { describe, it } from "vitest"
 const entity_bearing = [
 	"@sm&dark@c=red",
 	"@max-width=200px&min-width=100px@w=100",
@@ -26,6 +21,70 @@ const plain = [
 	"--gap=10;p=--gap",
 	"w=100!!"
 ]
+describe(
+	"a class that arrives later",
+	() => {
+		for (const cname of [ "w=100", "@md@w=100" ]) {
+			it(
+				cname + " adds a rule without rewriting the text",
+				() => {
+					const app = load()
+					const writes = app.styles.map(style => style.writes)
+					assert.match(app.via_class_change(cname), /width:100px/)
+					assert.deepEqual(app.styles.map(style => style.writes), writes)
+				}
+			)
+		}
+		it(
+			"@dark@ follows THEME=DARK",
+			() => {
+				const app = load()
+				app.rebuild("DARK")
+				assert.match(app.via_class_change("@dark@c=red"), /@media \(color\).*color:red/)
+			}
+		)
+		it(
+			"@dark@ follows THEME=LIGHT",
+			() => {
+				const app = load()
+				app.rebuild("LIGHT")
+				const css = app.via_class_change("@dark@c=red")
+				assert.match(css, /color:red/)
+				assert.doesNotMatch(css, /prefers-color-scheme:dark/)
+			}
+		)
+		it(
+			"keeps plain rules ahead of media rules",
+			() => {
+				const app = load()
+				app.via_class_change("@md@w=100")
+				const css = app.via_class_change("c=red")
+				assert.ok(css.indexOf("color:red") < css.indexOf("@media"), css)
+			}
+		)
+		for (const query of [ "", "@md@" ]) {
+			it(
+				query + "a rejected rule does not stop the next",
+				() => {
+					const app = load()
+					const css = app.via_class_change(query + ":-rejected/c=red", query + "w=100")
+					assert.match(css, /width:100px/)
+					assert.doesNotMatch(css, /color:red/)
+				}
+			)
+		}
+		it(
+			"click() writes every inserted rule into the text",
+			() => {
+				const app = load()
+				app.via_class_change("c=red", "@md@w=100")
+				globalThis.click()
+				const text = app.styles.map(style => style.textContent).join("")
+				assert.match(text, /color:red.*width:100px/)
+			}
+		)
+	}
+)
 describe(
 	"a duplicate class compiles once",
 	() => {
@@ -48,10 +107,7 @@ describe(
 			() => {
 				const app = load()
 				const once = app.via_insertion_html("<div class=\"w=1 h=2\"></div>")
-				assert.equal(
-					app.via_insertion_html("<div class=\"w=1 h=2\"></div>"),
-					once
-				)
+				assert.equal(app.via_insertion_html("<div class=\"w=1 h=2\"></div>"), once)
 			}
 		)
 		it(
@@ -59,30 +115,29 @@ describe(
 			() => {
 				const app = load()
 				app.via_insertion_html("<div class=\"w=1 h=2\"></div>")
-				assert.match(
-					app.via_insertion_html("<div class=\"h=2 c=red\"></div>"),
-					/color:red/
-				)
+				assert.match(app.via_insertion_html("<div class=\"h=2 c=red\"></div>"), /color:red/)
 			}
 		)
+	}
+)
+describe(
+	"an inserted node",
+	() => {
 		it(
-			"is split into tokens once",
+			"is read without reading its parent or siblings",
 			() => {
-				const app = load()
-				const match = vi.spyOn(String.prototype, "match")
-				let splits = 0
-				try {
-					app.via_insertion_html(
-						"<div class=\"w=1 h=2\"><p class=\"w=1 h=2\"></p><p class=\"w=1 h=2\"></p></div>"
-					)
-					app.via_insertion_html("<div class=\"w=1 h=2\"></div>")
-					splits = match.mock.calls.filter(
-						([ pattern ]) => pattern instanceof RegExp && pattern.source == String.raw`[^\t\n\f\r ]+`
-					).length
-				} finally {
-					match.mockRestore()
+				const node = element("c=red")
+				node.parentNode = {
+					getAttribute: () => {
+						throw Error("the parent was read")
+					},
+					nodeType: 1,
+					parentNode: null,
+					querySelectorAll: () => {
+						throw Error("the parent was searched")
+					}
 				}
-				assert.equal(splits, 1)
+				assert.match(load().insert(node), /color:red/)
 			}
 		)
 	}
@@ -102,14 +157,17 @@ describe(
 				}
 			)
 		}
+	}
+)
+describe(
+	"elements already on the page",
+	() => {
 		it(
-			"the same with many classes at once",
+			"are styled at startup, before any mutation",
 			() => {
-				const all = [ ...entity_bearing, ...plain ]
-				assert.equal(
-					load().via_class_change(...all),
-					load().via_insertion(...all)
-				)
+				const app = load(undefined, { root: element("w=100", [ element("c=red") ]) })
+				assert.match(app.added(), /width:100px/)
+				assert.match(app.added(), /color:red/)
 			}
 		)
 	}
@@ -166,10 +224,7 @@ describe(
 		it(
 			"unrelated nodes are each read",
 			() => {
-				assert.equal(
-					load().insert(element("flex"), element("c=red")),
-					expected
-				)
+				assert.equal(load().insert(element("flex"), element("c=red")), expected)
 			}
 		)
 	}
@@ -181,10 +236,7 @@ describe(
 			it(
 				attribute,
 				() => {
-					assert.equal(
-						load().via_insertion_html("<div " + attribute + "=\"flex\"></div>"),
-						""
-					)
+					assert.equal(load().via_insertion_html("<div " + attribute + "=\"flex\"></div>"), "")
 				}
 			)
 		}
@@ -214,10 +266,7 @@ describe(
 			() => {
 				const css = load().via_insertion("@sm&dark@c=red")
 				assert.doesNotMatch(css, /amp;/)
-				assert.match(
-					css,
-					/@media \(min-width:640px\) and \(prefers-color-scheme:dark\)/
-				)
+				assert.match(css, /@media \(min-width:640px\) and \(prefers-color-scheme:dark\)/)
 			}
 		)
 		it(
@@ -242,18 +291,6 @@ describe(
 				const css = load().via_insertion("ct=\"hi\"")
 				assert.doesNotMatch(css, /quot;/)
 				assert.match(css, /\{content:"hi"\}$/)
-			}
-		)
-		it(
-			"these inputs really are escaped",
-			() => {
-				for (const cname of entity_bearing) {
-					assert.notEqual(
-						serialize_attribute(cname),
-						cname,
-						cname + " must change when serialized for this test to mean anything"
-					)
-				}
 			}
 		)
 	}

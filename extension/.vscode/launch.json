@@ -5,9 +5,7 @@
 {
 	"configurations": [
 		{
-			"args": [
-				"--extensionDevelopmentPath=${workspaceFolder}"
-			],
+			"args": [ "--extensionDevelopmentPath=${workspaceFolder}" ],
 			"name": "Run Extension",
 			"request": "launch",
 			"type": "extensionHost"

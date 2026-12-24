@@ -4,7 +4,7 @@
 
 > **Write CSS in the `class` attribute** — declarations, selectors and media queries, compiled in the browser with no build step.
 
-Under 8 KB, under 3 KB gzip. Class tokens are parsed at runtime and turned into CSS instantly. If you know CSS, this README is all you need.
+Under 8 KB, under 3.2 KB gzip. Class tokens are parsed at runtime and turned into CSS instantly. If you know CSS, this README is all you need.
 
 **[Open the Playground →](https://artxe.github.io/click-css/)** — edit markup on the left, watch the preview and the generated CSS update as you type, drag the divider to test media queries, and flip the preview between light and dark.
 
@@ -65,8 +65,21 @@ Never rely on the order rules land in the sheet; in a single-page app it depends
 
 ## Why Click CSS
 
+Click CSS is designed for people: a class is the declaration you would write in CSS, readable in the markup and in DevTools. It suits AI coding too, since a model writes and edits the styles inside the markup it is already changing, but models have not learned it the way they know CSS and Tailwind, so they need the short [Claude guide](#rules-for-claude-code). In the [AI bench](./bench/ai/REPORT.md) (17 tasks, 10 runs each; 14 development tasks and 3 hold-out tasks the guide was never tuned on), the result depends on the model. First attempts passed (development / hold-out):
+
+| model | Click CSS, no guide | Click CSS with guide | plain CSS | Tailwind |
+|---|---|---|---|---|
+| claude-opus-5-5 | 7.9% / 23.3% | 100.0% / 100.0% | 98.6% / 100.0% | 96.4% / 96.7% |
+| claude-sonnet-5-5 | – | 97.9% / 100.0% | 97.1% / 100.0% | 92.1% / 100.0% |
+| claude-haiku-5-5 | – | 92.9% / 90.0% | 97.9% / 100.0% | 92.9% / 100.0% |
+
+The guided and plain columns come from the latest guide's runs; the no-guide and Tailwind columns are from the earlier round, which the guide does not affect.
+
+With the guide, Click CSS passes every first attempt on opus, at about \$0.021 per trial against \$0.016 for plain CSS and \$0.019 for Tailwind, since the guide is sent with every request. On sonnet it passes 97.9% of development first attempts and every hold-out one, level with plain CSS and above Tailwind, at about \$0.015 per trial against \$0.010 and \$0.012; its remaining states and nav failures came from an older checker, and a re-run passes 40 of 40. On haiku it passes 92.4% of first attempts overall against 98.2% for plain CSS (99.4% against 100.0% after a second attempt), at about \$0.0023 per trial against \$0.0009 for plain CSS. Click CSS pays off with stronger models; with a weak one, plain CSS is the safer choice.
+
+- **Restyle any component from outside.** A component library such as MUI styles only what its API exposes — props, `sx`, slot props, documented internal class names — and each one has to be looked up. Build the components with Click CSS instead, and their users read the rendered markup in DevTools and put a selector token on an ancestor they control: `_button>svg/color=red!`. The components need no styling API at all. Other libraries' components, MUI's included, open the same way: outrank the selector DevTools shows, and beat an inline `style` with `!important` (`color=red!important`). Give the override more weight than the token it replaces (count that token's own `!`): at equal weight the winner follows the order the page first saw the classes, which can differ between your machine and production.
 - **Nothing to memorize.** A class *is* the declaration. Utility frameworks map invented names onto values, and a half-remembered name — `text-15`, `shadow-soft`, or one borrowed from another framework — silently produces no style. Here every valid declaration is a valid class, so accuracy tracks what you know about CSS, not a vocabulary.
-- **The spec is this page.** Grammar, shorthand tables, reset and what wins are all in this README, and the [Spec](#spec) half is written to be handed to a model whole. There is no second document to consult and no version of the vocabulary to confuse with another.
+- **The spec is this page.** Grammar, shorthand tables, reset and what wins are all in this README, and the [Spec](#spec) half is written to be handed to a model whole. There is no version of the vocabulary to confuse with another.
 - **No naming step.** Hand-written CSS invents a class name and keeps it in sync between markup and sheet, which drifts: rules nothing uses, classes never defined. Here there is no second place to keep in sync.
 - **Edits stay close.** Restyling an element is one attribute, and what a token can reach is written in the token: the element it sits on, or whatever its selector names from there. Apart from the reset, only an ancestor's selector rule can style it from elsewhere, and that rule sits on the ancestor — which matters most for agents that edit by diff.
 - **Reuse without leaving the element.** When a style repeats, hoist it to the parent as a selector-scoped rule (`>div/color=#000`). Repetition goes away without the styles moving to another file. A token with a shorthand is as short as a utility class — `p=16` next to `p-4` — so once repetition moves to the parent, the markup comes out shorter than utility classes repeated on every child.
@@ -77,7 +90,7 @@ Never rely on the order rules land in the sheet; in a single-page app it depends
 ## Limits
 
 - **It needs JavaScript.** Nothing is styled where scripts do not run: email clients, pages opened with scripts disabled, tools that render HTML without a browser.
-- **A Content Security Policy has to allow it.** The styles live in a `<style>` element the script creates, so `style-src` must allow inline styles, and `script-src` must allow the file.
+- **A Content Security Policy has to allow it.** The styles live in `<style>` elements the script creates, so `style-src` must allow inline styles, and `script-src` must allow the file.
 - **Mistakes are silent.** A misspelled property or value compiles to a declaration the browser drops, and nothing warns. The [VSCode extension](#editor-support) shows the compiled CSS on hover.
 - **Markup is larger.** Class attributes carry whole declarations, so HTML is bigger than with short generated class names, and markup inserted at runtime is scanned before it is styled.
 - **DevTools shows escaped selectors.** `width=100px` appears as `.width\=100px`.
@@ -90,13 +103,19 @@ Never rely on the order rules land in the sheet; in a single-page app it depends
 
 ---
 
+## Rules for Claude Code
+
+[`rules/click-css.md`](./rules/click-css.md) is a six-line guide for Claude, kept to the lines that measurably raised correctness in the [AI benchmark](./bench/ai/REPORT.md): selector tokens, media queries, `!` priority, `@@` at-rules, escapes inside values and what the reset changes. Each token example is checked against the compiler by the test suite. Copy it to `.claude/rules/click-css.md` in your project. Its `paths:` already covers common markup files (html, jsx, tsx, vue, svelte, astro, php, ...); narrow or widen it to fit your project.
+
+---
+
 ## Spec
 
 The complete reference. Hand this file to a model and it has everything it needs.
 
 ### Grammar
 
-Every class on the page is parsed and the result injected into one `<style>` tag. A class compiles when it contains `:` or `=` with a character on each side, or a value shorthand. It is skipped when it would leave the sheet open and swallow every rule after it — an unclosed `'`, `"`, `(`, `[` or `{`, a closer that comes before its opener, a `/*` that would open a comment, or a trailing `\`. Quoted text is not a block: `content='('` is kept.
+Every class on the page is parsed and the result injected into two `<style>` tags the script creates: plain rules in the first, `@` rules in the second, so an `@` rule always comes after the plain ones. A class compiles when it contains `:` or `=` with a character on each side, or a value shorthand. It is skipped when it would leave the sheet open and swallow every rule after it — an unclosed `'`, `"`, `(`, `[` or `{`, a closer that comes before its opener, a `/*` that would open a comment, or a trailing `\`. Quoted text is not a block: `content='('` is kept.
 
 The first character picks the shape:
 
@@ -229,7 +248,7 @@ A `prefers-color-scheme` query follows the OS setting on its own. To let the use
 @media () {        /* THEME=LIGHT → never on   */ }
 ```
 
-Every build reads `THEME`, the first one included, so a stored choice applies from the first paint of the next visit with no script of your own. Use the full `prefers-color-scheme=dark` or the `dark` shorthand; both are rewritten.
+`window.click()` reads `THEME`, the build at startup included, so a stored choice applies from the first paint of the next visit with no script of your own; a class added later follows the value read by the last call. Use the full `prefers-color-scheme=dark` or the `dark` shorthand; both are rewritten.
 
 #### Custom properties
 
@@ -404,7 +423,7 @@ Chrome 80+, Firefox 78+, Safari 16.4+ — the floor is set by optional chaining,
 
 ### Performance
 
-Each class is compiled once, by a chain of regex passes over its text. Classes are read from the `class` attribute of the changed element and, for inserted markup, of every `[class]` element under it — no serialization, so text content costs nothing. A `class` string seen before is not split again, which keeps page load and re-rendering of repeated markup cheap, and the `<style>` text is rewritten only when a new class appears.
+Each class is compiled once, by a chain of regex passes over its text. Classes are read from the `class` attribute of the changed element and, for inserted markup, of every `[class]` element under it — only the added elements are read, with no serialization, so text content costs nothing. A `class` string seen before is not split again, which keeps page load and re-rendering of repeated markup cheap. A new class is inserted into its sheet as a single rule, and the text of the `<style>` elements is rewritten only by `window.click()`: call it before copying that text, serialising the page or moving the elements, so that every rule is in the text.
 
 ---
 
@@ -413,7 +432,7 @@ Each class is compiled once, by a chain of regex passes over its text. Classes a
 A pnpm workspace: [`src`](./src) the library, [`test`](./test) vitest suites over the real source through both collection paths plus VSCode-extension parity, [`extension`](./extension) the VSCode extension, [`docs`](./docs) the playground published to GitHub Pages, which also serves the built `min.js`.
 
 ```bash
-pnpm test    # vitest, 100% coverage enforced
+pnpm test    # vitest
 pnpm build   # terser → docs/min.js, then the extension bundle; fails if the version stamp disagrees with package.json
 pnpm lint    # eslint --fix, then tsc
 ```

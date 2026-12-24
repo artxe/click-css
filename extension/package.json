@@ -1,9 +1,7 @@
 {
 	"activationEvents": [ "onStartupFinished" ],
 	"author": "artxe",
-	"bugs": {
-		"url": "https://github.com/artxe/click-css/issues"
-	},
+	"bugs": { "url": "https://github.com/artxe/click-css/issues" },
 	"categories": [ "Other" ],
 	"contributes": {
 		"configuration": [
@@ -19,24 +17,12 @@
 							[ "lg", "(min-width:1024px)" ],
 							[ "xl", "(min-width:1280px)" ],
 							[ "2xl", "(min-width:1536px)" ],
-							[
-								"landscape",
-								"(orientation:landscape)"
-							],
-							[
-								"portrait",
-								"(orientation:portrait)"
-							],
+							[ "landscape", "(orientation:landscape)" ],
+							[ "portrait", "(orientation:portrait)" ],
 							[ "coarse", "(pointer:coarse)" ],
 							[ "fine", "(pointer:fine)" ],
-							[
-								"dark",
-								"(prefers-color-scheme:dark)"
-							],
-							[
-								"reduce",
-								"(prefers-reduced-motion:reduce)"
-							]
+							[ "dark", "(prefers-color-scheme:dark)" ],
+							[ "reduce", "(prefers-reduced-motion:reduce)" ]
 						],
 						"description": "shorthand_for_media_condition of click-css.js",
 						"type": "array"
@@ -59,14 +45,8 @@
 							[ "bs", "block-size" ],
 							[ "bd", "border" ],
 							[ "bdb", "border-bottom" ],
-							[
-								"brbl",
-								"border-bottom-left-radius"
-							],
-							[
-								"brbr",
-								"border-bottom-right-radius"
-							],
+							[ "brbl", "border-bottom-left-radius" ],
+							[ "brbr", "border-bottom-right-radius" ],
 							[ "bdc", "border-color" ],
 							[ "bdi", "border-inline" ],
 							[ "bdl", "border-left" ],
@@ -75,10 +55,7 @@
 							[ "bds", "border-style" ],
 							[ "bdt", "border-top" ],
 							[ "brtl", "border-top-left-radius" ],
-							[
-								"brtr",
-								"border-top-right-radius"
-							],
+							[ "brtr", "border-top-right-radius" ],
 							[ "bdw", "border-width" ],
 							[ "b", "bottom" ],
 							[ "bsd", "box-shadow" ],
@@ -178,30 +155,15 @@
 							[ "flex", "display:flex" ],
 							[ "grid", "display:grid" ],
 							[ "inline", "display:inline" ],
-							[
-								"inline-block",
-								"display:inline-block"
-							],
+							[ "inline-block", "display:inline-block" ],
 							[ "none", "display:none" ],
-							[
-								"column",
-								"flex-direction:column"
-							],
-							[
-								"column-reverse",
-								"flex-direction:column-reverse"
-							],
+							[ "column", "flex-direction:column" ],
+							[ "column-reverse", "flex-direction:column-reverse" ],
 							[ "row", "flex-direction:row" ],
-							[
-								"row-reverse",
-								"flex-direction:row-reverse"
-							],
+							[ "row-reverse", "flex-direction:row-reverse" ],
 							[ "nowrap", "flex-wrap:nowrap" ],
 							[ "wrap", "flex-wrap:wrap" ],
-							[
-								"wrap-reverse",
-								"flex-wrap:wrap-reverse"
-							],
+							[ "wrap-reverse", "flex-wrap:wrap-reverse" ],
 							[ "isolate", "isolation:isolate" ],
 							[ "absolute", "position:absolute" ],
 							[ "fixed", "position:fixed" ],
@@ -221,9 +183,9 @@
 	"devDependencies": {
 		"@rollup/plugin-node-resolve": "^16.0.3",
 		"@types/vscode": "1.100.0",
-		"@vscode/vsce": "^4.0.0",
+		"@vscode/vsce": "^4.1.1",
 		"dom-eater": "^1.0.1",
-		"rollup": "^4.64.6"
+		"rollup": "^4.68.4"
 	},
 	"displayName": "Intellisense Click CSS",
 	"engines": { "vscode": "^1.100.0" },
@@ -246,11 +208,7 @@
 	"name": "intellisense-click-css",
 	"private": true,
 	"publisher": "Artxe",
-	"repository": {
-		"directory": "extension",
-		"type": "git",
-		"url": "https://github.com/artxe/click-css"
-	},
+	"repository": { "directory": "extension", "type": "git", "url": "https://github.com/artxe/click-css" },
 	"scripts": {
 		"build": "pnpm rollup -c && vsce package --no-dependencies",
 		"latest": "pnpm up --latest && pnpm i @types/vscode@1.100.0",
@@ -258,5 +216,5 @@
 		"watch": "pnpm rollup -c --watch"
 	},
 	"type": "module",
-	"version": "2.0.1"
+	"version": "2.1.0"
 }

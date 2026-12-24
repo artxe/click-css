@@ -176,6 +176,7 @@
 	let replace_default_unit_regex = /((?:^|;|-)(?:basis|block|border|bottom|gap|grid-(?:auto|template)-(?:columns|rows)|(?<!line-)height|indent|inline|inset(?:-[a-z]+)*|left|(?:margin|padding)(?:-[a-z]+)*|offset|origin|outline|perspective|position|radius|right|shadow|size|spacing|top|translate|(?<!stroke-)width):)(.+?)(?=;|$)/g
 	let default_unit = "px"
 	let style_sheet = dom.createElement("style")
+	let media_sheet = dom.createElement("style")
 	/** @type {Set<string>} */
 	let classes = new Set()
 	/** @type {Set<string>} */
@@ -184,10 +185,12 @@
 	let pending_elements = new Set()
 	let plain_style = ""
 	let media_style = ""
+	/** @type {string | null | undefined} */
+	let theme
 	/** @type {RegExp} */
 	let check_has_value_regex = RE(
 		".[:=].|"
-		+ [ ...shorthand_for_values.keys() ].join("|")
+			+ [ ...shorthand_for_values.keys() ].join("|")
 	)
 	let split_cname_regex = /[^\t\n\f\r ]+/g
 	let dark_theme_regex = /prefers-color-scheme:dark/g
@@ -197,17 +200,17 @@
 	/** @type {RegExp} */
 	let replace_media_condition_regex = RE(
 		"(^|[ ,])("
-		+ [ ...shorthand_for_media_condition.keys() ].join("|")
-		+ ")(?=[ ,]|$)",
+			+ [ ...shorthand_for_media_condition.keys() ].join("|")
+			+ ")(?=[ ,]|$)",
 		"g"
 	)
 	/** @type {RegExp} */
 	let replace_shorthand_regex = RE(
 		"(^|;)(?:("
-		+ [ ...shorthand_for_properties.keys() ].join("|")
-		+ ")(?=:)|("
-		+ [ ...shorthand_for_values.keys() ].join("|")
-		+ ")(?=;|!|$))",
+			+ [ ...shorthand_for_properties.keys() ].join("|")
+			+ ")(?=:)|("
+			+ [ ...shorthand_for_values.keys() ].join("|")
+			+ ")(?=;|!|$))",
 		"g"
 	)
 	let replace_escape_regex = /\\=/g
@@ -215,15 +218,12 @@
 	let replace_var_regex = /[: ,]~?--[^ ;,)!]+|(?<=:)~|(?<=[ ,])~(?=[-.\d])/g
 	/** @returns {void} */
 	click = () => {
-		let theme
+		theme = null
 		try {
 			theme = localStorage.getItem("THEME")
 		} catch { }
-		style_sheet.textContent = reset_style + plain_style + (
-			theme == "DARK" || theme == "LIGHT"
-				? media_style.replace(dark_theme_regex, theme == "DARK" ? "color" : "")
-				: media_style
-		)
+		style_sheet.textContent = reset_style + plain_style
+		media_sheet.textContent = replace_theme(media_style)
 	}
 	/**
 	 * @param {string} cname
@@ -234,6 +234,17 @@
 			classes.add(cname)
 			compile_cname(cname)
 		}
+	}
+	/**
+	 * @param {Element} target
+	 * @returns {Node | null}
+	 */
+	function check_is_covered(target) {
+		let node = target.parentNode
+		while (node && !pending_elements.has(/** @type {Element} */(node)/**/)) {
+			node = node.parentNode
+		}
+		return node
 	}
 	/**
 	 * @param {string} cname
@@ -267,35 +278,18 @@
 		return quote || depth || cname[cname.length - 1] == "\\"
 	}
 	/**
-	 * @param {Element} target
-	 * @returns {void}
-	 */
-	function collect_unique_top_nodes(target) {
-		if (target.nodeType != 1 || pending_elements.has(target)) {
-			return
-		}
-		for (let e of pending_elements) {
-			if (e.contains(target)) {
-				return
-			}
-			if (target.contains(e)) {
-				pending_elements.delete(e)
-			}
-		}
-		pending_elements.add(target)
-	}
-	/**
 	 * @param {string} cname
 	 * @returns {void}
 	 */
 	function compile_cname(cname) {
 		if (check_has_value_regex.test(cname) && !check_is_open(cname)) {
-			if (check_is_declaration(cname)) {
-				plain_style += get_priority(cname) + "." + compile_declaration(cname)
-			} else if (cname[0] == "@") {
+			if (cname[0] == "@") {
 				compile_media(cname)
 			} else {
-				plain_style += get_priority(cname) + "." + compile_selector(cname)
+				let rule = get_priority(cname) + "."
+					+ (check_is_declaration(cname) ? compile_declaration : compile_selector)(cname)
+				plain_style += rule
+				insert_rule(style_sheet, rule)
 			}
 		}
 	}
@@ -317,8 +311,10 @@
 		}
 		let query = cname.slice(1, i)
 		let name = cname.slice(i + 1)
-		media_style += parse_query(query) + get_priority(name) + ".\\@" + escape(query) + "\\@"
+		let rule = parse_query(query) + get_priority(name) + ".\\@" + escape(query) + "\\@"
 			+ (check_is_declaration(name) ? compile_declaration : compile_selector)(name) + "}"
+		media_style += rule
+		insert_rule(media_sheet, replace_theme(rule))
 	}
 	/**
 	 * @param {string} cname
@@ -394,6 +390,16 @@
 		return -1
 	}
 	/**
+	 * @param {HTMLStyleElement} style
+	 * @param {string} rule
+	 * @returns {void}
+	 */
+	function insert_rule(style, rule) {
+		try {
+			style.sheet?.insertRule(rule, style.sheet.cssRules.length)
+		} catch { }
+	}
+	/**
 	 * @param {string} substr
 	 * @returns {string}
 	 */
@@ -414,10 +420,7 @@
 			.replace(replace_and_regex, " and ")
 			.replace(replace_condition_regex, parse_condition)
 			.replace(replace_escape_regex, "=")
-			.replace(
-				replace_media_condition_regex,
-				replace_media_condition_handler
-			) + "{"
+			.replace(replace_media_condition_regex, replace_media_condition_handler) + "{"
 	}
 	/**
 	 * @param {string} cname
@@ -433,10 +436,7 @@
 			cname.replace(replace_space_regex, replace_space_handler)
 				.replace(replace_colon_regex, replace_colon_handler)
 				.replace(replace_shorthand_regex, replace_shorthand_handler)
-				.replace(
-					replace_default_unit_regex,
-					replace_default_unit_handler
-				),
+				.replace(replace_default_unit_regex, replace_default_unit_handler),
 			replace_var_regex,
 			replace_var_handler
 		)
@@ -457,11 +457,7 @@
 	function replace_default_unit_handler(_, prefix, substr) {
 		return prefix + (substr[0] == "~"
 			? substr.slice(1)
-			: replace_outside_parens(
-				substr,
-				replace_default_unit_inner_regex,
-				replace_default_unit_inner_handler
-			))
+			: replace_outside_parens(substr, replace_default_unit_inner_regex, replace_default_unit_inner_handler))
 	}
 	/**
 	 * @param {string} substr
@@ -524,6 +520,15 @@
 		return substr.length > 1 ? "_" : " "
 	}
 	/**
+	 * @param {string} css
+	 * @returns {string}
+	 */
+	function replace_theme(css) {
+		return theme == "DARK" || theme == "LIGHT"
+			? css.replace(dark_theme_regex, theme == "DARK" ? "color" : "")
+			: css
+	}
+	/**
 	 * @param {string} substr
 	 * @returns {string}
 	 */
@@ -532,12 +537,13 @@
 			? ""
 			: substr[0] + "var(" + substr.slice(substr[1] == "~" ? 2 : 1) + ")"
 	}
-	style_sheet.setAttribute("click", "v2.0.1")
-	dom.head.append(style_sheet)
+	style_sheet.setAttribute("click", "v2.1.0")
+	media_sheet.setAttribute("click", "media")
+	dom.head.append(style_sheet, media_sheet)
 	click()
+	detect_subtree_classes(dom.documentElement)
 	new MO(
 		mr_list => {
-			let size = classes.size
 			for (let mr of mr_list) {
 				pending_elements.add(/** @type {Element} */(mr.target)/**/)
 			}
@@ -545,30 +551,25 @@
 				detect_class_attribute(e)
 			}
 			pending_elements.clear()
-			if (classes.size != size) {
-				click()
-			}
 		}
-	).observe(
-		dom.documentElement,
-		{ attributeFilter: [ "class" ], subtree: true }
-	)
+	).observe(dom.documentElement, { attributeFilter: [ "class" ], subtree: true })
 	new MO(
 		mr_list => {
-			let size = classes.size
 			for (let mr of mr_list) {
-				collect_unique_top_nodes(/** @type {Element} */(mr.target)/**/)
+				if (!pending_elements.has(/** @type {Element} */(mr.target)/**/)) {
+					for (let node of mr.addedNodes) {
+						if (node.nodeType == 1) {
+							pending_elements.add(/** @type {Element} */(node)/**/)
+						}
+					}
+				}
 			}
 			for (let e of pending_elements) {
-				detect_subtree_classes(e)
+				if (!check_is_covered(e)) {
+					detect_subtree_classes(e)
+				}
 			}
 			pending_elements.clear()
-			if (classes.size != size) {
-				click()
-			}
 		}
-	).observe(
-		dom.documentElement,
-		{ childList: true, subtree: true }
-	)
+	).observe(dom.documentElement, { childList: true, subtree: true })
 }

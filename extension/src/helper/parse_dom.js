@@ -1,11 +1,4 @@
-import {
-	parseHtml,
-	parseJsx,
-	parsePug,
-	parseRazor,
-	parseRazorComponent,
-	parseScript
-} from "dom-eater"
+import { parseHtml, parseJsx, parsePug, parseRazor, parseRazorComponent, parseScript } from "dom-eater"
 const blank_regex = /[^\n\r]/g
 const closing_fence_regex = /^(?:`+|~+)$/
 const code_span_regex = /(?<!`)(`+)(?!`)[^\n]*?(?<!`)\1(?!`)/g
@@ -13,26 +6,8 @@ const extension_regex = /\.([^./\\]*)$/
 const fence_regex = /^[ \t]{0,3}(`{3,}|~{3,})[ \t]*([^\s`]*)/
 const line_regex = /[^\n]*\n?/g
 const markdown_extensions = new Set([ "markdown", "md" ])
-const markup_languages = new Set(
-	[
-		"astro",
-		"htm",
-		"html",
-		"svelte",
-		"vue",
-		"xml"
-	]
-)
-const jsx_extensions = new Set(
-	[
-		"astro",
-		"cjs",
-		"js",
-		"jsx",
-		"mjs",
-		"tsx"
-	]
-)
+const markup_languages = new Set([ "astro", "htm", "html", "svelte", "vue", "xml" ])
+const jsx_extensions = new Set([ "astro", "cjs", "js", "jsx", "mjs", "tsx" ])
 const pug_extensions = new Set([ "jade", "pug" ])
 const script_extensions = new Set([ "cts", "mts", "ts" ])
 /**
@@ -48,18 +23,18 @@ function blank(line) {
  */
 function mask_markdown(text) {
 	/** @type {[ number, number ][]} */
-	let fences = []
+	const fences = []
 	let prose = ""
 	let prose_end = 0
 	let fence = ""
 	let start = 0
 	let index = 0
-	for (let [ line ] of text.matchAll(line_regex)) {
+	for (const [ line ] of text.matchAll(line_regex)) {
 		if (!line) {
 			break
 		}
 		if (fence) {
-			let rest = line.trim()
+			const rest = line.trim()
 			if (rest.startsWith(fence) && closing_fence_regex.test(rest)) {
 				if (start) {
 					fences.push([ start, index ])
@@ -69,12 +44,10 @@ function mask_markdown(text) {
 			}
 			prose += blank(line)
 		} else {
-			let match = fence_regex.exec(line)
+			const match = fence_regex.exec(line)
 			if (match) {
 				fence = /** @type {string} */(match[1])/**/
-				start = markup_languages.has(
-					/** @type {string} */(match[2])/**/.toLowerCase()
-				)
+				start = markup_languages.has(/** @type {string} */(match[2])/**/.toLowerCase())
 					? index + line.length
 					: 0
 				prose += blank(line)
@@ -125,9 +98,7 @@ export default (file_name, text) => {
 		return parseJsx(text).ast
 	}
 	if (markdown_extensions.has(extension)) {
-		return mask_markdown(text).flatMap(
-			masked => parseHtml(masked).ast
-		)
+		return mask_markdown(text).flatMap(masked => parseHtml(masked).ast)
 	}
 	if (pug_extensions.has(extension)) {
 		return parsePug(text).ast

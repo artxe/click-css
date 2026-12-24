@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.1.0
+
+### Changed
+
+- `rules/click-css.md`, the guide for Claude Code, is six lines instead of about a hundred. It keeps only what a model gets wrong without it: selector tokens and the element that carries them, media-query shorthands and `@key=value@` queries, `!` priority (only at the very end of a class), `@@` for at-rules other than `@media`, `_` as a space with the `\_` and `\=` escapes in values, and what the reset removes. In the AI bench it passes every first attempt on opus and as many as plain CSS on sonnet (`bench/ai/REPORT.md`).
+- A new class is inserted into the stylesheet as a single rule instead of rewriting all of it. Plain
+  rules and `@` rules live in two `<style>` elements, and their text is rewritten only by
+  `window.click()`.
+- When markup is inserted, only the added elements and what is under them are read, not their parent
+  or siblings.
+- A change of `THEME` takes effect when `window.click()` runs; classes added in between follow the
+  value it last read.
+- `min.js` is under 3.2 KB gzip instead of under 3 KB; the raw file stays under 8 KB.
+
+### Fixed
+
+- Elements already on the page when the script starts are styled at once.
+
 ## 2.0.1
 
 ### Fixed

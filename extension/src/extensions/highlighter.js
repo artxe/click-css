@@ -13,29 +13,31 @@ export default context => {
 	const razor_file_regex = /\.(?:cshtml|razor)$/i
 	const token_regex = /[^\t\n\f\r ]+/g
 	const token_decorator = decorator({})
-	const media_query_decorator = decorator(
-		{
-			border: "solid #b67bb177",
-			borderWidth: "0 0 3px 0"
-		}
+	const media_query_decorator = decorator({ border: "solid #b67bb177", borderWidth: "0 0 3px 0" })
+	const selector_decorator = decorator({ border: "solid #d7ba7d77", borderWidth: "0 0 3px 0" })
+	const property_decorator = decorator({ border: "solid #9cdcfe77", borderWidth: "0 0 3px 0" })
+	const value_decorator = decorator({ border: "solid #ce917877", borderWidth: "0 0 3px 0" })
+	if (active_editor) {
+		trigger_update_decorations()
+	}
+	vscode.window.onDidChangeActiveTextEditor(
+		editor => {
+			active_editor = editor
+			if (editor) {
+				trigger_update_decorations()
+			}
+		},
+		null,
+		context.subscriptions
 	)
-	const selector_decorator = decorator(
-		{
-			border: "solid #d7ba7d77",
-			borderWidth: "0 0 3px 0"
-		}
-	)
-	const property_decorator = decorator(
-		{
-			border: "solid #9cdcfe77",
-			borderWidth: "0 0 3px 0"
-		}
-	)
-	const value_decorator = decorator(
-		{
-			border: "solid #ce917877",
-			borderWidth: "0 0 3px 0"
-		}
+	vscode.workspace.onDidChangeTextDocument(
+		event => {
+			if (active_editor && event.document === active_editor.document) {
+				trigger_update_decorations(true)
+			}
+		},
+		null,
+		context.subscriptions
 	)
 	/**
 	 * @param {string} text
@@ -54,13 +56,7 @@ export default context => {
 		let index = str_node.start + quote.length
 		for (const script of str_node.scripts) {
 			if (script.start > index) {
-				push_class_name(
-					class_names,
-					text,
-					index,
-					script.start,
-					razor
-				)
+				push_class_name(class_names, text, index, script.start, razor)
 			}
 			for (const string of script.strings) {
 				analysis_class_name(text, string, class_names, false)
@@ -129,13 +125,7 @@ export default context => {
 	function push_class_name(class_names, text, start, end, razor) {
 		const source = text.slice(start, end)
 		if (!razor || !source.includes("@@")) {
-			class_names.push(
-				{
-					offsets: undefined,
-					start,
-					text: source
-				}
-			)
+			class_names.push({ offsets: undefined, start, text: source })
 			return
 		}
 		/** @type {number[]} */
@@ -149,10 +139,9 @@ export default context => {
 			}
 		}
 		offsets.push(end)
-		class_names.push(
-			{ offsets, start, text: unescaped }
-		)
+		class_names.push({ offsets, start, text: unescaped })
 	}
+	/** @returns {void} */
 	function trigger_update_decorations(throttle = false) {
 		if (timeout) {
 			clearTimeout(timeout)
@@ -164,6 +153,7 @@ export default context => {
 			update_decorations()
 		}
 	}
+	/** @returns {Promise<void>} */
 	async function update_decorations() {
 		if (!active_editor) {
 			return
@@ -189,11 +179,7 @@ export default context => {
 		}
 		/** @type {RegExpExecArray?} */
 		let match
-		for (const {
-			offsets,
-			start: class_name_index,
-			text: class_name
-		} of class_names) {
+		for (const { offsets, start: class_name_index, text: class_name } of class_names) {
 			while ((match = token_regex.exec(class_name))) {
 				const cname = match[0]
 				const style = compile_style(cname)
@@ -219,12 +205,7 @@ export default context => {
 					const index = cname.indexOf("@", 2)
 					const media_query_start = position(0)
 					const media_query_end = position(index + 1)
-					media_query_array.push(
-						new vscode.Range(
-							media_query_start,
-							media_query_end
-						)
-					)
+					media_query_array.push(new vscode.Range(media_query_start, media_query_end))
 					parse_index = index + 1
 				}
 				if (check_is_special(cname, parse_index)) {
@@ -233,9 +214,7 @@ export default context => {
 					if (index >= 0) {
 						const selector_start = position(parse_index)
 						const selector_end = position(index + 1)
-						selector_array.push(
-							new vscode.Range(selector_start, selector_end)
-						)
+						selector_array.push(new vscode.Range(selector_start, selector_end))
 						parse_index = index + 1
 					}
 				}
@@ -272,52 +251,14 @@ export default context => {
 				value_array.push(range)
 				const hover_message = new vscode.MarkdownString()
 				hover_message.supportHtml = true
-				hover_message.appendMarkdown(
-					"**" + compile_style(cname) + "**"
-				)
-				cname_array.push(
-					{
-						hoverMessage: hover_message,
-						range: new vscode.Range(cname_start, cname_end)
-					}
-				)
+				hover_message.appendMarkdown("**" + compile_style(cname) + "**")
+				cname_array.push({ hoverMessage: hover_message, range: new vscode.Range(cname_start, cname_end) })
 			}
 		}
 		active_editor.setDecorations(token_decorator, cname_array)
-		active_editor.setDecorations(
-			media_query_decorator,
-			media_query_array
-		)
-		active_editor.setDecorations(
-			selector_decorator,
-			selector_array
-		)
-		active_editor.setDecorations(
-			property_decorator,
-			property_array
-		)
+		active_editor.setDecorations(media_query_decorator, media_query_array)
+		active_editor.setDecorations(selector_decorator, selector_array)
+		active_editor.setDecorations(property_decorator, property_array)
 		active_editor.setDecorations(value_decorator, value_array)
 	}
-	if (active_editor) {
-		trigger_update_decorations()
-	}
-	vscode.window.onDidChangeActiveTextEditor(
-		editor => {
-			active_editor = editor
-			if (editor) {
-				trigger_update_decorations()
-			}
-		},
-		null,
-		context.subscriptions
-	)
-	vscode.workspace.onDidChangeTextDocument(
-		event => {
-			if (active_editor && event.document === active_editor.document) {
-				trigger_update_decorations(true)
-			}
-		},
-		null,
-		context.subscriptions
-	)
 }

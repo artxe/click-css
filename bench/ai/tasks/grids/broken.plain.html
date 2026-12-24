@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Dashboard</title>
+	<style>
+		#stats, #posts { display: grid; gap: 16px; padding: 16px; grid-template-columns: 1fr; }
+		#stats > div, #posts > div { padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; }
+		@media (min-width: 1024px) { #stats, #posts { grid-template-columns: repeat(4, 1fr); } }
+		@media (min-width: 640px) { #posts { grid-template-columns: repeat(2, 1fr); } }
+	</style>
+</head>
+<body>
+	<div id="stats">
+		<div>Users</div>
+		<div>Orders</div>
+		<div>Revenue</div>
+		<div>Refunds</div>
+	</div>
+	<div id="posts">
+		<div>Post 1</div>
+		<div>Post 2</div>
+		<div>Post 3</div>
+		<div>Post 4</div>
+		<div>Post 5</div>
+		<div>Post 6</div>
+	</div>
+</body>
+</html>

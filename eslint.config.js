@@ -5,8 +5,8 @@ export default [
 	{
 		ignores: [
 			".claude/settings*.json",
+			".claude/scripts/**",
 			".tmp/**",
-			"coverage/**",
 			"docs/min.js",
 			"extension/out/**"
 		]
@@ -15,12 +15,7 @@ export default [
 		files: [ "**/*.js", "**/*.json", "**/*.ts" ],
 		languageOptions: { ecmaVersion: "latest", parser, sourceType: "module" },
 		plugins: lube.configs.strict.plugins,
-		rules: { ...lube.configs.strict.rules, "prefer-const": "off" }
+		rules: { ...lube.configs.strict.rules }
 	},
-	{
-		ignores: [ "extension/**" ],
-		rules: {
-			"lube/pretty-sequence": [ "error", { "maxLength": 50 } ]
-		}
-	}
+	{ files: [ "src/click-css.js" ], rules: { "prefer-const": "off" } }
 ]

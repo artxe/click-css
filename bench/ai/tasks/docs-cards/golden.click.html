@@ -1,0 +1,265 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ferry documentation</title>
+<script src="/min.js"></script>
+</head>
+<body class="ff=system-ui,sans-serif c=#111827">
+<header id="top" class="flex ai=center jc=space-between p=12_24 bgc=#111827 c=#fff">
+	<a id="brand" href="#" class="fs=18 fw=700">Ferry</a>
+	<nav id="topnav" class="flex g=16 _a/fs=14;c=#d1d5db">
+		<a href="#">Docs</a>
+		<a href="#">API</a>
+		<a href="#">Examples</a>
+		<a href="#">Blog</a>
+		<a href="#">GitHub</a>
+	</nav>
+</header>
+<div id="layout" class="grid gtc=240_1fr">
+<aside id="side" class="p=24_16 bdr=1_solid_#e5e7eb bgc=#f9fafb
+	_h4/mt=16;mb=4;fs=12;fw=600;tt=uppercase;c=#6b7280
+	_a/d=block;p=4_8;br=6;fs=14;c=#374151
+	_a[aria-current]/c=#2563eb;fw=600;bgc=#eff6ff">
+	<h4>Getting started</h4>
+	<ul>
+		<li><a href="#s1">Introduction</a></li>
+		<li><a href="#s2">Installation</a></li>
+		<li><a href="#s3">Quick start</a></li>
+		<li><a href="#">Project layout</a></li>
+		<li><a href="#">Editor setup</a></li>
+		<li><a href="#">Glossary</a></li>
+	</ul>
+	<h4>Guides</h4>
+	<ul>
+		<li><a href="#s4">Configuration</a></li>
+		<li><a href="#s5">Queues</a></li>
+		<li><a href="#">Workers</a></li>
+		<li><a href="#">Scheduling</a></li>
+		<li><a href="#">Priorities</a></li>
+		<li><a href="#">Rate limits</a></li>
+	</ul>
+	<h4>Reliability</h4>
+	<ul>
+		<li><a href="#s7" aria-current="page">Retries</a></li>
+		<li><a href="#">Dead letters</a></li>
+		<li><a href="#">Idempotency</a></li>
+		<li><a href="#">Timeouts</a></li>
+		<li><a href="#">Graceful shutdown</a></li>
+		<li><a href="#">Health checks</a></li>
+	</ul>
+	<h4>Reference</h4>
+	<ul>
+		<li><a href="#s6">API reference</a></li>
+		<li><a href="#">CLI</a></li>
+		<li><a href="#">Events</a></li>
+		<li><a href="#">Metrics</a></li>
+		<li><a href="#">Plugins</a></li>
+		<li><a href="#">Error codes</a></li>
+	</ul>
+	<h4>Project</h4>
+	<ul>
+		<li><a href="#s8">Migration</a></li>
+		<li><a href="#s9">Examples</a></li>
+		<li><a href="#s10">FAQ</a></li>
+		<li><a href="#">Changelog</a></li>
+		<li><a href="#">Contributing</a></li>
+		<li><a href="#">License</a></li>
+	</ul>
+</aside>
+<main id="main" class="maw=860 p=32_48
+	_.doc/mb=40
+	_.doc>h2/fs=24;fw=700;mb=12;c=#111827
+	_.doc>p/fs=16;lh=1.7;c=#374151;mb=12
+	_p>code/ff=monospace;bgc=#f3f4f6;p=2_4;br=4;fs=14
+	_pre/bgc=#0f172a;c=#e2e8f0;p=16;br=8;fs=13;ff=monospace;ox=auto;mb=16
+	_.note/bdl=4_solid_#2563eb;bgc=#eff6ff;p=12_16;mb=16;c=#1e3a8a">
+<section id="s1" class="doc">
+	<h2>Introduction</h2>
+	<p>Ferry is a small task queue for Node. It moves slow work out of the request path: a web handler adds a job to a queue and answers at once, while a worker process picks the job up a moment later and does the work in the background.</p>
+	<p>Jobs live in Redis, so any number of workers on any number of machines can share one queue. A job that fails is retried with a growing delay, and a job that keeps failing ends in a dead letter queue where you can inspect it and run it again by hand.</p>
+	<p>This guide walks through installing Ferry, writing a first worker, configuring queues for production, and the reference of every option. Each section stands on its own, so jump to the part you need from the menu on the left.</p>
+	<div class="note">Ferry 3 needs Node 20 or later and a Redis server of version 6.2 or later. Older Redis versions lack the commands the scheduler relies on.</div>
+	<pre><code>import { Ferry } from "ferry"
+
+let ferry = new Ferry({ url: "redis://localhost:6379" })
+ferry.queue("mail").process(async job =&gt; {
+	await send_mail(job.data.to, job.data.subject)
+})</code></pre>
+</section>
+<section id="s2" class="doc">
+	<h2>Installation</h2>
+	<p>Install Ferry from the npm registry with the package manager your project already uses. The package ships its own type declarations, so TypeScript projects need nothing else.</p>
+	<p>Ferry talks to Redis through its own small client and has no other runtime dependencies. In development a local Redis started by <code>docker run -p 6379:6379 redis</code> is enough; in production point Ferry at the managed Redis your platform offers.</p>
+	<p>The command line tool installs with the package. Run <code>npx ferry --help</code> to see its commands: it lists queues, shows waiting and failed jobs, and moves dead letters back into their queue.</p>
+	<pre><code>npm install ferry
+# or
+pnpm add ferry</code></pre>
+</section>
+<section id="s3" class="doc">
+	<h2>Quick start</h2>
+	<p>A queue is named by a string and created on first use. Producers add jobs with <code>queue.add(data)</code>; the call resolves once Redis has stored the job, which takes well under a millisecond on a local network.</p>
+	<p>Workers register a handler with <code>queue.process(handler)</code>. The handler receives the job and returns a promise: when it resolves the job is done, when it rejects the job is retried according to the queue's retry policy.</p>
+	<p>Start producers and workers as separate processes in production. A worker that shares a process with your web server competes with it for the event loop, and a long job then delays every request that arrives meanwhile.</p>
+	<div class="note">A job's data is stored as JSON. Pass ids and plain values, never open connections, class instances or functions.</div>
+	<pre><code>let queue = ferry.queue("thumbnails")
+
+app.post("/upload", async (request, response) =&gt; {
+	let file = await store(request.body)
+	await queue.add({ file: file.id, sizes: [ 64, 256 ] })
+	response.status(202).end()
+})</code></pre>
+</section>
+<section id="s4" class="doc">
+	<h2>Configuration</h2>
+	<p>Every option has a default that suits development, so a new project starts with nothing but the Redis address. The options passed to <code>new Ferry()</code> apply to every queue; a queue can override any of them when it is created.</p>
+	<p>The prefix keeps the keys of several applications apart when they share one Redis database. Choose a short, stable name: changing it later hides every job stored under the old prefix until you change it back.</p>
+	<p>Concurrency sets how many jobs one worker process runs at the same time. Raise it for jobs that mostly wait on the network, and keep it low for jobs that use the processor, since those block each other anyway.</p>
+	<pre><code>let ferry = new Ferry({
+	url: process.env.REDIS_URL,
+	prefix: "shop",
+	concurrency: 8,
+	retry: { attempts: 5, backoff: "exponential" }
+})</code></pre>
+</section>
+<section id="s5" class="doc">
+	<h2>Queues</h2>
+	<p>Split work into queues by how it behaves, not by which part of the code adds it. Fast jobs that must run soon belong in their own queue, so that a burst of slow reports never holds back the password reset mails behind them.</p>
+	<p>Each queue keeps its own concurrency, timeout and retry policy. A worker process can serve several queues at once; it then splits its attention between them, taking the next job from whichever queue has one waiting.</p>
+	<p>Pause a queue with <code>queue.pause()</code> during a deploy or an incident. Producers can still add jobs to a paused queue; workers stop taking new ones and finish the jobs they already hold before they go idle.</p>
+	<div class="note">Queue names are part of the Redis keys. Renaming a queue leaves its waiting jobs under the old name.</div>
+	<pre><code>let reports = ferry.queue("reports", { concurrency: 1, timeout: 120000 })
+let emails = ferry.queue("emails", { concurrency: 20 })</code></pre>
+</section>
+<section id="s6" class="doc">
+	<h2>API reference</h2>
+	<p>The table lists every option of <code>new Ferry()</code> and <code>ferry.queue()</code>. Options of a queue override the options of the instance; options of a single job passed to <code>queue.add()</code> override both.</p>
+	<p>Durations are in milliseconds unless the name says otherwise. Options marked as instance-only are ignored when passed to a queue or a job.</p>
+	<table id="api" class="w=100% fs=14
+		_th/ta=left;fw=600;bgc=#f9fafb;p=8_12;bdb=1_solid_#e5e7eb
+		_td/p=8_12;bdb=1_solid_#e5e7eb;vertical-align=top
+		_td:first-child/ff=monospace;c=#1d4ed8">
+		<thead>
+			<tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr>
+		</thead>
+		<tbody>
+			<tr><td>url</td><td>string</td><td>redis://localhost:6379</td><td>Address of the Redis server. Instance-only.</td></tr>
+			<tr><td>prefix</td><td>string</td><td>ferry</td><td>Prefix of every Redis key Ferry writes. Instance-only.</td></tr>
+			<tr><td>memory</td><td>boolean</td><td>false</td><td>Keep jobs in memory instead of Redis, for tests. Instance-only.</td></tr>
+			<tr><td>concurrency</td><td>number</td><td>1</td><td>Jobs one worker process runs at the same time.</td></tr>
+			<tr><td>timeout</td><td>number</td><td>30000</td><td>Time a handler may run before the job counts as failed.</td></tr>
+			<tr><td>lock</td><td>number</td><td>60000</td><td>Time a worker holds a job before another worker may take it.</td></tr>
+			<tr><td>priority</td><td>number</td><td>0</td><td>Higher numbers run first among the jobs waiting in a queue.</td></tr>
+			<tr><td>delay</td><td>number</td><td>0</td><td>Time to wait after adding a job before it may run.</td></tr>
+			<tr><td>every</td><td>string</td><td>none</td><td>Repeat the job on a cron pattern such as 0 * * * *.</td></tr>
+			<tr><td>limit.max</td><td>number</td><td>none</td><td>Most jobs the queue starts within one limit window.</td></tr>
+			<tr><td>limit.window</td><td>number</td><td>1000</td><td>Length of the window that limit.max counts within.</td></tr>
+			<tr><td>retry.attempts</td><td>number</td><td>3</td><td>Runs of a job before it moves to the dead letter queue.</td></tr>
+			<tr><td>retry.backoff</td><td>string</td><td>exponential</td><td>Growth of the delay between retries: fixed or exponential.</td></tr>
+			<tr><td>retry.delay</td><td>number</td><td>1000</td><td>Delay before the first retry.</td></tr>
+			<tr><td>retry.jitter</td><td>number</td><td>0.2</td><td>Random share added to each delay so retries spread out.</td></tr>
+			<tr><td>backoff.min</td><td>number</td><td>1000</td><td>Shortest delay between two retries.</td></tr>
+			<tr><td>backoff.max</td><td>number</td><td>300000</td><td>Longest delay between two retries, however many runs failed.</td></tr>
+			<tr><td>dead.keep</td><td>number</td><td>1000</td><td>Failed jobs kept in the dead letter queue before the oldest go.</td></tr>
+			<tr><td>done.keep</td><td>number</td><td>100</td><td>Finished jobs kept for inspection before the oldest go.</td></tr>
+			<tr><td>events</td><td>boolean</td><td>true</td><td>Publish job events that listeners on other machines receive.</td></tr>
+			<tr><td>metrics</td><td>boolean</td><td>false</td><td>Count jobs per minute and expose them to ferry.metrics().</td></tr>
+			<tr><td>shutdown</td><td>number</td><td>10000</td><td>Time a closing worker waits for its running jobs to finish.</td></tr>
+			<tr><td>logger</td><td>object</td><td>console</td><td>Object whose warn and error methods receive Ferry's messages.</td></tr>
+			<tr><td>serializer</td><td>object</td><td>JSON</td><td>Object with stringify and parse used to store job data.</td></tr>
+		</tbody>
+	</table>
+</section>
+<section id="s7" class="doc">
+	<h2>Retries</h2>
+	<p>A job whose handler throws is retried after a delay. With the default exponential backoff the first retry comes after one second, the second after two, the third after four, and so on up to the ceiling set by <code>backoff.max</code>.</p>
+	<p>Throw <code>RetryLater</code> to choose the delay yourself, for example from a rate limit header. Throw <code>Fatal</code> to skip the remaining attempts: the job goes straight to the dead letter queue with the error you gave.</p>
+	<p>Retries assume that running a job twice does no harm. Make handlers idempotent: check whether the mail was already sent or the row already written before doing it again, because a worker that crashes after the work but before the acknowledgement runs the job a second time.</p>
+	<pre><code>queue.process(async job =&gt; {
+	let response = await fetch(job.data.url)
+	if (response.status === 429) {
+		throw new RetryLater(response.headers.get("retry-after") * 1000)
+	}
+})</code></pre>
+</section>
+<section id="s8" class="doc">
+	<h2>Migration</h2>
+	<p>Ferry 3 moves concurrency from the <code>process()</code> call to the queue options, renames <code>attempts</code> to <code>retry.attempts</code>, and drops the callback form of handlers. Each change throws a clear error at start-up, so a missed one never fails silently.</p>
+	<p>Upgrade one service at a time. Stop its producers, wait until its queues are empty, deploy the new version of both producers and workers, and start them again. The command <code>npx ferry drain</code> waits until every queue of a prefix is empty.</p>
+	<p>Events keep their names, but their payloads now carry the whole job instead of its id. Listeners that looked the job up by id can drop that lookup and read the fields directly.</p>
+	<div class="note">Drain every queue before upgrading. Ferry 3 stores jobs in a new format and cannot read jobs written by Ferry 2.</div>
+	<pre><code>// Ferry 2
+queue.process(5, handler)
+// Ferry 3
+ferry.queue("mail", { concurrency: 5 }).process(handler)</code></pre>
+</section>
+<section id="s9" class="doc">
+	<h2>Examples</h2>
+	<p>Each example is a small, complete project in the repository's <code>examples</code> folder. Clone the repository, start Redis, and run <code>npm start</code> inside the example's folder to try it.</p>
+	<div id="cards" class="grid gtc=repeat(3,1fr) g=16
+		>.card/bd=1_solid_#e5e7eb;br=12;p=20;bgc=#fff
+		_h3/fs=16;fw=600;mb=4;c=#1d4ed8
+		_p/fs=14;lh=1.5;c=#6b7280">
+		<div class="card">
+			<h3>Image thumbnails</h3>
+			<p>Resizes uploaded pictures in a worker pool and stores four sizes next to the original.</p>
+		</div>
+		<div class="card">
+			<h3>Password reset mail</h3>
+			<p>Sends reset mails from a fast queue that never waits behind slow jobs.</p>
+		</div>
+		<div class="card">
+			<h3>Nightly reports</h3>
+			<p>Builds a PDF report every night on a cron pattern and mails it to the team.</p>
+		</div>
+		<div class="card">
+			<h3>Webhook delivery</h3>
+			<p>Posts events to customer endpoints and retries with backoff when they are down.</p>
+		</div>
+		<div class="card">
+			<h3>Video transcoding</h3>
+			<p>Splits long videos into chunks that several workers encode in parallel.</p>
+		</div>
+		<div class="card">
+			<h3>Search indexing</h3>
+			<p>Updates the search index after each write, batching changes that arrive together.</p>
+		</div>
+		<div class="card">
+			<h3>Rate-limited API</h3>
+			<p>Calls a partner API that allows ten requests a second, using limit.max.</p>
+		</div>
+		<div class="card">
+			<h3>Payment capture</h3>
+			<p>Captures card payments idempotently so a retried job never charges twice.</p>
+		</div>
+		<div class="card">
+			<h3>Data export</h3>
+			<p>Writes large CSV exports to storage and mails a link when the file is ready.</p>
+		</div>
+		<div class="card">
+			<h3>Cache warming</h3>
+			<p>Refills hot cache keys after a deploy so the first visitors do not wait.</p>
+		</div>
+		<div class="card">
+			<h3>Scheduled posts</h3>
+			<p>Publishes posts at the time their authors chose, using delayed jobs.</p>
+		</div>
+		<div class="card">
+			<h3>Dead letter admin</h3>
+			<p>A small admin page that lists failed jobs and sends them back to their queue.</p>
+		</div>
+	</div>
+</section>
+<section id="s10" class="doc">
+	<h2>FAQ</h2>
+	<p>Why does a job run twice? A worker acknowledges a job only after its handler resolves. When the worker dies in between, the job's lock expires and another worker runs it again. This is by design: Ferry prefers running a job twice to losing it.</p>
+	<p>How do I see what failed? The command line tool lists the failed jobs of a queue with their last error, and moves them back into the queue once the cause is fixed. The same operations exist on the queue object for an admin page.</p>
+	<p>Can I use Ferry without Redis? Not in production. For tests, pass <code>{ memory: true }</code> to <code>new Ferry()</code>: jobs then live in the process's memory, and every queue behaves the same apart from being lost on exit.</p>
+	<pre><code>npx ferry failed mail --limit 20
+npx ferry retry mail --all</code></pre>
+</section>
+</main>
+</div>
+<footer id="foot" class="bdt=1_solid_#e5e7eb p=24 ta=center fs=14 c=#6b7280">Ferry is released under the MIT license.</footer>
+</body>
+</html>

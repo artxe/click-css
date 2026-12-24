@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Form</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="p-6">
+<form id="form" class="group max-w-[400px]">
+	<label for="email" class="block font-semibold mb-1">Email</label>
+	<input id="email" type="email" class="block w-full border border-[#d1d5dc] rounded-md px-3 py-2 mb-4 focus:border-[#2563eb] focus:outline-2 focus:outline-[#2563eb]">
+	<label for="name" class="block font-semibold mb-1">Name</label>
+	<input id="name" type="text" class="block w-full border border-[#d1d5dc] rounded-md px-3 py-2 mb-4 focus:border-[#2563eb] focus:outline-2 focus:outline-[#2563eb]">
+	<p id="error" class="hidden group-data-[invalid]:block text-[#dc2626] text-[13px]">Please check your input</p>
+	<button id="submit" type="button" class="w-full bg-[#2563eb] text-white rounded-md px-3 py-2.5">Send</button>
+</form>
+</body>
+</html>

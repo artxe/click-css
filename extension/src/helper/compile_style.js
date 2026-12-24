@@ -10,7 +10,7 @@ const replace_default_unit_inner_regex = /(?:^|[ ,])-?(?:\d*\.)?\d+(?=[ ,!]|$)/g
 const replace_default_unit_regex = /((?:^|;|-)(?:basis|block|border|bottom|gap|grid-(?:auto|template)-(?:columns|rows)|(?<!line-)height|indent|inline|inset(?:-[a-z]+)*|left|(?:margin|padding)(?:-[a-z]+)*|offset|origin|outline|perspective|position|radius|right|shadow|size|spacing|top|translate|(?<!stroke-)width):)(.+?)(?=;|$)/g
 const check_has_value_regex = RE(
 	".[:=].|"
-	+ [ ...shorthand_for_values.keys() ].join("|")
+		+ [ ...shorthand_for_values.keys() ].join("|")
 )
 const replace_and_regex = /&/g
 const escape_less_than_regex = /</g
@@ -18,20 +18,16 @@ const replace_colon_regex = /\\?=/g
 const replace_condition_regex = /[^ ,]+(?<![<>=\\])=[^ ,]+/g
 const replace_media_condition_regex = RE(
 	"(^|[ ,])("
-	+ [
-		...shorthand_for_media_condition.keys()
-	].join("|")
-	+ ")(?=[ ,]|$)",
+		+ [ ...shorthand_for_media_condition.keys() ].join("|")
+		+ ")(?=[ ,]|$)",
 	"g"
 )
 const replace_shorthand_regex = RE(
 	"(^|;)(?:("
-	+ [
-		...shorthand_for_properties.keys()
-	].join("|")
-	+ ")(?=:)|("
-	+ [ ...shorthand_for_values.keys() ].join("|")
-	+ ")(?=;|!|$))",
+		+ [ ...shorthand_for_properties.keys() ].join("|")
+		+ ")(?=:)|("
+		+ [ ...shorthand_for_values.keys() ].join("|")
+		+ ")(?=;|!|$))",
 	"g"
 )
 const replace_escape_regex = /\\=/g
@@ -82,12 +78,7 @@ function colorize(css) {
 	for (let i = 0; i <= css.length; i++) {
 		const c = css[i]
 		if (i == css.length || c == ";" && !depth && !quote) {
-			out.push(
-				colorize_declaration(
-					css.slice(start, i),
-					colon - start
-				)
-			)
+			out.push(colorize_declaration(css.slice(start, i), colon - start))
 			start = i + 1
 			colon = -1
 		} else if (c == "\\") {
@@ -152,10 +143,7 @@ function compile_selector(cname) {
 	const i = get_selector_end(cname)
 	const selector = i < 0
 		? ""
-		: cname.slice(0, i).replace(
-			replace_space_regex,
-			replace_space_handler
-		)
+		: cname.slice(0, i).replace(replace_space_regex, replace_space_handler)
 			.replace(replace_escape_regex, "=")
 			.replace(escape_less_than_regex, "&lt;")
 	return `<span style="color:#d7ba7d;">&${selector}</span> { ${
@@ -240,22 +228,10 @@ function parse_value(cname) {
 	}
 	return colorize(
 		replace_outside_parens(
-			cname.replace(
-				replace_space_regex,
-				replace_space_handler
-			)
-				.replace(
-					replace_colon_regex,
-					replace_colon_handler
-				)
-				.replace(
-					replace_shorthand_regex,
-					replace_shorthand_handler
-				)
-				.replace(
-					replace_default_unit_regex,
-					replace_default_unit_handler
-				),
+			cname.replace(replace_space_regex, replace_space_handler)
+				.replace(replace_colon_regex, replace_colon_handler)
+				.replace(replace_shorthand_regex, replace_shorthand_handler)
+				.replace(replace_default_unit_regex, replace_default_unit_handler),
 			replace_var_regex,
 			replace_var_handler
 		)
@@ -277,11 +253,7 @@ function replace_colon_handler(substr) {
 function replace_default_unit_handler(_, prefix, substr) {
 	return prefix + (substr[0] == "~"
 		? substr.slice(1)
-		: replace_outside_parens(
-			substr,
-			replace_default_unit_inner_regex,
-			replace_default_unit_inner_handler
-		))
+		: replace_outside_parens(substr, replace_default_unit_inner_regex, replace_default_unit_inner_handler))
 }
 /**
  * @param {string} substr

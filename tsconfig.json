@@ -22,5 +22,5 @@
 		"target": "esnext",
 		"types": [ "node" ]
 	},
-	"include": [ "build.js", "private.d.ts", "src", "test" ]
+	"include": [ "bench", "build.js", "private.d.ts", "src", "test" ]
 }

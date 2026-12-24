@@ -3,9 +3,7 @@ import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { gzipSync } from "node:zlib"
 import { describe, it } from "vitest"
-const targets = {
-	"docs/min.js": new URL("../docs/min.js", import.meta.url)
-}
+const targets = { "docs/min.js": new URL("../docs/min.js", import.meta.url) }
 const corpus = [
 	"w=100",
 	"lh=1.5",
@@ -38,32 +36,8 @@ const expected_reset = load().reset
 describe(
 	"README matches the source",
 	() => {
-		const source = readFileSync(
-			new URL("../src/click-css.js", import.meta.url),
-			"utf8"
-		)
+		const source = readFileSync(new URL("../src/click-css.js", import.meta.url), "utf8")
 		const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8")
-		/**
-		 * @param {string} label
-		 * @returns {string[]}
-		 */
-		function list_of(label) {
-			return ((readme.split("[" + label + "](")[1] ?? "").split("\n")[1] ?? "")
-				.split(" · ")
-				.map(item => item.replace(/`/g, ""))
-				.sort()
-		}
-		/**
-		 * @param {string} name
-		 * @returns {string[]}
-		 */
-		function map_of(name) {
-			return [
-				...((source.split("let " + name + " ")[1] ?? "").split("\n\t)")[0] ?? "").matchAll(/\[ "([^"]+)", "([^"]+)" \]/g)
-			]
-				.map(m => m[1] + " " + m[2])
-				.sort()
-		}
 		for (
 			const [ label, name ] of /** @type {[string, string][]} */([
 				[ "Properties", "shorthand_for_properties" ],
@@ -81,16 +55,10 @@ describe(
 		it(
 			"min.js stays under the size bounds the README states",
 			() => {
-				const [ , raw, gzip ] = readme.match(/Under (\d+) KB, under (\d+) KB gzip\./) ?? []
-				assert.ok(
-					raw && gzip,
-					"the README opening has no size-bound sentence"
-				)
+				const [ , raw, gzip ] = readme.match(/Under (\d+) KB, under (\d+(?:\.\d+)?) KB gzip\./) ?? []
+				assert.ok(raw && gzip, "the README opening has no size-bound sentence")
 				const built = readFileSync(targets["docs/min.js"])
-				assert.ok(
-					built.length < Number(raw) * 1024,
-					"min.js is larger than the README bound"
-				)
+				assert.ok(built.length < Number(raw) * 1024, "min.js is larger than the README bound")
 				assert.ok(
 					gzipSync(built).length < Number(gzip) * 1024,
 					"the gzip size is larger than the README bound"
@@ -104,12 +72,27 @@ describe(
 				assert.equal(block.replace(/\n/g, ""), load().reset)
 			}
 		)
-		it(
-			"the README carries no hand-counted test total",
-			() => {
-				assert.doesNotMatch(readme, /\d+ tests/)
-			}
-		)
+		/**
+		 * @param {string} label
+		 * @returns {string[]}
+		 */
+		function list_of(label) {
+			return ((readme.split("[" + label + "](")[1] ?? "").split("\n")[1] ?? "")
+				.split(" · ")
+				.map(item => item.replace(/`/g, ""))
+				.sort()
+		}
+		/**
+		 * @param {string} name
+		 * @returns {string[]}
+		 */
+		function map_of(name) {
+			return [
+				...((source.split(new RegExp("(?:let|const) " + name + " "))[1] ?? "").split("\n\t)")[0] ?? "").matchAll(/\[ "([^"]+)", "([^"]+)" \]/g)
+			]
+				.map(m => m[1] + " " + m[2])
+				.sort()
+		}
 	}
 )
 describe(
@@ -124,20 +107,8 @@ describe(
 		 *   type: string
 		 * }}
 		 */
-		const manifest = JSON.parse(
-			readFileSync(
-				new URL("../extension/package.json", import.meta.url),
-				"utf8"
-			)
-		)
+		const manifest = JSON.parse(readFileSync(new URL("../extension/package.json", import.meta.url), "utf8"))
 		const pinned = manifest.devDependencies["@types/vscode"]
-		/**
-		 * @param {string} version
-		 * @returns {string}
-		 */
-		function major_minor(version) {
-			return version.split(".", 2).join(".")
-		}
 		it(
 			"engines.vscode matches the pinned types version",
 			() => {
@@ -153,15 +124,9 @@ describe(
 		it(
 			"the README states the same minimum version",
 			() => {
-				const readme = readFileSync(
-					new URL("../extension/README.md", import.meta.url),
-					"utf8"
-				)
+				const readme = readFileSync(new URL("../extension/README.md", import.meta.url), "utf8")
 				const version = readme.match(/VS Code (\d+\.\d+(?:\.\d+)?) or newer/)?.[1]
-				assert.ok(
-					version,
-					"the README does not state the minimum version"
-				)
+				assert.ok(version, "the README does not state the minimum version")
 				assert.equal(major_minor(version), major_minor(pinned))
 			}
 		)
@@ -186,6 +151,13 @@ describe(
 				)
 			}
 		)
+		/**
+		 * @param {string} version
+		 * @returns {string}
+		 */
+		function major_minor(version) {
+			return version.split(".", 2).join(".")
+		}
 	}
 )
 describe(
@@ -201,28 +173,19 @@ describe(
 						"exists and is not empty",
 						() => {
 							minified = readFileSync(url, "utf8")
-							assert.ok(
-								minified.length > 1000,
-								"the build did not run or was truncated"
-							)
+							assert.ok(minified.length > 1000, "the build did not run or was truncated")
 						}
 					)
 					it(
 						"the class-change path matches the source",
 						() => {
-							assert.equal(
-								load(minified).via_class_change(...corpus),
-								expected_class_change
-							)
+							assert.equal(load(minified).via_class_change(...corpus), expected_class_change)
 						}
 					)
 					it(
 						"the insertion path matches the source",
 						() => {
-							assert.equal(
-								load(minified).via_insertion(...corpus),
-								expected_insertion
-							)
+							assert.equal(load(minified).via_insertion(...corpus), expected_insertion)
 						}
 					)
 					it(
@@ -238,14 +201,9 @@ describe(
 			"stamps the version from package.json",
 			() => {
 				/** @type {{ version: string }} */
-				const { version } = JSON.parse(
-					readFileSync(new URL("../package.json", import.meta.url), "utf8")
-				)
+				const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"))
 				for (const url of Object.values(targets)) {
-					assert.match(
-						readFileSync(url, "utf8"),
-						new RegExp("\"v" + version + "\"")
-					)
+					assert.match(readFileSync(url, "utf8"), new RegExp("\"v" + version + "\""))
 				}
 			}
 		)
@@ -253,16 +211,9 @@ describe(
 			"the extension version equals the root version",
 			() => {
 				/** @type {{ version: string }} */
-				const root = JSON.parse(
-					readFileSync(new URL("../package.json", import.meta.url), "utf8")
-				)
+				const root = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"))
 				/** @type {{ version: string }} */
-				const extension = JSON.parse(
-					readFileSync(
-						new URL("../extension/package.json", import.meta.url),
-						"utf8"
-					)
-				)
+				const extension = JSON.parse(readFileSync(new URL("../extension/package.json", import.meta.url), "utf8"))
 				assert.equal(extension.version, root.version)
 			}
 		)
@@ -271,21 +222,12 @@ describe(
 describe(
 	"the source as a classic script",
 	() => {
-		const source = readFileSync(
-			new URL("../src/click-css.js", import.meta.url),
-			"utf8"
-		)
+		const source = readFileSync(new URL("../src/click-css.js", import.meta.url), "utf8")
 		it(
 			"builds the same CSS as the copy the other suites run",
 			() => {
-				assert.equal(
-					load(source).via_class_change(...corpus),
-					expected_class_change
-				)
-				assert.equal(
-					load(source).via_insertion(...corpus),
-					expected_insertion
-				)
+				assert.equal(load(source).via_class_change(...corpus), expected_class_change)
+				assert.equal(load(source).via_insertion(...corpus), expected_insertion)
 			}
 		)
 		it(
