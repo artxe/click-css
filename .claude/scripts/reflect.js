@@ -2,7 +2,6 @@ import { readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
 import { pathToFileURL } from "node:url"
 /** @import { Entry } from "./reflect_types.js" */
-const EXEMPT_PART = /^(Full check|Notes for \.claude)/
 const TMP_PATH = /[\\/]\.tmp[\\/]/
 /**
  * @param {string} path
@@ -17,8 +16,6 @@ function changed_since(path, since) {
 	}
 }
 const BACKSLASH = /\\/g
-const BIG_OUTPUT = 20000
-const BIG_READ = 300
 const FAILED_FIXES = 3
 const MANY_FAILURES = 5
 const TSC_RUN = /\btsc\b/
@@ -30,15 +27,23 @@ const LINT_RUN = /\beslint\b/
 const UNITTEST_RUN = /\s-m\s+unittest\b/
 const UNITTEST_OUTPUT = /Ran \d+ tests? in /
 const EXIT_ONE = /^Exit code 1\b/
-const CLOSING_END = /\*\*END\*\*\s*$/
+const EXIT_SEVEN = /^Exit code 7\b/
+const CHERRY_PICK = /\bgit\s+(?:-C\s+(?:"[^"]*"|\S+)\s+)?cherry-pick\b/
+const PICK_CONFLICT = /\bCONFLICT \(|\bcould not apply [0-9a-f]+/
+const LOCAL_CURL = /\bcurl\b.*(?<![\w.-])(?:localhost|127\.0\.0\.1)(?![\w.-])/
+const ANSWERS_NO = /\bartxe\s+engine_has\b|\bmerge-base\s+(?:\S+\s+)*?--is-ancestor\b/
+const CHECK_RUN = /\btools[\\/]check[\\/][\w.-]+\.js\b/
+const NODE_CRASH = /\bNode\.js v\d/
+const FAILED_TESTS = /\bFailed Tests \d/
+const HOOK_REFUSAL = /^PreToolUse:\w+ hook error:/
+const CAP_REFUSAL = /^(?:<tool_use_error>)?Concurrent subagent limit reached/
+const FEEDBACK = /^Stop hook feedback:/
 const CLAIM_RUN = /todo_claims\.js\s+claim\b/
 const SLOT_RUN = /todo_claims\.js\s+(?:\S+\s+)*?run\b/
 const EXIT_AGAIN = /^Exit code 75\b/
 const LOCK_HELD = /claims lock \S+ stayed held/
 const SPIKE_RUN = /(?:^|[\s"'\\/._-])spike[\w.-]*\.js\b/i
 const PROBE_RUN = /(?:^|[\s"'\\/._-])probe[\w.-]*\.(?:test\.)?js\b/i
-const LIMIT_MAIN = 100000
-const LIMIT_SUBAGENT = 120000
 const LINE_BREAK = /\r?\n/
 const MAX_LISTED = 10
 const EDITS = new Set([ "Edit", "NotebookEdit", "Write" ])
@@ -72,7 +77,7 @@ export function answer(input, project) {
 	} catch {
 		return ""
 	}
-	const all = findings(parse(text), subagent)
+	const all = findings(parse(text))
 	if (all.length == 0) {
 		return ""
 	}
@@ -80,18 +85,17 @@ export function answer(input, project) {
 	if (all.length > MAX_LISTED) {
 		listed.push(`- and ${all.length - MAX_LISTED} more`)
 	}
-	const notes = "add under `## Notes for .claude/` in TODO.md (create the section at its end if missing) the change to a rule or guard script that would prevent it next time: the file and the text, committed with this turn's work. Do not redo or undo work for this, and read nothing for it beyond a Grep for that section."
+	const notes = "complain of it (`node .claude/scripts/complain.js <file, rule, command or tool> <what it cost, what would have spared it>`), adding no rule. Do not redo or undo work for this, and read nothing for it."
 	const reason = subagent
-		? `Token waste in this turn:\n${listed.join("\n")}\nBefore you stop, repeat your whole report unchanged as your final message, since only your last message reaches the main session, and add no reflection to it. Only when a rule or guard script change would prevent this waste, ${notes}`
+		? `Token waste in this turn:\n${listed.join("\n")}\nBefore you stop, repeat your whole report unchanged as your final message, since only your last message reaches the main session, and add no reflection to it. Only when the set-up led you into this waste, ${notes}`
 		: `Token waste in this turn:\n${listed.join("\n")}\nBefore you stop, in your reply to the owner, at most one sentence: the rule this broke (models.md, shell.md, verify.md, todo.md). A reflection is lost when the session ends, so when you did it by following a rule, or no rule covers it, ${notes}`
 	return JSON.stringify({ decision: "block", reason })
 }
 /**
  * @param {Entry[]} entries
- * @param {boolean} subagent
  * @returns {string[]}
  */
-export function findings(entries, subagent) {
+export function findings(entries) {
 	let from = 0
 	entries.forEach(
 		(entry, index) => {
@@ -104,7 +108,7 @@ export function findings(entries, subagent) {
 	let turn = 0
 	segment.forEach(
 		(entry, index) => {
-			if (is_prompt(entry)) {
+			if (is_prompt(entry) || is_feedback(entry)) {
 				turn = index
 			}
 		}
@@ -135,10 +139,6 @@ export function findings(entries, subagent) {
 	let failures = 0
 	/** @type {Set<string>} */
 	const reported = new Set()
-	/** @type {Set<string>} */
-	const big_reads = new Set()
-	/** @type {{ id: string, name: string }[]} */
-	const turn_calls = []
 	segment.forEach(
 		(entry, index) => {
 			if (entry["type"] != "assistant") {
@@ -151,9 +151,8 @@ export function findings(entries, subagent) {
 				}
 				const { id = "", input = {}, name = "" } = part
 				const result = results.get(id)
-				if (in_turn) {
-					turn_calls.push({ id, name })
-				}
+				const refusal = result?.part["is_error"] ? result_text(result.part).trimStart() : ""
+				const refused = HOOK_REFUSAL.test(refusal) || CAP_REFUSAL.test(refusal)
 				if (name == "Agent" || name == "Task") {
 					reads.clear()
 				}
@@ -180,12 +179,6 @@ export function findings(entries, subagent) {
 						}
 						seen.set(range, Date.parse(entry["timestamp"] ?? ""))
 						reads.set(path, seen)
-						if (in_turn && range == ":" && file.totalLines > BIG_READ) {
-							big_reads.add(id)
-							found.push(
-								`Read of ${input.file_path} took the whole file (${file.totalLines} lines): Grep first, then Read with offset and limit.`
-							)
-						}
 					}
 				}
 				if (in_turn && EDITS.has(name)) {
@@ -207,10 +200,10 @@ export function findings(entries, subagent) {
 					earlier.push({ ...input, fails: test_fails })
 					edited.set(path, earlier)
 				}
-				if (in_turn && (name == "Bash" || name == "PowerShell") && result?.part["is_error"] && TEST_RUN.test(String(input.command)) && !slot_again(String(input.command), result.part["content"])) {
+				if (in_turn && (name == "Bash" || name == "PowerShell") && result?.part["is_error"] && !refused && TEST_RUN.test(String(input.command)) && !slot_again(String(input.command), result.part["content"])) {
 					test_fails += 1
 				}
-				if (in_turn && result?.part["is_error"] && !((name == "Bash" || name == "PowerShell") && by_design(String(input.command), result.part["content"], changed))) {
+				if (in_turn && result?.part["is_error"] && !refused && !((name == "Bash" || name == "PowerShell") && by_design(String(input.command), result.part["content"], changed))) {
 					failures += 1
 					const key = `${name} ${JSON.stringify(input)}`
 					const last = errored.get(key)
@@ -239,62 +232,14 @@ export function findings(entries, subagent) {
 			`${failures} tool calls failed this turn: stop trying variants and find the cause first (verify.md).`
 		)
 	}
-	for (const { id, name } of turn_calls) {
-		const result = results.get(id)
-		const length = result ? result_text(result.part).length : 0
-		if (length > BIG_OUTPUT && !big_reads.has(id)) {
-			found.push(
-				`${name} returned ${length} characters: shorten output by the tool's own options, or leave it to a subagent.`
-			)
-		}
-	}
-	const limit = subagent ? LIMIT_SUBAGENT : LIMIT_MAIN
-	let before = 0
-	let peak = 0
-	let crossed = -1
-	let started_after = false
-	let last_text = ""
-	segment.forEach(
-		(entry, index) => {
-			if (entry["type"] != "assistant") {
-				return
-			}
-			if (index >= turn) {
-				const text = parts(entry).filter(part => part["type"] == "text")
-					.map(part => String(part["text"] ?? ""))
-					.join("")
-				if (text.trim() != "") {
-					last_text = text
-				}
-				if ((crossed >= 0 || (entry["message"]?.usage && prompt_size(entry) > limit)) && parts(entry).some(
-					part => part["type"] == "tool_use" && (part["name"] == "Agent" || part["name"] == "Task") && !EXEMPT_PART.test(String(part["input"]?.description ?? ""))
-				)) {
-					started_after = true
-				}
-			}
-			if (!entry["message"]?.usage) {
-				return
-			}
-			const size = prompt_size(entry)
-			if (index < turn) {
-				before = size
-			} else {
-				peak = Math.max(peak, size)
-				if (crossed < 0 && size > limit) {
-					crossed = index
-				}
-			}
-		}
-	)
-	const finishing = !subagent && !started_after && CLOSING_END.test(last_text)
-	if (peak > limit && before <= limit && !finishing) {
-		found.push(
-			subagent
-				? `Context passed ${limit} tokens (${peak}): commit what works and stop, reporting what comes next.`
-				: `Context passed ${limit} tokens (${peak}): commit, leave the rest in TODO.md and tell the owner to continue in a new session.`
-		)
-	}
 	return found
+}
+/**
+ * @param {Entry} entry
+ * @returns {boolean}
+ */
+function is_feedback(entry) {
+	return entry["type"] == "user" && Boolean(entry["isMeta"]) && FEEDBACK.test(text_of(entry))
 }
 /**
  * @param {Entry} entry
@@ -347,14 +292,6 @@ function parts(entry) {
 	return Array.isArray(content) ? content : []
 }
 /**
- * @param {Entry} entry
- * @returns {number}
- */
-function prompt_size(entry) {
-	const usage = entry["message"]?.usage ?? {}
-	return (usage.input_tokens ?? 0) + (usage.cache_creation_input_tokens ?? 0) + (usage.cache_read_input_tokens ?? 0)
-}
-/**
  * @param {string | undefined} agent_type
  * @param {string | undefined} project
  * @returns {boolean}
@@ -390,6 +327,17 @@ function result_text(part) {
 		? content.map(item => typeof item?.text == "string" ? item.text : "").join("")
 		: ""
 }
+/**
+ * @param {Entry} entry
+ * @returns {string}
+ */
+function text_of(entry) {
+	const content = entry["message"]?.content
+	return typeof content == "string"
+		? content
+		: parts(entry).map(part => String(part["text"] ?? ""))
+			.join("")
+}
 if (process.argv[1] && import.meta.url == pathToFileURL(process.argv[1]).href) {
 	const output = answer(readFileSync(0, "utf8"))
 	if (output) {
@@ -407,7 +355,16 @@ function by_design(command, content, changed) {
 		return true
 	}
 	const text = typeof content == "string" ? content : JSON.stringify(content ?? "")
-	if (LINT_RUN.test(command) && EXIT_ONE.test(text.trimStart())) {
+	if (CHERRY_PICK.test(command) && PICK_CONFLICT.test(text)) {
+		return true
+	}
+	if (LOCAL_CURL.test(command) && EXIT_SEVEN.test(text.trimStart())) {
+		return true
+	}
+	if ((LINT_RUN.test(command) || ANSWERS_NO.test(command)) && EXIT_ONE.test(text.trimStart())) {
+		return true
+	}
+	if (FAILED_TESTS.test(text) || (CHECK_RUN.test(command) && EXIT_ONE.test(text.trimStart()) && !NODE_CRASH.test(text))) {
 		return true
 	}
 	if (TSC_RUN.test(command)) {
@@ -434,5 +391,5 @@ function by_design(command, content, changed) {
  */
 function slot_again(command, content) {
 	const text = typeof content == "string" ? content : JSON.stringify(content ?? "")
-	return SLOT_RUN.test(command) && (EXIT_AGAIN.test(text.trimStart()) || LOCK_HELD.test(text))
+	return EXIT_AGAIN.test(text.trimStart()) || SLOT_RUN.test(command) && LOCK_HELD.test(text)
 }

@@ -1,10 +1,10 @@
 # AI coding benchmark: plain CSS vs Tailwind v4 vs Click CSS
 
-Measures how well Opus 5.5 (`claude-opus-5-5`) styles UI with each approach, and rebuilds `rules/click-css.md` by measurement. Runs only by `pnpm bench:ai`, never in `pnpm test`. Nothing here is published: the root package is `private`, and `extension/` publishes its own folder.
+Measures how well a Claude model (`--model`, default `claude-opus-5-5`) styles UI with each approach, and rebuilds `rules/click-css.md` by measurement. Runs only by `pnpm bench:ai`, never in `pnpm test`. Nothing here is published: the root package is `private`, and `extension/` publishes its own folder.
 
-## Spike results (2026-12-18, `claude` CLI on the subscription)
+## Isolated `claude` CLI call (on the subscription)
 
-Isolated call, run from the repository root:
+Run from the repository root:
 
 ```
 claude -p --output-format json --model claude-opus-5-5 --system-prompt-file <file> --tools "" --safe-mode --strict-mcp-config --no-session-persistence --disable-slash-commands --setting-sources ""
@@ -12,10 +12,9 @@ claude -p --output-format json --model claude-opus-5-5 --system-prompt-file <fil
 
 - `--safe-mode` turns off CLAUDE.md, rules, skills, hooks, plugins and MCP, and keeps subscription auth. `--bare` also isolates but accepts only `ANTHROPIC_API_KEY` (no OAuth), so it is for the API phase at most.
 - Measured: a tiny system prompt (~12 tokens) plus "Reply OK." costs 574 input tokens in total (`input_tokens + cache_creation_input_tokens + cache_read_input_tokens`). The same with `rules/click-css.md` as the system prompt: 4684. So the guide costs 4110 tokens on Opus 5.5 (not 2.5K), and the fixed overhead is about 558 tokens (env info: cwd, platform, shell).
-- The same probe prompt without the isolation flags (default system prompt, project settings, CLAUDE.md): 11,681 input tokens, and with `--tools ""` the model wrote fake tool calls for 44,668 output tokens over 290 s ($0.98). Isolated: 635 input tokens, answered NONE to "quote any instruction about reply language, snake_case or tabs", no file written, `num_turns` 1.
-- Prices derived from `costUSD` across two calls: Opus 5.5 input $4/M, 1h cache write $8/M, output $20/M (the CLI writes everything to the 1h cache). Check against the `claude-api` skill when building `price.js`.
-- One call also billed a side call on `claude-haiku-5-5` (1231 in, 17 out). Count only `modelUsage["claude-opus-5-5"]`; record other models apart.
-- Click CSS without the guide, card task: Opus wrote Tailwind arbitrary-value classes (`w-[320px] hover:bg-[#1d4ed8]`), 583 output tokens of which 204 thinking. So the no-guide arm is expected near 0%.
+- Without the isolation flags the same kind of probe loads the default system prompt, project settings and CLAUDE.md (11,681 input tokens against 635 isolated).
+- The CLI writes everything to the 1h cache.
+- A call may also bill a side call on `claude-haiku-5-5` (measured: 1231 in, 17 out). Count only the benchmarked model's `modelUsage` entry; record other models apart.
 
 Overhead subtraction: each run starts with one calibration call (system "You are a terse assistant. Answer only what is asked.", user "Reply OK."); `overhead = total_input - 16`. Every trial's reported input is `total_input - overhead` per request. Arms share it, so comparisons are exact; absolute numbers carry about ±10 tokens.
 
@@ -32,12 +31,11 @@ Overhead subtraction: each run starts with one calibration call (system "You are
 - `results/<name>.json` (committed per-trial summaries), `runs/<name>/` (gitignored raw answers, HTML, raw JSON)
 - `REPORT.md` (generated), `guide-rounds.md` (round log, written by the round parts)
 - `test/*.test.js`, `vitest.config.js` (run by `selftest`; root `vitest.config.js` includes only `test/*.test.js`, so `pnpm test` never sees them)
-
-Root changes: `tsconfig.json` `include` gets `bench`; `.gitignore` gets `bench/ai/runs/`; devDependencies `playwright-core` and `@tailwindcss/browser` (v4); script `"bench:ai": "node bench/ai/cli.js"`.
+- `design/large-docs.md`: the large-document tasks (group `large`)
 
 ## Browser
 
-`playwright-core` driving the installed Edge (`channel: "msedge"`, always present on Windows 11), falling back to `channel: "chrome"`, or `--browser <channel>`. No 150 MB Chromium download, no postinstall; computed styles do not differ between current Chromium builds for what we assert. Headless, muted, one browser, a new context per check.
+`playwright-core` driving the installed Chrome (`channel: "chrome"`), falling back to Edge (`channel: "msedge"`, always present on Windows 11); `launch(channel)` takes another one. No 150 MB Chromium download, no postinstall; computed styles do not differ between current Chromium builds for what we assert. Headless, muted, one browser, a new context per check.
 
 Every check opens `http://bench.local/index.html` with `context.route("**/*")` serving:
 - `/index.html`: the produced HTML (from memory)
@@ -71,7 +69,7 @@ A trial is attempt 1 plus at most one retry. Retry message: "The page fails thes
 
 Each `task.js` exports `{ id, kind: "create" | "edit", seed_of?, prompt, holdout, checks }`; `checks(page, assert)` runs steps (viewport, hover, focus, click, color scheme) and assertions. Prompts fix ids and structure; assertions select only by id or tag, never by class. `assert.style(selector, { prop: expected })` normalizes the expected value by applying it to a probe element in the same page (colors to `rgb()`, lengths to px). Every assertion carries a human message used for the retry.
 
-Default viewport 1024x768. Every task is in one group: `dev` (guide rounds 1–3 and round 4), `base` (round 0 and round 4 only) or `holdout` (`holdout: true`, never in guide rounds). `--tasks dev` selects the `dev` group.
+Default viewport 1024x768. Every task below is in one group: `dev` (guide rounds 1–3 and round 4), `base` (round 0 and round 4 only) or `holdout` (`holdout: true`, never in guide rounds); the large-document tasks form a further group, `large`. `--tasks dev` selects the `dev` group.
 
 1. `card`: body bg #f3f4f6, card centered both ways in the viewport (card rect center within 2px of viewport center); `#card` width 320, bg white, radius 12, padding 24, box-shadow not `none`; `#title` 20px 700; `#price` 16px #059669; `#buy` bg #2563eb, color white, radius 8, padding 8/16; hover `#buy` bg #1d4ed8.
 2. `nav`: `header#top` height 64, flex, space-between, align center; `#links` at 1024: flex row, gap 24; at 375: flex column; `#links a` color #374151, 15px; hover color #111827.
@@ -98,9 +96,7 @@ Hard dev tasks (13–18), each aimed at a Click CSS trap `g0` does not state, so
 
 Acceptance of a hard task: three runs of `g0` (arm `click`) through the runner; kept when pass@1 is 0–2 of 3 and each failure has a Click CSS cause (a category other than `task`, or an `other` read by hand to one). One passing 3 of 3 is reworked once around a trap the model cannot route around, and dropped if it passes again. A plain-arm failure of the same assertion means the wording is wrong, not the guide.
 
-Outcome (`g0`, arm `click`, 3 runs each): the `dev` group is `theme`, `edit-nav`, `gallery`, `grids`, `article`, `shrink`, `cq`, `files`. `grids` 0/3 (media order), `article` 1/3 after its rework (the `em` italic the reset removes), `cq` 0/3 (the model never writes `@@container`, `g0` names only `@query@`; it falls back to a flex-wrap hack, so every failure is a dead token), `files` 0/3 (`\=` missing in `url(...?v=2)`, `g0` names only `\_`), `shrink` 2/3 and 3/3 (the one failure was `#cards > div width`, a card not shrunk below 300 by the reset's `flex-shrink:0`). A `footer` task (parent `_a/` rules against the child's own tokens) passed 3/3 twice, the second time with two exception links, and is dropped.
-
-Spike (`results/spike-hard.json`, `g0`, arm `click`): `grids` pass@1 0/3, pass@2 3/3, every failure `#posts` at 1024 (the predicted media order). A first `menu` task (a settings list whose special items carried ids) passed 5 of 5: the model put every rule on the parent as `>#current/…` and `>#danger/…`, whose id outweighs `>li/…`.
+The `dev` group is `theme`, `edit-nav`, `gallery`, `grids`, `article`, `shrink`, `cq`, `files`.
 
 Raw answers: `run.js` writes each attempt's answer HTML to `runs/<name>/<task>-<arm>-<run>-<attempt>.html`, so `other` failures can be read.
 
@@ -117,7 +113,7 @@ Selftest (`pnpm bench:ai selftest`): for every task and arm, `golden.<arm>.html`
 
 `usage.input` is total prompt tokens of that request minus `overhead`.
 
-- `claude-cli`: spawns `claude` (shell on Windows) with the flags of the spike plus `--model`, `--effort <effort>` (pinned, default `high`, recorded in results), `--max-budget-usd 1`, prompt on stdin, cwd an empty `bench/ai/runs/<name>/cwd/`, env adds `CLAUDE_CODE_MAX_OUTPUT_TOKENS=16000` (spawn env, not the shell). First `send` passes `--session-id <uuid>` and drops `--no-session-persistence`; the retry passes `--resume <uuid>` with the same flags. The build verifies by one real call each that the cap holds and that a resumed request's input is about first input + first output + feedback; if `--resume` breaks isolation, fall back to one prompt carrying the transcript (`<previous_answer>` and feedback).
+- `claude-cli`: spawns `claude` (shell on Windows) with the flags of the spike plus `--model`, `--effort <effort>` (pinned, default `high`, recorded in results), `--max-budget-usd 1`, prompt on stdin, cwd an empty `bench/ai/runs/<name>/cwd/`, env adds `CLAUDE_CODE_MAX_OUTPUT_TOKENS=16000` (spawn env, not the shell). First `send` passes `--session-id <uuid>` and drops `--no-session-persistence`; the retry passes `--resume <uuid>` with the same flags. `--transcript` instead keeps `--no-session-persistence` and sends one prompt carrying the earlier turns (`<previous_user_message>`, `<previous_answer>`) before the feedback.
 - `fake`: scripted replies for tests.
 
 ## Run loop and concurrency
@@ -165,5 +161,5 @@ Rounds (each a TODO item; each logs variant, token size, pass@1, pass@2, cost, c
 1. Round 0, baseline: all 12 tasks, 4 arms, `guides/current.md`, 5 runs; first `REPORT.md`.
 2. Round 1: `g0` A/A on dev tasks; classify; ranked candidate list (category count times tasks it spans).
 3. Round 2, forward: add the top candidate (or up to 3 candidates of disjoint categories, each screened as its own variant on the tasks where its category appeared), keep winners, repeat until no category has 3 or more failures in a screen or two candidates in a row fail to pay. The result is `g<n>.md`.
-4. Round 3, ablation: for every unit of the current guide not in `g<n>`, screen `g<n>` plus that unit; then for every line of `g<n>`, screen `g<n>` minus that line; drop a line unless dropping worsens pass@1 or cost beyond the noise floor. Units whose feature no task exercises (Razor `@@`, `!` stacking, value-shorthand collisions) cannot pay and drop by the owner's rule.
+4. Round 3, ablation: for every unit of the current guide not in `g<n>`, screen `g<n>` plus that unit; then for every line of `g<n>`, screen `g<n>` minus that line; drop a line unless dropping worsens pass@1 or cost beyond the noise floor. Units whose feature no task exercises (Razor `@@`, `!` stacking, value-shorthand collisions) cannot pay and drop.
 5. Round 4, final: all 12 tasks (hold-out included), arms `plain`, `tailwind`, `click` with the final guide, `click` with `current.md`, `click-noguide`, 10 runs; `REPORT.md`. Then the final guide replaces `rules/click-css.md` body (keep the `paths` frontmatter), and `test/rules-guide.test.js` follows the guide's new shape (its shorthand-list, value-shorthand and example-count tests apply only to what the guide still holds; every remaining example still compiles to the CSS it states).

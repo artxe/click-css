@@ -10,7 +10,7 @@ export type Entry = {
 	input?: ToolInput,
 	isMeta?: boolean,
 	is_error?: boolean,
-	message?: { content?: string | Entry[], usage?: Usage },
+	message?: { content?: string | Entry[], id?: string, usage?: Usage },
 	name?: string,
 	new_string?: string,
 	old_string?: string,

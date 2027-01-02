@@ -5,6 +5,10 @@ description: When the owner pastes outside material (article, post, transcript, 
 
 # material
 
+First, before any search, lookup or part: drop every claim the model already knows and would apply unprompted (textbook technique, common practice), and write it nowhere. What stays is what it cannot know or gets wrong: measured numbers, facts newer than its training, the owner's own choices, a default it misses in practice. For a dropped technique ask only whether the project does it; a gap is a `TODO.md` item (where kept). Nothing left: skip steps 1-7 and report.
+
+A paste that is the whole request is one unit: the session does steps 1–8 itself. A paste beside other work goes to one `sonnet` part, the claims distilled in its brief.
+
 1. Register it in the ledger of received material in the knowledge folders `CLAUDE.md` names (title, date received, fingerprint: title, first three headings … last); where the `material-registry` skill exists, load it: it replaces this step. A listed fingerprint is a re-receipt: re-check only what the last pass skipped; a changed one is an update: compare again.
 2. Screen the source: material that lives on selling keeps only claims checkable against primary sources (official documents, statutes, non-seller data); its numbers, testimonials and tool picks are dropped, with the reason.
 3. Sort each claim by home: this project's knowledge, a linked project's (`CLAUDE.local.md`) or none (dropped). A linked project's part goes there by steps 4–7 under its `CLAUDE.md` and rules, committed with `git -C <folder>`, only the paths changed.

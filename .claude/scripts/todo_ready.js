@@ -2,20 +2,24 @@ import { APART, ITEM, WORD, items_in_now, mark_for, prune_claims, read_claims } 
 import { existsSync, readFileSync } from "node:fs"
 import { pathToFileURL } from "node:url"
 const BRACKET_ID = /^\[([^\]]*)\]/
+const INDENTED = /^\s+\S/
 const LINE_BREAK = /\r?\n/
+const NOW_LINE = /^now:\s*/i
 const CUT = 160
 const LATER = /^\+\d+ later /
 const PLAIN_CUT = 200
+const HEAD_CUT = 300
 /**
  * @param {string[]} lines
  * @param {(line: string) => string} cut
+ * @param {boolean} named whether the tail names its ids
  * @returns {string}
  */
-function capped(lines, cut) {
+function capped(lines, cut, named) {
 	const out = lines.slice(0, 40).map(cut)
 	const rest = lines.slice(40).map(line => BRACKET_ID.exec(line)?.[1] ?? line)
 	if (rest.length) {
-		out.push(`+${rest.length} more: ${rest.join(" ")}`)
+		out.push(named ? `+${rest.length} more: ${rest.join(" ")}` : `+${rest.length} more`)
 	}
 	return out.join("\n")
 }
@@ -28,21 +32,9 @@ export function head(text) {
 	const end = lines.findIndex(line => line.startsWith("## "))
 	const top = lines.slice(0, end < 0 ? lines.length : end)
 	const plain = !lines.some(line => line.trim() == "## Level 0")
-	const out = plain ? top.map(line => line.slice(0, PLAIN_CUT)) : top
+	const out = top.map(line => line.slice(0, plain ? PLAIN_CUT : HEAD_CUT))
 	while (out.length && out[out.length - 1]?.trim() == "") {
 		out.pop()
-	}
-	const waiting = lines.findIndex(line => line.trim() == "## Waiting")
-	if (waiting >= 0) {
-		out.push("", "## Waiting")
-		for (const line of lines.slice(waiting + 1)) {
-			if (line.startsWith("## ")) {
-				break
-			}
-			if (line.startsWith("- ")) {
-				out.push(line.length > CUT ? `${line.slice(0, CUT).trimEnd()}...` : line)
-			}
-		}
 	}
 	return out.join("\n")
 }
@@ -52,8 +44,13 @@ export function head(text) {
  * @returns {string}
  */
 export function item(text, id) {
-	const line = text.split(LINE_BREAK).find(each => each.startsWith(`- [${id}]`))
-	return line ?? `no item [${id}]`
+	const lines = text.split(LINE_BREAK)
+	const at = lines.findIndex(each => each.startsWith(`- [${id}]`))
+	if (at < 0) {
+		return `no item [${id}]`
+	}
+	const end = lines.findIndex((each, index) => index > at && !INDENTED.test(each))
+	return lines.slice(at, end < 0 ? lines.length : end).join("\n")
 }
 /**
  * @param {string} line
@@ -66,11 +63,36 @@ function listable(line) {
  * @param {string[]} listed
  * @param {(line: string) => boolean} wanted
  * @param {(line: string) => string} cut
+ * @param {boolean} [named]
  * @returns {string}
  */
-function listing(listed, wanted, cut) {
-	const body = capped(listed.filter(line => listable(line) && wanted(line)), cut)
+function listing(listed, wanted, cut, named = true) {
+	const body = capped(listed.filter(line => listable(line) && wanted(line)), cut, named)
 	return [ body, ...listed.filter(line => LATER.test(line)) ].filter(Boolean).join("\n")
+}
+/**
+ * @param {string} text
+ * @returns {(id: string) => number} the place of the first `now:` name an item matches, lower first
+ */
+export function now_ranks(text) {
+	const lines = text.split(LINE_BREAK)
+	const top = lines.findIndex(line => line.startsWith("- ") || line.startsWith("##"))
+	const now = lines.slice(0, top < 0 ? lines.length : top).find(line => NOW_LINE.test(line))
+	const names = (now?.replace(NOW_LINE, "") ?? "").split(",").map(name => name.trim())
+		.filter(Boolean)
+	/** @type {Map<string, number>} */
+	const ranks = new Map()
+	for (const line of lines) {
+		const match = ITEM.exec(line)
+		if (match) {
+			const id = String(match[1]).slice(1, -1)
+			const at = names.findIndex(
+				name => id == name || id.startsWith(`${name}-`) || (name == "fix" || name == "perf") && match[3]?.startsWith(`${name}:`)
+			)
+			ranks.set(id, at < 0 ? names.length : at)
+		}
+	}
+	return id => ranks.get(id) ?? names.length
 }
 /**
  * @param {string} text
@@ -97,7 +119,10 @@ export function ready(text, claims = new Map(), all = false) {
 		return [ "no ## Level 0 section", ...items ].join("\n")
 	}
 	const out = []
+	/** @type {{ id: string, line: string }[]} */
+	const found = []
 	const inside = all ? null : items_in_now(text)
+	const rank = now_ranks(text)
 	let later = 0
 	for (const line of lines.slice(start + 1)) {
 		if (line.startsWith("## ")) {
@@ -117,11 +142,13 @@ export function ready(text, claims = new Map(), all = false) {
 			const cut = rest.length > room
 				? `${lead}${rest.slice(0, room).trimEnd()}...`
 				: `${lead}${rest}`.trimEnd()
-			out.push(cut + mark_for(id, apart, claims))
+			found.push({ id, line: cut + mark_for(id, apart, claims) })
 		} else if (line.includes("apart")) {
 			out.push(line)
 		}
 	}
+	found.sort((a, b) => rank(a.id) - rank(b.id))
+	out.unshift(...found.map(each => each.line))
 	if (later) {
 		out.push(`+${later} later (--all lists them)`)
 	}
@@ -138,6 +165,27 @@ function todo(path = "TODO.md") {
 	}
 	return readFileSync(path, "utf8")
 }
+/**
+ * @param {string} text
+ * @returns {string}
+ */
+export function waiting(text) {
+	const lines = text.split(LINE_BREAK)
+	const start = lines.findIndex(line => line.trim() == "## Waiting")
+	if (start < 0) {
+		return "no ## Waiting section"
+	}
+	const out = [ "## Waiting" ]
+	for (const line of lines.slice(start + 1)) {
+		if (line.startsWith("## ")) {
+			break
+		}
+		if (line.startsWith("- ")) {
+			out.push(line.length > CUT ? `${line.slice(0, CUT).trimEnd()}...` : line)
+		}
+	}
+	return out.join("\n")
+}
 if (process.argv[1] && import.meta.url == pathToFileURL(process.argv[1]).href) {
 	const at = process.argv.indexOf("--all")
 	const all = at > 1
@@ -150,7 +198,7 @@ if (process.argv[1] && import.meta.url == pathToFileURL(process.argv[1]).href) {
 		const text = todo(process.argv[3])
 		prune_claims(text, ".tmp/claims")
 		const listed = ready(text, read_claims(".tmp/claims"), all).split("\n")
-		process.stdout.write(`${listing(listed, () => true, line => line)}\n`)
+		process.stdout.write(`${listing(listed, () => true, line => line, false)}\n`)
 	} else if (process.argv[2] == "--grep") {
 		const pattern = new RegExp(process.argv[3] ?? "", "i")
 		const text = todo(process.argv[4])
@@ -159,6 +207,8 @@ if (process.argv[1] && import.meta.url == pathToFileURL(process.argv[1]).href) {
 		process.stdout.write(`${listing(listed, line => pattern.test(line), line => line.slice(0, 120))}\n`)
 	} else if (process.argv[2] == "--head") {
 		process.stdout.write(`${head(todo(process.argv[3]))}\n`)
+	} else if (process.argv[2] == "--waiting") {
+		process.stdout.write(`${waiting(todo(process.argv[3]))}\n`)
 	} else {
 		const text = todo(process.argv[2])
 		prune_claims(text, ".tmp/claims")
